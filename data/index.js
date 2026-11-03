@@ -1,0 +1,8 @@
+export { bio } from './bio'
+export { certifications } from './certifications'
+export { education } from './education'
+export { experience } from './experience'
+export { projects, getProjectBySlug, getAllProjectSlugs, getSortedProjects} from './projects'
+export { skills } from './skills'
+export { faqs } from './faqs'
+export { navItems, footerNavItems, sectionIds } from './navigation'

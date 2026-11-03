@@ -1,0 +1,42 @@
+export const certifications = [
+  {
+    id: 1,
+    title: 'E.M.P.O.W.E.R. Android Application',
+    issuer: 'DSWD Field Office 7',
+    status: 'no-expiry',
+    issuedYear: 2025,
+    thumbnail: '/images/certificates/dswd-slp.webp',
+  },
+  {
+    id: 2,
+    title: 'Introduction to Penetration Testing',
+    issuer: 'Security Blue Team',
+    status: 'no-expiry',
+    issuedYear: 2026,
+    thumbnail: '/images/certificates/introduct-to-penetration-testing-course.webp',
+  },
+  {
+    id: 3,
+    title: 'Introduction to Dark Web Operations',
+    issuer: 'Security Blue Team',
+    status: 'no-expiry',
+    issuedYear: 2026,
+    thumbnail: '/images/certificates/introduction-to-dark-web-operations-course.webp',
+  },
+  {
+    id: 4,
+    title: 'Introduction to Vulnerability Management',
+    issuer: 'Security Blue Team',
+    status: 'no-expiry',
+    issuedYear: 2026,
+    thumbnail: '/images/certificates/introduction-to-vulnerability-management-course.webp',
+  },
+  {
+    id: 5,
+    title: 'Introduction to Cybersecurity',
+    issuer: 'Cisco Networking Academy',
+    status: 'no-expiry',
+    issuedYear: 2026,
+    thumbnail: '/images/certificates/introduction-to-cybersecurity-course.webp',
+  },
+]
