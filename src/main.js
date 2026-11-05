@@ -128,34 +128,21 @@ function renderApp() {
     </header>
 
     <main class="max-w-6xl mx-auto px-6 py-12 md:py-20 space-y-24 md:space-y-32">
-      <!-- Hero Section: Editorial Statement -->
-      <section class="space-y-10">
-        <div class="space-y-4">
-          <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-            <span>Volume I</span>
-            <span>—</span>
-            <span>Developer Portfolio</span>
-            <span>—</span>
-            <span>${bio.location}</span>
-          </div>
-          <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal leading-[1.08] tracking-tight text-neutral-900 dark:text-neutral-50 max-w-4xl">
-            Software Developer building <span class="italic font-light">scalable</span> & dependable systems.
-          </h1>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pt-6 border-t border-paper-border dark:border-carbon-border">
-          <div class="md:col-span-3 flex flex-col items-start space-y-4">
-            <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-900 shadow-sm">
-              <img src="${bio.avatar}" alt="${bio.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+      <!-- Hero Section: Editorial Statement & Large Portrait -->
+      <section class="space-y-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left Column: Headline, Bio & CTAs -->
+          <div class="lg:col-span-7 space-y-8 order-2 lg:order-1">
+            <div class="space-y-4">
+              <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+                <span>${bio.location}</span>
+              </div>
+              <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-neutral-900 dark:text-neutral-50">
+                Software Developer building <span class="italic font-light">scalable</span> & dependable systems.
+              </h1>
             </div>
-            <div class="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-              <p class="font-medium text-neutral-900 dark:text-neutral-200">${bio.name}</p>
-              <p>${bio.location}</p>
-            </div>
-          </div>
 
-          <div class="md:col-span-9 space-y-6">
-            <p class="text-lg md:text-xl text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed max-w-2xl">
+            <p class="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed max-w-xl">
               ${bio.bio}
             </p>
 
@@ -172,6 +159,19 @@ function renderApp() {
                 <span id="copy-icon">${Icons.copy}</span>
                 <span id="copy-text">Copy Email</span>
               </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Large Portrait Card -->
+          <div class="lg:col-span-5 flex flex-col items-center lg:items-end order-1 lg:order-2">
+            <div class="w-full max-w-sm sm:max-w-md lg:max-w-sm space-y-3">
+              <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card shadow-lg group">
+                <img src="${bio.avatar}" alt="${bio.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div class="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-neutral-400 px-1">
+                <span>${bio.name}</span>
+                <span>${bio.location}</span>
+              </div>
             </div>
           </div>
         </div>
