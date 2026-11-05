@@ -319,29 +319,30 @@ function renderApp() {
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          ${skills.map(category => `
-            <div class="p-6 rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card space-y-4">
-              <h3 class="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 pb-2 border-b border-neutral-100 dark:border-neutral-800">
-                ${category.category}
-              </h3>
-              <ul class="space-y-2.5">
+        <div class="divide-y divide-paper-border dark:divide-carbon-border border-y border-paper-border dark:border-carbon-border">
+          ${skills.map((category, idx) => `
+            <div class="py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+              <div class="lg:col-span-4 space-y-1">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                  0${idx + 1} // DOMAIN
+                </span>
+                <h3 class="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100">
+                  ${category.category}
+                </h3>
+              </div>
+
+              <div class="lg:col-span-8 flex flex-wrap gap-2 sm:gap-2.5">
                 ${category.items.map(item => `
-                  <li class="flex items-center justify-between group">
-                    <div class="flex items-center space-x-3">
-                      <div class="w-6 h-6 rounded flex items-center justify-center p-1 bg-neutral-100 dark:bg-neutral-800 border border-paper-border dark:border-carbon-border">
-                        <img src="${item.icon}" alt="${item.name}" class="w-4 h-4" />
-                      </div>
-                      <span class="text-sm font-medium text-neutral-800 dark:text-neutral-200">
-                        ${item.name}
-                      </span>
+                  <div class="group flex items-center space-x-2.5 px-3.5 py-2 rounded-lg border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-500 hover:-translate-y-0.5 transition-all shadow-sm">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                      <img src="${item.icon}" alt="${item.name}" class="w-4 h-4 object-contain" />
                     </div>
-                    <span class="text-xs font-mono text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity select-none">
-                      •
+                    <span class="text-xs font-mono font-medium text-neutral-800 dark:text-neutral-200">
+                      ${item.name}
                     </span>
-                  </li>
+                  </div>
                 `).join('')}
-              </ul>
+              </div>
             </div>
           `).join('')}
         </div>
