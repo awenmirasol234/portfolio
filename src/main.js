@@ -96,14 +96,14 @@ function renderApp() {
             <span>${bio.location}</span>
           </div>
           <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-normal leading-[1.08] tracking-tight text-neutral-900 dark:text-neutral-50 max-w-4xl">
-            Software Developer building <span class="italic font-light">scalable</span>, <span class="italic font-light">offline-first</span> & dependable systems.
+            Software Developer building <span class="italic font-light">scalable</span> & dependable systems.
           </h1>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pt-6 border-t border-paper-border dark:border-carbon-border">
           <div class="md:col-span-3 flex flex-col items-start space-y-4">
             <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-900 shadow-sm">
-              <img src="${bio.avatar}" alt="${bio.name}" class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-500" />
+              <img src="${bio.avatar}" alt="${bio.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
             </div>
             <div class="text-xs font-mono text-neutral-500 dark:text-neutral-400">
               <p class="font-medium text-neutral-900 dark:text-neutral-200">${bio.name}</p>
@@ -162,7 +162,7 @@ function renderApp() {
           ${filteredProjects.map((project, idx) => `
             <article class="group project-card cursor-pointer rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-600 transition-all duration-300 flex flex-col overflow-hidden" data-slug="${project.slug}">
               <div class="relative aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-neutral-950 border-b border-paper-border dark:border-carbon-border">
-                <img src="${project.thumbnail}" alt="${project.title}" class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-[1.02] transition-all duration-500" loading="lazy" />
+                <img src="${project.thumbnail}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
                 <div class="absolute top-3 left-3 flex items-center space-x-2">
                   <span class="px-2 py-0.5 text-[10px] font-mono uppercase font-semibold bg-neutral-900/80 text-white dark:bg-white/90 dark:text-neutral-900 backdrop-blur-sm rounded">
                     0${idx + 1}
@@ -287,7 +287,7 @@ function renderApp() {
                   <li class="flex items-center justify-between group">
                     <div class="flex items-center space-x-3">
                       <div class="w-6 h-6 rounded flex items-center justify-center p-1 bg-neutral-100 dark:bg-neutral-800 border border-paper-border dark:border-carbon-border">
-                        <img src="${item.icon}" alt="${item.name}" class="w-4 h-4 grayscale contrast-125 group-hover:grayscale-0 transition-all" />
+                        <img src="${item.icon}" alt="${item.name}" class="w-4 h-4" />
                       </div>
                       <span class="text-sm font-medium text-neutral-800 dark:text-neutral-200">
                         ${item.name}
@@ -317,7 +317,7 @@ function renderApp() {
           ${certifications.map(cert => `
             <div class="cert-card cursor-pointer group rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card overflow-hidden hover:border-neutral-400 dark:hover:border-neutral-600 transition-all" data-id="${cert.id}">
               <div class="aspect-[4/3] bg-neutral-100 dark:bg-neutral-950 overflow-hidden border-b border-paper-border dark:border-carbon-border">
-                <img src="${cert.thumbnail}" alt="${cert.title}" class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" loading="lazy" />
+                <img src="${cert.thumbnail}" alt="${cert.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               </div>
               <div class="p-5 space-y-2">
                 <div class="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-neutral-400">
