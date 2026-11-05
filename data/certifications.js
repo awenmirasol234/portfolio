@@ -13,7 +13,7 @@ export const certifications = [
     issuer: 'Security Blue Team',
     status: 'no-expiry',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/introduct-to-penetration-testing-course.webp',
+    thumbnail: '/images/certificates/introduction-to-penetration-testing-course.webp',
   },
   {
     id: 3,
