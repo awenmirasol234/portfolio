@@ -70,9 +70,10 @@ function renderApp() {
         <!-- Navigation Links, Mobile Menu & Theme Toggle -->
         <div class="flex items-center space-x-3 sm:space-x-4">
           <nav class="hidden lg:flex items-center space-x-6 text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+            <a href="#about" class="hover:text-neutral-900 dark:hover:text-white transition-colors">About</a>
             <a href="#projects" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Projects</a>
             <a href="#experience" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Experience</a>
-            <a href="#skills" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Skills</a>
+            <a href="#skills" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Capabilities</a>
             <a href="#certifications" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Credentials</a>
             <a href="#contact" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Contact</a>
           </nav>
@@ -92,24 +93,28 @@ function renderApp() {
       <!-- Mobile Navigation Drawer -->
       <div id="mobile-menu" class="hidden lg:hidden border-t border-paper-border dark:border-carbon-border bg-paper-light/98 dark:bg-carbon-dark/98 backdrop-blur-md transition-all duration-300 opacity-0 -translate-y-2">
         <nav class="max-w-6xl mx-auto px-6 py-6 flex flex-col space-y-4 text-xs font-mono uppercase tracking-widest text-neutral-700 dark:text-neutral-300">
+          <a href="#about" class="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors border-b border-neutral-200/50 dark:border-neutral-800/50">
+            <span>01. About</span>
+            <span class="text-neutral-400">→</span>
+          </a>
           <a href="#projects" class="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors border-b border-neutral-200/50 dark:border-neutral-800/50">
-            <span>01. Projects</span>
+            <span>02. Projects</span>
             <span class="text-neutral-400">→</span>
           </a>
           <a href="#experience" class="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors border-b border-neutral-200/50 dark:border-neutral-800/50">
-            <span>02. Experience</span>
+            <span>03. Experience</span>
             <span class="text-neutral-400">→</span>
           </a>
           <a href="#skills" class="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors border-b border-neutral-200/50 dark:border-neutral-800/50">
-            <span>03. Capabilities</span>
+            <span>04. Capabilities</span>
             <span class="text-neutral-400">→</span>
           </a>
           <a href="#certifications" class="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors border-b border-neutral-200/50 dark:border-neutral-800/50">
-            <span>04. Credentials</span>
+            <span>05. Credentials</span>
             <span class="text-neutral-400">→</span>
           </a>
           <a href="#contact" class="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors">
-            <span>05. Contact</span>
+            <span>06. Contact</span>
             <span class="text-neutral-400">→</span>
           </a>
 
@@ -128,52 +133,36 @@ function renderApp() {
     </header>
 
     <main class="max-w-6xl mx-auto px-6 py-12 md:py-20 space-y-24 md:space-y-32">
-      <!-- Hero Section: Editorial Statement & Large Portrait -->
-      <section class="space-y-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <!-- Left Column: Headline, Bio & CTAs -->
-          <div class="lg:col-span-7 space-y-8 order-2 lg:order-1">
-            <div class="space-y-4">
-              <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-                <span>${bio.location}</span>
-              </div>
-              <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight text-neutral-900 dark:text-neutral-50">
-                Software Developer building <span class="italic font-light">scalable</span> & dependable systems.
-              </h1>
-            </div>
-
-            <p class="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 font-normal leading-relaxed max-w-xl">
-              ${bio.bio}
-            </p>
-
-            <!-- Quick Action Row -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#projects" class="px-5 py-2.5 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity">
-                Explore Work ↓
-              </a>
-              <a href="${bio.resumeUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center">
-                <span>Resume (PDF)</span>
-                ${Icons.arrowUpRight}
-              </a>
-              <button id="copy-email-btn" data-email="${bio.email}" class="px-5 py-2.5 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center space-x-2">
-                <span id="copy-icon">${Icons.copy}</span>
-                <span id="copy-text">Copy Email</span>
-              </button>
-            </div>
+      <!-- Hero Section: Pure Typographic Editorial Statement -->
+      <section class="space-y-8 pt-4 sm:pt-8">
+        <div class="space-y-6 max-w-4xl">
+          <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+            <span>${bio.location}</span>
           </div>
+          <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal leading-[1.04] tracking-tight text-neutral-900 dark:text-neutral-50">
+            Software Developer building <span class="italic font-light">scalable</span> & dependable systems.
+          </h1>
+          <p class="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-normal leading-relaxed max-w-2xl pt-2">
+            ${bio.bio}
+          </p>
+        </div>
 
-          <!-- Right Column: Editorial Large Portrait Card -->
-          <div class="lg:col-span-5 flex flex-col items-center lg:items-end order-1 lg:order-2">
-            <div class="w-full max-w-sm sm:max-w-md lg:max-w-sm space-y-3">
-              <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card shadow-lg group">
-                <img src="${bio.avatar}" alt="${bio.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </div>
-              <div class="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-neutral-400 px-1">
-                <span>${bio.name}</span>
-                <span>${bio.location}</span>
-              </div>
-            </div>
-          </div>
+        <!-- Quick Action Row -->
+        <div class="flex flex-wrap items-center gap-3 pt-4">
+          <a href="#projects" class="px-6 py-3 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity">
+            Explore Work ↓
+          </a>
+          <a href="#about" class="px-5 py-3 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center">
+            <span>About Profile</span>
+          </a>
+          <a href="${bio.resumeUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center">
+            <span>Resume (PDF)</span>
+            ${Icons.arrowUpRight}
+          </a>
+          <button id="copy-email-btn" data-email="${bio.email}" class="px-5 py-3 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center space-x-2">
+            <span id="copy-icon">${Icons.copy}</span>
+            <span id="copy-text">Copy Email</span>
+          </button>
         </div>
       </section>
 
@@ -251,6 +240,66 @@ function renderApp() {
               </div>
             </article>
           `).join('')}
+        </div>
+      </section>
+
+      <!-- Dedicated About Section: Editorial Portrait & Background -->
+      <section id="about" class="space-y-8 scroll-mt-24">
+        <div class="pb-4 border-b border-paper-border dark:border-carbon-border">
+          <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">Profile</span>
+          <h2 class="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
+            About the Developer
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Editorial Portrait Card -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card shadow-lg group">
+              <img src="${bio.avatar}" alt="${bio.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-neutral-400 px-1">
+              <span class="font-medium text-neutral-900 dark:text-neutral-200">${bio.name}</span>
+              <span>${bio.location}</span>
+            </div>
+          </div>
+
+          <!-- Editorial Background & Philosophy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-3">
+              <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                Background & Approach
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
+                Building reliable software designed for resilience, clarity, and real-world scale.
+              </h3>
+            </div>
+
+            <p class="text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              ${bio.bio}
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-paper-border dark:border-carbon-border text-xs font-mono">
+              <div class="p-4 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border space-y-1">
+                <span class="text-neutral-400 uppercase">Focus Areas</span>
+                <p class="font-medium text-neutral-800 dark:text-neutral-200">Mobile Apps, Full-Stack APIs & DevOps</p>
+              </div>
+              <div class="p-4 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border space-y-1">
+                <span class="text-neutral-400 uppercase">Education</span>
+                <p class="font-medium text-neutral-800 dark:text-neutral-200">BS in Information Technology (CTU)</p>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href="${bio.resumeUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity inline-flex items-center">
+                <span>View Full CV</span>
+                ${Icons.arrowUpRight}
+              </a>
+              <a href="mailto:${bio.email}" class="px-5 py-2.5 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors">
+                Contact Directly
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
