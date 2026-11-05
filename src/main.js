@@ -188,14 +188,14 @@ function renderApp() {
           </div>
 
           <!-- Filter Pill Tabs -->
-          <div class="flex items-center space-x-1 p-1 rounded-md bg-neutral-100 dark:bg-neutral-900 border border-paper-border dark:border-carbon-border text-xs font-mono">
-            <button class="filter-btn px-3 py-1.5 rounded transition-colors ${activeProjectFilter === 'all' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="all">
+          <div class="w-full sm:w-auto overflow-x-auto flex items-center space-x-1 p-1 rounded-md bg-neutral-100 dark:bg-neutral-900 border border-paper-border dark:border-carbon-border text-xs font-mono">
+            <button class="filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors ${activeProjectFilter === 'all' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="all">
               All (${sortedProjects.length})
             </button>
-            <button class="filter-btn px-3 py-1.5 rounded transition-colors ${activeProjectFilter === 'featured' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="featured">
+            <button class="filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors ${activeProjectFilter === 'featured' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="featured">
               Featured (${sortedProjects.filter(p => p.featured).length})
             </button>
-            <button class="filter-btn px-3 py-1.5 rounded transition-colors ${activeProjectFilter === 'mobile' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="mobile">
+            <button class="filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors ${activeProjectFilter === 'mobile' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="mobile">
               Mobile
             </button>
           </div>
