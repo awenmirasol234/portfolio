@@ -130,8 +130,8 @@ export default function CertificationsSection({ theme: propTheme, onSelectCert }
   const activeCert = certifications[activeIndex] || certifications[0];
 
   return (
-    <section id="certifications" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
-      <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
+    <section id="certifications" className="space-y-4 sm:space-y-8 scroll-mt-28 md:scroll-mt-32">
+      <div className="pb-3 sm:pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
           Validation
         </span>
@@ -142,7 +142,7 @@ export default function CertificationsSection({ theme: propTheme, onSelectCert }
 
       <div className="w-full flex flex-col items-center">
         {/* 3D Card Stack Stage */}
-        <div className="w-full h-[430px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
+        <div className="w-full h-[370px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
           <CardSwap
             ref={cardSwapRef}
             width={cardWidth}
@@ -172,7 +172,7 @@ export default function CertificationsSection({ theme: propTheme, onSelectCert }
         </div>
 
         {/* Stack Navigation & Meta Toolbar */}
-        <div className="w-full max-w-[700px] mt-4 px-3 py-3 rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+        <div className="w-full max-w-[700px] mt-2 sm:mt-4 px-3 py-3 rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
           {/* Left: Active Certificate Index & Details */}
           <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
             <span className="px-2 py-1 text-xs font-mono font-semibold uppercase rounded bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex-shrink-0">
