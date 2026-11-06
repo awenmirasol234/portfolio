@@ -1,18 +1,38 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { gsap } from 'gsap';
 import { bio } from '@/data';
-import { CodeIcon } from '@/components/common';
+
+const TARGET_TEXT = (bio.name || 'AL DUANE MIRASOL').toUpperCase();
+const ASCII_GLYPHS = '=+xX0S8#@!/\\{}[]*~:;?%&';
 
 /**
- * Minimal Editorial Splash Screen
- * Presents a focused, pure centered wordmark and quiet progress indicator
- * before smoothly lifting as a curtain to reveal the portfolio.
+ * Returns text with resolved characters up to current progress,
+ * and scrambled ASCII glyphs for the remaining characters.
+ */
+function getDecryptedText(progress) {
+  if (progress >= 100) return TARGET_TEXT;
+
+  const resolvedCount = Math.floor((progress / 100) * TARGET_TEXT.length);
+  return TARGET_TEXT.split('')
+    .map((char, index) => {
+      if (char === ' ') return ' ';
+      if (index < resolvedCount) return char;
+      return ASCII_GLYPHS[Math.floor(Math.random() * ASCII_GLYPHS.length)];
+    })
+    .join('');
+}
+
+/**
+ * ASCII Decryption & Terminal Boot Splash Screen
+ * Features a dynamic character-by-character text resolver that synergizes
+ * with the ambient background ASCII canvas before lifting smoothly into the portfolio.
  *
  * @param {Function} onReveal - Called when the curtain begins lifting to synchronize hero animation.
  * @param {Function} onComplete - Called when the curtain lift completes and the component unmounts.
  */
 export default function SplashScreen({ onReveal, onComplete }) {
   const [progress, setProgress] = useState(0);
+  const [displayText, setDisplayText] = useState(() => getDecryptedText(0));
   const [isVisible, setIsVisible] = useState(true);
   const containerRef = useRef(null);
   const contentRef = useRef(null);
@@ -25,6 +45,7 @@ export default function SplashScreen({ onReveal, onComplete }) {
 
     if (prefersReducedMotion) {
       setProgress(100);
+      setDisplayText(TARGET_TEXT);
       setIsVisible(false);
       callbacksRef.current.onReveal?.();
       callbacksRef.current.onComplete?.();
@@ -36,20 +57,22 @@ export default function SplashScreen({ onReveal, onComplete }) {
     const ctx = gsap.context(() => {
       const masterTl = gsap.timeline();
 
-      // Smooth numeric progress from 0 to 100
+      // Progressive character decryption and progress interpolation
       masterTl.to(progressObj, {
         value: 100,
-        duration: 1.05,
+        duration: 1.15,
         ease: 'power2.out',
         onUpdate: () => {
-          setProgress(Math.floor(progressObj.value));
+          const curVal = Math.floor(progressObj.value);
+          setProgress(curVal);
+          setDisplayText(getDecryptedText(curVal));
         }
       });
 
-      // Brief hold at 100%
-      masterTl.to({}, { duration: 0.1 });
+      // Brief hold at 100% when fully decrypted
+      masterTl.to({}, { duration: 0.12 });
 
-      // Subtle fade of center mark
+      // Subtle fade of center terminal content
       masterTl.to(contentRef.current, {
         opacity: 0,
         y: -14,
@@ -85,38 +108,43 @@ export default function SplashScreen({ onReveal, onComplete }) {
     <aside
       ref={containerRef}
       role="status"
-      aria-label="Loading portfolio"
+      aria-label="Initializing portfolio"
       className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-paper-light dark:bg-carbon-dark text-neutral-900 dark:text-neutral-100 select-none overflow-hidden"
     >
       <div
         ref={contentRef}
-        className="flex flex-col items-center text-center space-y-3"
+        className="flex flex-col items-center text-center space-y-4 max-w-xl w-full"
       >
-        {/* Coding Icon */}
-        <div className="text-neutral-800 dark:text-neutral-200 mb-0.5" aria-hidden="true">
-          <CodeIcon className="w-8 h-8 sm:w-9 sm:h-9" />
+        {/* Terminal Header Prompt */}
+        <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 dark:text-neutral-400">
+          <span className="text-emerald-500 font-bold">&gt;</span>
+          <span>adm.dev --init</span>
         </div>
 
-        {/* Minimal Wordmark */}
-        <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-neutral-900 dark:text-neutral-100">
-          {bio.name}
+        {/* Decrypting Main Title */}
+        <h1 className="font-mono text-2xl sm:text-4xl md:text-5xl font-bold tracking-wider sm:tracking-widest text-neutral-900 dark:text-neutral-100 select-none uppercase">
+          {displayText}
         </h1>
 
-        {/* Slender Hairline Progress Track */}
-        <div className="w-32 sm:w-40 h-[1.5px] bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden mt-2">
-          <div
-            className="h-full bg-neutral-900 dark:bg-neutral-100 rounded-full transition-all duration-75 ease-out"
-            style={{ width: `${progress}%` }}
-          />
+        {/* Terminal Progress Readout */}
+        <div className="flex items-center gap-3 text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-2">
+          <span className="tabular-nums">[{String(progress).padStart(3, '0')}%]</span>
+          <div className="w-28 sm:w-40 h-[1.5px] bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-neutral-900 dark:bg-neutral-100 transition-all duration-75"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <span
+            className={
+              progress === 100
+                ? 'text-emerald-500 font-semibold'
+                : 'text-neutral-500 dark:text-neutral-400'
+            }
+          >
+            {progress === 100 ? 'READY' : 'DECRYPTING'}
+          </span>
         </div>
-
-        {/* Quiet Tabular Counter */}
-        <span
-          className="font-mono text-xs text-neutral-400 dark:text-neutral-500 tabular-nums tracking-wider"
-          aria-live="polite"
-        >
-          {progress}%
-        </span>
       </div>
     </aside>
   );
