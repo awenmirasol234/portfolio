@@ -2,6 +2,7 @@ import './styles/main.css'
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import ProjectsScrollStack from './components/ProjectsScrollStack.jsx'
+import AboutProfileCard from './components/AboutProfileCard.jsx'
 import {
   bio,
   certifications,
@@ -18,6 +19,7 @@ import {
 let selectedProject = null
 let selectedCert = null
 let projectsRoot = null
+let aboutProfileRoot = null
 
 // Real-time Manila / Cebu time formatter
 function getLocalTime() {
@@ -58,6 +60,13 @@ function renderApp() {
       projectsRoot.unmount()
     } catch (e) {}
     projectsRoot = null
+  }
+
+  if (aboutProfileRoot) {
+    try {
+      aboutProfileRoot.unmount()
+    } catch (e) {}
+    aboutProfileRoot = null
   }
 
   app.innerHTML = `
@@ -191,15 +200,9 @@ function renderApp() {
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start">
-          <!-- Editorial Portrait Card -->
-          <div class="md:col-span-5 lg:col-span-5 space-y-4 max-w-xs sm:max-w-sm md:max-w-none mx-auto md:mx-0 w-full">
-            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card shadow-lg group">
-              <img src="${bio.avatar}" alt="${bio.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            </div>
-            <div class="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-neutral-400 px-1">
-              <span class="font-medium text-neutral-900 dark:text-neutral-200">${bio.name}</span>
-              <span>${bio.location}</span>
-            </div>
+          <!-- Editorial Portrait Card: Interactive Profile Card -->
+          <div class="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
+            <div id="about-profile-card-mount" class="w-full max-w-[340px]"></div>
           </div>
 
           <!-- Editorial Background & Philosophy -->
@@ -502,6 +505,18 @@ function renderApp() {
 
   setupEvents()
   updateProjectsStack()
+  mountAboutProfileCard()
+}
+
+function mountAboutProfileCard() {
+  const mountPoint = document.getElementById('about-profile-card-mount')
+  if (!mountPoint) return
+
+  if (!aboutProfileRoot) {
+    aboutProfileRoot = createRoot(mountPoint)
+  }
+
+  aboutProfileRoot.render(React.createElement(AboutProfileCard))
 }
 
 function updateProjectsStack() {
