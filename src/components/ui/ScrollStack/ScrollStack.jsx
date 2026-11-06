@@ -124,7 +124,6 @@ const ScrollStack = ({
       const stackTop = resolveOffset(settings.stackPosition, viewHeight);
       const offset = settings.itemStackDistance;
       const heights = slots.map(slot => slot.offsetHeight);
-      const tops = slots.map(slot => slot.getBoundingClientRect().top);
       const lastPin = stackTop + (slots.length - 1) * offset;
       const padTop = windowed ? 0 : stackTop;
       const endHeight =
@@ -146,18 +145,19 @@ const ScrollStack = ({
       });
       reach = Math.max(40, (heights[0] + settings.itemDistance - offset) / 2);
 
+      const currentScroll = readScroll();
       const depths = slots.map(() => 0);
       let lastCover = 0;
       for (let j = 1; j < slots.length; j++) {
-        const pinBefore = viewTop + stackTop + (j - 1) * offset;
-        const start = pinBefore + heights[j - 1];
-        const span = Math.max(1, start - pinBefore - offset);
-        const cover = Math.min(1, Math.max(0, (start - tops[j]) / span));
+        const span = Math.max(1, heights[j - 1] - offset);
+        const cover = Math.min(1, Math.max(0, (currentScroll - (points[j] - span)) / span));
         for (let i = 0; i < j; i++) depths[i] += cover;
         lastCover = cover;
       }
 
       const dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
+      const hasTilt = settings.tiltAmount !== 0 || settings.rotationAmount !== 0;
+
       slots.forEach((slot, i) => {
         const card = slot.firstElementChild;
         if (!card) return;
@@ -168,10 +168,13 @@ const ScrollStack = ({
         const turn = lean * settings.rotationAmount * (i % 2 ? -1 : 1);
         const blur = depth * settings.blurAmount;
         const dim = 1 - Math.pow(1 - dimStep, depth);
-        const transform =
-          depth < 0.0005
-            ? ''
-            : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        const transform = hasTilt
+          ? (depth < 0.0005
+              ? 'translateZ(0)'
+              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)}) translateZ(0)`)
+          : (depth < 0.0005
+              ? 'translateZ(0)'
+              : `scale(${scale.toFixed(4)}) translateZ(0)`);
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
         });
@@ -247,7 +250,7 @@ const ScrollStack = ({
 
     const onScroll = () => {
       schedule();
-      if (!gliding) settleSoon();
+      if (settingsRef.current?.snap && !gliding) settleSoon();
     };
 
     const onWheel = event => {
@@ -271,7 +274,7 @@ const ScrollStack = ({
     const onRelease = () => {
       if (!pressed) return;
       pressed = false;
-      settleSoon();
+      if (settingsRef.current?.snap) settleSoon();
     };
 
     const observer = new ResizeObserver(schedule);
