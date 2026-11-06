@@ -10,7 +10,7 @@ export default function ExperienceSection() {
           Track Record
         </span>
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-          Experience & Engagement
+          Experience
         </h2>
       </div>
 
