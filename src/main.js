@@ -100,9 +100,8 @@ function renderApp() {
     <!-- Ambient Background ASCII Gradient -->
     <div id="bg-gradient-ascii-mount" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
 
-    <div class="relative z-10 flex flex-col min-h-screen">
-      <!-- Top Editorial Header & Masthead -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-light/85 dark:bg-carbon-dark/85 border-b border-paper-border dark:border-carbon-border transition-colors">
+    <!-- Top Editorial Header & Masthead (Fixed to Viewport) -->
+    <header class="fixed top-0 left-0 right-0 z-40 w-full backdrop-blur-md bg-paper-light/85 dark:bg-carbon-dark/85 border-b border-paper-border dark:border-carbon-border transition-colors">
       <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <a href="#" class="group flex items-center">
           <span class="font-serif text-lg font-semibold tracking-tight group-hover:opacity-70 transition-opacity">
@@ -134,7 +133,7 @@ function renderApp() {
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-menu" class="hidden lg:hidden border-t border-paper-border dark:border-carbon-border bg-paper-light/98 dark:bg-carbon-dark/98 backdrop-blur-md transition-all duration-300 opacity-0 -translate-y-2">
+      <div id="mobile-menu" class="w-full hidden lg:hidden border-t border-paper-border dark:border-carbon-border bg-paper-light/98 dark:bg-carbon-dark/98 backdrop-blur-md transition-all duration-300 opacity-0 -translate-y-2">
         <nav class="max-w-6xl mx-auto px-6 py-6 flex flex-col space-y-4 text-xs font-mono uppercase tracking-widest text-neutral-700 dark:text-neutral-300">
           <a href="#about" class="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors border-b border-neutral-200/50 dark:border-neutral-800/50">
             <span>01. About</span>
@@ -174,7 +173,8 @@ function renderApp() {
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-6 pt-8 sm:pt-12 pb-16 md:pb-24 space-y-24 md:space-y-32">
+    <div class="relative z-10 w-full min-h-screen">
+    <main class="max-w-6xl mx-auto px-6 pt-24 sm:pt-28 pb-16 md:pb-24 space-y-24 md:space-y-32">
       <!-- Hero Section: Pure Typographic Editorial Statement -->
       <section class="space-y-8">
         <div class="space-y-6 max-w-4xl">

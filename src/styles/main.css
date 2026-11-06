@@ -31,9 +31,10 @@
   background: rgba(120, 120, 120, 0.45);
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling with sticky/fixed navbar clearance */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 /* Modal animation utilities */
