@@ -36,7 +36,7 @@ export default function ProjectsSection({ onSelectProject }) {
             smoothScroll={false}
             useWindowScroll={true}
           >
-            {projects.map((project, idx) => (
+            {projects.map((project) => (
               <ScrollStackItem
                 key={project.slug}
                 itemClassName="group cursor-pointer p-5 sm:p-7 md:p-8 h-[440px] md:h-[360px]"
@@ -59,15 +59,14 @@ export default function ProjectsSection({ onSelectProject }) {
                     <div className="space-y-3">
                       {/* Badges Row */}
                       <div className="flex items-center space-x-2 text-xs font-mono">
-                        <span className="px-2 py-0.5 text-[10px] font-mono uppercase font-semibold bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 rounded">
-                          0{idx + 1}
-                        </span>
                         {project.featured && (
-                          <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded border border-neutral-300 dark:border-neutral-700">
-                            Featured
-                          </span>
+                          <>
+                            <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded border border-neutral-300 dark:border-neutral-700">
+                              Featured
+                            </span>
+                            <span className="text-neutral-400 select-none">•</span>
+                          </>
                         )}
-                        <span className="text-neutral-400 select-none">•</span>
                         <span className="text-neutral-500 dark:text-neutral-400 uppercase">{project.type}</span>
                         <span className="text-neutral-400 select-none">•</span>
                         <span className="text-neutral-500 dark:text-neutral-400">{project.year}</span>
