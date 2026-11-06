@@ -97,12 +97,32 @@ export const projects = [
     links: { github: null, demo: null },
     year: 2024,
   },
+  {
+    id: 6,
+    slug: 'volleyboard-scoreboard',
+    status: 'completed',
+    featured: true,
+    title: 'Volleyball Scoreboard',
+    description:
+      'A LAN-only live volleyball scoreboard and match management system providing real-time WebSocket synchronization between an operator console and a spectator TV display.',
+    highlights: [
+      'Real-time WebSocket synchronization with automatic reconnect and HTTP polling fallback',
+      'Dual-surface architecture separating operator console and fullscreen TV feed',
+      'Configurable rally-point scoring engine (best-of-3 / best-of-5) with offline SQLite persistence',
+    ],
+    role: 'Full-Stack Developer',
+    type: 'web',
+    technologies: ['React', 'TypeScript', 'Fastify', 'Node.js', 'WebSockets', 'SQLite', 'Docker'],
+    thumbnail: '/images/projects/volleyboard-thumbnail.webp',
+    links: {
+      github: 'https://github.com/awenmirasol234/volleyboard-scoreboard',
+      demo: null,
+    },
+    year: 2026,
+  }
 ]
 
-/** Same sort as the homepage projects grid (featured first, then year desc). */
+/** Default project display order following id. */
 export function getSortedProjects() {
-  return [...projects].sort((a, b) => {
-    if (a.featured !== b.featured) return a.featured ? -1 : 1
-    return b.year - a.year
-  })
+  return [...projects].sort((a, b) => a.id - b.id)
 }
