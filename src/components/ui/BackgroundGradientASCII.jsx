@@ -1,27 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import GradientASCII from './GradientASCII/GradientASCII';
+import { useTheme } from '../../hooks/useTheme';
 
 export default function BackgroundGradientASCII() {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof document !== 'undefined') {
-      return document.documentElement.classList.contains('dark');
-    }
-    return true;
-  });
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      const darkActive = document.documentElement.classList.contains('dark');
-      setIsDark(darkActive);
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  const { isDark } = useTheme();
 
   // Theme palettes and opacities designed for subtle, high-legibility ambient background
   const colors = isDark

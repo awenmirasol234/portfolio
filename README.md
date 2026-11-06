@@ -1,38 +1,70 @@
 # Portfolio
 
-A data-driven static portfolio site. Content lives in JavaScript modules; assets are served from `public/`.
+A modern, data-driven developer portfolio built with React 19, Vite, and Tailwind CSS. Content lives cleanly in ES modules under `data/`, while static assets are served from `public/`.
 
-## Status
+## Tech Stack
 
-No build step yet. There is no `package.json` or entry point: the site is content and assets only. Adding a framework or bundler later is a separate task.
+- **Framework**: React 19
+- **Bundler & Dev Server**: Vite 6
+- **Styling**: Tailwind CSS 3 (with custom Paper/Carbon editorial themes)
+- **Icons**: `@hugeicons/react` + custom SVG icons
+- **Visual Effects**: 3D Card Swap, Scroll Stack, Border Glow, Interactive Profile Card, and WebGL ASCII background
 
-## Layout
+## Project Layout
 
 ```
-data/       Content as ES modules, re-exported through data/index.js
-public/     Static assets, referenced from the site root (/icons/..., /images/...)
-.agents/    Agent skills and tooling, not site code
+data/                       # Content definitions as pure ES modules
+public/                     # Static assets referenced from root (/icons/..., /images/...)
+src/
+├── main.jsx                # Single React root entry point
+├── App.jsx                 # Top-level application orchestrator & layout
+├── hooks/
+│   └── useTheme.js         # Reactive light/dark theme hook
+├── components/
+│   ├── common/             # Reusable UI chrome (Modals, Toast, Icons)
+│   ├── layout/             # Application shell (Navbar, Footer)
+│   ├── sections/           # Modular content sections (Hero, Projects, About, etc.)
+│   └── ui/                 # Interactive 3D and canvas effect primitives
+└── styles/
+    └── main.css            # Tailwind directives and utility classes
 ```
 
-## Editing content
+## Getting Started
 
-Change the files in `data/`:
+```bash
+# Install dependencies
+npm install
 
-| File              | Content                          |
-| ----------------- | -------------------------------- |
-| `bio.js`          | Name, role, contact, social links |
-| `projects.js`     | Project cards and thumbnails      |
-| `experience.js`   | Work history                     |
-| `skills.js`       | Skill categories and icons       |
-| `certifications.js` | Certificates and thumbnails    |
-| `education.js`    | Education                        |
-| `faqs.js`         | FAQ entries                      |
-| `navigation.js`   | Nav, footer nav, section ids     |
+# Start local development server
+npm run dev
 
-Asset paths are root-absolute: `/icons/python.svg`, `/images/avatar/avatar.webp`. Every path in `data/` must exist under `public/` with the same name.
+# Build for production
+npm run build
+
+# Preview production build locally
+npm run preview
+```
+
+## Editing Content
+
+Update the data files in `data/`:
+
+| File | Content |
+|---|---|
+| `bio.js` | Name, role, contact, bio, and social links |
+| `projects.js` | Project cards, highlights, tags, and thumbnails |
+| `experience.js` | Career chronology, roles, and responsibilities |
+| `skills.js` | Categorized technical capabilities and icons |
+| `certifications.js` | Credentials, issuers, years, and preview images |
+| `education.js` | Degree, institution, and background |
+| `faqs.js` | FAQ questions and answers |
+| `navigation.js` | Main navbar links and anchor IDs |
+
+Asset paths are root-absolute: `/icons/python.svg`, `/images/avatar/avatar.webp`. Every path in `data/` corresponds to a file under `public/`.
 
 ## Conventions
 
-- New content goes in `data/`, not in markup.
-- Images are `.webp`; icons are `.svg`.
-- Keep filenames lowercase and hyphenated.
+- **Content separation**: All personal content lives in `data/`, not hardcoded into components.
+- **Component modularity**: Sections live in `src/components/sections/`; reusable primitives live in `src/components/ui/`.
+- **Assets**: Images are `.webp`; tech and brand icons are `.svg`.
+- **Naming**: Keep file names lowercase and hyphenated for assets; PascalCase for React components.

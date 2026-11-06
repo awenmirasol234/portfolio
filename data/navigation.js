@@ -3,24 +3,23 @@ export const sectionIds = [
   'projects',
   'experience',
   'skills',
-  'credentials',
+  'certifications',
   'contact',
-]
+];
 
 export const navItems = [
-  { href: '/#about', label: 'About' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#skills', label: 'Skills' },
-  { href: '/#credentials', label: 'Credentials' },
-  { href: '/#contact', label: 'Contact' },
-]
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Capabilities' },
+  { href: '#certifications', label: 'Credentials' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export const footerNavItems = [
-  { href: '/#about', label: 'About' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#skills', label: 'Skills' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/#contact', label: 'Contact' },
-]
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Capabilities' },
+  { href: '#contact', label: 'Contact' },
+];

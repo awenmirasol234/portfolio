@@ -9,6 +9,7 @@ export const bio = {
   social: {
     github: 'https://github.com/awenmirasol234',
     linkedin: 'https://www.linkedin.com/in/al-duane-mirasol-868a7731b',
+    x: 'https://x.com/AlDuane86906',
     facebook: 'https://x.com/AlDuane86906',
   },
-}
+};
