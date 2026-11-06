@@ -8,14 +8,15 @@ export default function CertModal({ cert, onClose }) {
     <Modal
       isOpen={Boolean(cert)}
       onClose={onClose}
-      maxWidth="max-w-2xl"
+      maxWidth="max-w-4xl lg:max-w-5xl"
       ariaLabel={cert.title}
     >
-      <div className="aspect-[4/3] w-full bg-neutral-900">
+      <div className="w-full bg-neutral-950 flex items-center justify-center p-2 sm:p-4 min-h-[320px] max-h-[75vh] overflow-hidden">
         <img
           src={cert.thumbnail}
           alt={cert.title}
-          className="w-full h-full object-contain"
+          className="w-full h-auto max-h-[70vh] object-contain rounded shadow-2xl"
+          loading="eager"
         />
       </div>
       <div className="p-5 border-t border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card">

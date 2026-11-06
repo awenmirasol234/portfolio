@@ -24,8 +24,17 @@ export default function CertificationsSection({ theme, onSelectCert }) {
   }, []);
 
   const isMobile = viewportWidth < 640;
-  const cardWidth = isMobile ? Math.min(310, Math.max(260, viewportWidth - 64)) : 540;
-  const cardHeight = isMobile ? Math.round(cardWidth * 0.75) : 380;
+  const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
+  const cardWidth = isMobile
+    ? Math.min(310, Math.max(260, viewportWidth - 64))
+    : isTablet
+    ? 500
+    : 580;
+  const cardHeight = isMobile
+    ? Math.round(cardWidth * 0.75)
+    : isTablet
+    ? 380
+    : 410;
 
   useEffect(() => {
     activeIndexRef.current = activeIndex;
