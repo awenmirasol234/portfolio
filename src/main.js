@@ -340,12 +340,9 @@ function renderApp() {
         </div>
 
         <div class="divide-y divide-paper-border dark:divide-carbon-border border-y border-paper-border dark:border-carbon-border">
-          ${skills.map((category, idx) => `
+          ${skills.map((category) => `
             <div class="py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
-              <div class="lg:col-span-4 space-y-1">
-                <span class="text-[11px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
-                  0${idx + 1} // DOMAIN
-                </span>
+              <div class="lg:col-span-4">
                 <h3 class="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100">
                   ${category.category}
                 </h3>
