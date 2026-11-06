@@ -28,7 +28,7 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  min-height: 20rem;
+  height: 27.5rem;
   border-radius: 20px;
   background: #ffffff;
   color: #171717;
@@ -40,6 +40,12 @@
   will-change: transform;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .scroll-stack-card {
+    height: 22.5rem;
+  }
 }
 
 :is(.dark) .scroll-stack-card {

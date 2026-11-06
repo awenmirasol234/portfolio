@@ -30,7 +30,7 @@ export default function ProjectsScrollStack({ projects, onSelectProject }) {
         {projects.map((project, idx) => (
           <ScrollStackItem
             key={project.slug}
-            itemClassName="group cursor-pointer p-5 sm:p-7 md:p-8"
+            itemClassName="group cursor-pointer p-5 sm:p-7 md:p-8 h-[440px] md:h-[360px]"
           >
             <div
               className="h-full flex flex-col md:flex-row items-stretch gap-6 md:gap-8 justify-between"
@@ -102,7 +102,7 @@ export default function ProjectsScrollStack({ projects, onSelectProject }) {
               </div>
 
               {/* Right Column: Visual Thumbnail */}
-              <div className="w-full md:w-5/12 aspect-[16/10] md:aspect-auto rounded-xl overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
+              <div className="w-full md:w-5/12 h-44 sm:h-52 md:h-full rounded-xl overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
                 <img
                   src={project.thumbnail}
                   alt={project.title}
