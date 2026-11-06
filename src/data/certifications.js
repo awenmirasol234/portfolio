@@ -9,6 +9,14 @@ export const certifications = [
   },
   {
     id: 2,
+    title: 'Electronic Scoreboard System Citation',
+    issuer: 'Cebu Technological University',
+    status: 'no-expiry',
+    issuedYear: 2026,
+    thumbnail: '/images/certificates/electronic-scoreboard-system.webp',
+  },
+  {
+    id: 3,
     title: 'Introduction to Penetration Testing',
     issuer: 'Security Blue Team',
     status: 'no-expiry',
@@ -16,7 +24,7 @@ export const certifications = [
     thumbnail: '/images/certificates/introduction-to-penetration-testing-course.webp',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Introduction to Dark Web Operations',
     issuer: 'Security Blue Team',
     status: 'no-expiry',
@@ -24,7 +32,7 @@ export const certifications = [
     thumbnail: '/images/certificates/introduction-to-dark-web-operations-course.webp',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Introduction to Vulnerability Management',
     issuer: 'Security Blue Team',
     status: 'no-expiry',
@@ -32,7 +40,7 @@ export const certifications = [
     thumbnail: '/images/certificates/introduction-to-vulnerability-management-course.webp',
   },
   {
-    id: 5,
+    id: 6,
     title: 'Introduction to Cybersecurity',
     issuer: 'Cisco Networking Academy',
     status: 'no-expiry',
