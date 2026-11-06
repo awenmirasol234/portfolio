@@ -1,23 +1,64 @@
 # Dependencies
 node_modules/
+.pnp/
+.pnp.js
 
-# Environment
-.env
-.env.*
-
-# Build output
+# Production Build Outputs
 dist/
+dist-ssr/
 build/
 out/
+*.local
 
-# Logs
+# Environment & Secrets (Never commit credentials)
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+*.cert
+
+# Logs & Diagnostics
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Editors
+# Editor & IDE Directories
 .vscode/
 .idea/
+*.sublime-project
+*.sublime-workspace
+.cursor/
 
-# OS
+# OS Specific Junk Files
+# macOS
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+# Windows
 Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+# Linux
+*~
+
+# Temporary, Cache & Diagnostic Artifacts
+.cache/
+.parcel-cache/
+.eslintcache/
+.stylelintcache/
+coverage/
+*.lcov
+.nyc_output/
+tmp/
+temp/
+.taste-skill/
