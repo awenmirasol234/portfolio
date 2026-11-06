@@ -28,7 +28,7 @@ export default function ProjectsSection({ onSelectProject }) {
             key={stackKey}
             itemDistance={50}
             itemStackDistance={24}
-            stackPosition="90px"
+            stackPosition="17%"
             itemScale={0.04}
             baseScale={0.84}
             dimAmount={0.15}
