@@ -29,8 +29,8 @@ const PAUSE_ON_HOVER = true;
 const DRAGGABLE = true;
 
 // Mobile Card Tuning (< 640px)
-const MOBILE_CARD_MAX_WIDTH = 350;
-const MOBILE_CARD_HEIGHT_RATIO = 0.83;
+const MOBILE_CARD_MAX_WIDTH = 440;
+const MOBILE_CARD_HEIGHT_RATIO = 0.85;
 
 export default function CertificationsSection({ onSelectCert }) {
   const { theme } = useTheme();
@@ -51,7 +51,7 @@ export default function CertificationsSection({ onSelectCert }) {
   const isMobile = viewportWidth < 640;
   const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
   const cardWidth = isMobile
-    ? Math.min(MOBILE_CARD_MAX_WIDTH, Math.max(290, viewportWidth - 32))
+    ? Math.min(MOBILE_CARD_MAX_WIDTH, Math.max(280, viewportWidth - 56))
     : isTablet
     ? 500
     : 580;
@@ -100,7 +100,7 @@ export default function CertificationsSection({ onSelectCert }) {
             </div>
 
             {/* Center: Certificate Preview with Rim */}
-            <div className="relative flex-1 my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)] shadow-inner">
+            <div className="relative flex-1 my-2.5 sm:my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)] shadow-inner">
               <img
                 src={cert.thumbnail}
                 alt={cert.title}
@@ -115,7 +115,7 @@ export default function CertificationsSection({ onSelectCert }) {
               <h3 className="font-serif text-base sm:text-lg font-normal truncate">
                 {cert.title}
               </h3>
-              <span className="text-xs font-mono opacity-70 hover:opacity-100 flex-shrink-0 flex items-center gap-1 transition-opacity">
+              <span className="text-xs font-mono opacity-80 hover:opacity-100 flex-shrink-0 flex items-center gap-1 transition-opacity">
                 <span>View</span>
                 <span>↗</span>
               </span>
@@ -141,13 +141,13 @@ export default function CertificationsSection({ onSelectCert }) {
 
       <div className="w-full flex flex-col items-center">
         {/* 3D Card Stack Stage */}
-        <div className="w-full h-[370px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
+        <div className="w-full h-[395px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
           <CardSwap
             ref={cardSwapRef}
             width={cardWidth}
             height={cardHeight}
-            cardDistance={isMobile ? Math.min(22, parseFloat(CARD_DISTANCE)) : CARD_DISTANCE}
-            verticalDistance={isMobile ? Math.min(26, parseFloat(VERTICAL_DISTANCE)) : VERTICAL_DISTANCE}
+            cardDistance={isMobile ? 16 : CARD_DISTANCE}
+            verticalDistance={isMobile ? 22 : VERTICAL_DISTANCE}
             depth={DEPTH}
             skewAmount={SKEW}
             visibleCards={VISIBLE_CARDS}
@@ -161,7 +161,7 @@ export default function CertificationsSection({ onSelectCert }) {
             autoplay={AUTOPLAY}
             pauseOnHover={PAUSE_ON_HOVER}
             draggable={DRAGGABLE}
-            pad={isMobile ? 12 : 32}
+            pad={isMobile ? 8 : 32}
             theme={theme}
             onChange={handleCardChange}
             onCardClick={handleCardClick}
