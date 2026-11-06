@@ -14,7 +14,7 @@ export default function Footer() {
             Inquiries · Free Systems Session
           </span>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-neutral-900 dark:text-neutral-50 tracking-tight">
-            Turn your problems into systems.
+            Let's build systems that work for you.
           </h2>
 
           <div className="space-y-3 pt-1 max-w-xl">
