@@ -27,6 +27,10 @@ const AUTOPLAY = true;
 const PAUSE_ON_HOVER = true;
 const DRAGGABLE = true;
 
+// Mobile Card Tuning (< 640px)
+const MOBILE_CARD_MAX_WIDTH = 350;
+const MOBILE_CARD_HEIGHT_RATIO = 0.83;
+
 export default function CertificationsSection({ theme, onSelectCert }) {
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1024
@@ -45,12 +49,12 @@ export default function CertificationsSection({ theme, onSelectCert }) {
   const isMobile = viewportWidth < 640;
   const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
   const cardWidth = isMobile
-    ? Math.min(310, Math.max(260, viewportWidth - 64))
+    ? Math.min(MOBILE_CARD_MAX_WIDTH, Math.max(290, viewportWidth - 32))
     : isTablet
     ? 500
     : 580;
   const cardHeight = isMobile
-    ? Math.round(cardWidth * 0.75)
+    ? Math.round(cardWidth * MOBILE_CARD_HEIGHT_RATIO)
     : isTablet
     ? 380
     : 410;
@@ -83,13 +87,13 @@ export default function CertificationsSection({ theme, onSelectCert }) {
 
       <div className="w-full flex flex-col items-center">
         {/* 3D Card Stack Stage */}
-        <div className="w-full h-[380px] sm:h-[480px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
+        <div className="w-full h-[430px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
           <CardSwap
             ref={cardSwapRef}
             width={cardWidth}
             height={cardHeight}
-            cardDistance={CARD_DISTANCE}
-            verticalDistance={VERTICAL_DISTANCE}
+            cardDistance={isMobile ? Math.min(22, parseFloat(CARD_DISTANCE)) : CARD_DISTANCE}
+            verticalDistance={isMobile ? Math.min(26, parseFloat(VERTICAL_DISTANCE)) : VERTICAL_DISTANCE}
             depth={DEPTH}
             skewAmount={SKEW}
             visibleCards={VISIBLE_CARDS}
