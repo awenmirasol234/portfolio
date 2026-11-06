@@ -14,9 +14,21 @@ export default function CertificationsCardSwap({ onSelectCert }) {
       ? 'dark'
       : 'light'
   );
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
   const cardSwapRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mql = window.matchMedia('(max-width: 639px)');
+    const handler = (e) => setIsMobile(e.matches);
+    mql.addEventListener('change', handler);
+    setIsMobile(mql.matches);
+    return () => mql.removeEventListener('change', handler);
+  }, []);
 
   useEffect(() => {
     activeIndexRef.current = activeIndex;
@@ -51,13 +63,17 @@ export default function CertificationsCardSwap({ onSelectCert }) {
   return (
     <div className="w-full flex flex-col items-center">
       {/* 3D Card Stack Stage */}
-      <div className="w-full h-[520px] sm:h-[580px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
+      <div className="w-full h-[380px] sm:h-[480px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
         <CardSwap
           ref={cardSwapRef}
           preset="flat"
-          width={540}
-          height={380}
-          visibleCards={5}
+          width={isMobile ? 360 : 540}
+          height={isMobile ? 270 : 380}
+          cardDistance={isMobile ? 18 : 50}
+          verticalDistance={isMobile ? 22 : 46}
+          visibleCards={isMobile ? 3 : 5}
+          pad={isMobile ? 12 : 32}
+          cardRadius={isMobile ? 14 : 18}
           delay={4500}
           autoplay={true}
           pauseOnHover={true}

@@ -79,9 +79,10 @@ const DOWN = { x: 0, y: 1 };
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-const stackBounds = ({ width, height, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread }) => {
+const stackBounds = ({ width, height, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread, pad }) => {
   const slope = Math.tan((skewAmount * Math.PI) / 180);
   const spread = 1 + Math.max(0, hoverSpread);
+  const padding = pad ?? (width <= 400 ? 12 : 32);
   let minX = Infinity;
   let maxX = -Infinity;
   let minY = Infinity;
@@ -100,10 +101,10 @@ const stackBounds = ({ width, height, cardDistance, verticalDistance, depth, ske
     }
   }
   return {
-    width: Math.ceil(maxX - minX + PAD * 2),
-    height: Math.ceil(maxY - minY + PAD * 2),
-    originX: PAD - minX,
-    originY: PAD - minY
+    width: Math.ceil(maxX - minX + padding * 2),
+    height: Math.ceil(maxY - minY + padding * 2),
+    originX: padding - minX,
+    originY: padding - minY
   };
 };
 
@@ -155,6 +156,7 @@ const CardSwap = forwardRef(
       hoverSpread: propHoverSpread,
       dim = 0.5,
       cardRadius = 18,
+      pad: propPad,
       cardBg,
       intro = true,
       theme = 'dark',
@@ -204,9 +206,10 @@ const CardSwap = forwardRef(
           depth: Math.max(0, depth),
           skewAmount,
           visible,
-          hoverSpread
+          hoverSpread,
+          pad: propPad
         }),
-      [cardWidth, cardHeight, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread]
+      [cardWidth, cardHeight, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread, propPad]
     );
 
     settingsRef.current = {
