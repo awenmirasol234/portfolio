@@ -5,7 +5,7 @@ import AnimatedContent from '../ui/AnimatedContent';
 
 export default function Hero({ onCopyEmail, copied }) {
   return (
-    <section className="space-y-8">
+    <section className="min-h-[calc(100dvh-5rem)] flex flex-col justify-center py-12 sm:py-16 md:py-20 isolate relative w-full space-y-8">
       <AnimatedContent
         trigger="mount"
         distance={30}

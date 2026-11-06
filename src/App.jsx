@@ -53,7 +53,7 @@ export default function App() {
 
       {/* Main Content Layout */}
       <div className="relative z-10 w-full min-h-screen overflow-x-clip">
-        <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-32 space-y-36 md:space-y-48 lg:space-y-56">
+        <main className="max-w-6xl mx-auto px-6 space-y-16 md:space-y-24">
           <Hero onCopyEmail={handleCopyEmail} copied={copiedEmail} />
           <ProjectsSection onSelectProject={setSelectedProject} />
           <AboutSection theme={theme} />

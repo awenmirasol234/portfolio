@@ -7,7 +7,7 @@ export default function Footer() {
   const xLink = bio.social.x || bio.social.facebook;
 
   return (
-    <footer id="contact" className="pt-20 md:pt-28 pb-16 md:pb-24 border-t border-paper-border dark:border-carbon-border space-y-12 scroll-mt-28 md:scroll-mt-32">
+    <footer id="contact" className="min-h-screen flex flex-col justify-center py-16 md:py-24 border-t border-paper-border dark:border-carbon-border scroll-mt-20 md:scroll-mt-24 isolate relative w-full space-y-12">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-7 lg:col-span-8 space-y-5">
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">

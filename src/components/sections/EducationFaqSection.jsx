@@ -5,15 +5,16 @@ import AnimatedContent from '../ui/AnimatedContent';
 
 export default function EducationFaqSection({ isDark }) {
   return (
-    <section id="education" className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16 md:pt-20 border-t border-paper-border dark:border-carbon-border scroll-mt-28 md:scroll-mt-32">
-      {/* Education Column */}
-      <AnimatedContent
-        trigger="scroll"
-        distance={40}
-        duration={0.8}
-        threshold={0.1}
-        className="lg:col-span-5 space-y-6"
-      >
+    <section id="education" className="min-h-screen flex flex-col justify-center py-16 md:py-24 border-t border-paper-border dark:border-carbon-border scroll-mt-20 md:scroll-mt-24 isolate relative w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start w-full">
+        {/* Education Column */}
+        <AnimatedContent
+          trigger="scroll"
+          distance={40}
+          duration={0.8}
+          threshold={0.1}
+          className="lg:col-span-5 space-y-6"
+        >
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
             Academic
@@ -113,6 +114,7 @@ export default function EducationFaqSection({ isDark }) {
           ))}
         </div>
       </AnimatedContent>
+      </div>
     </section>
   );
 }

@@ -8,7 +8,7 @@ export default function ProjectsSection({ onSelectProject }) {
   const stackKey = projects.map((p) => p.slug).join(':');
 
   return (
-    <section id="projects" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section id="projects" className="min-h-screen flex flex-col justify-center py-16 md:py-24 scroll-mt-20 md:scroll-mt-24 isolate relative w-full space-y-8">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
           Catalogue / Index
@@ -32,7 +32,7 @@ export default function ProjectsSection({ onSelectProject }) {
             itemScale={0.04}
             baseScale={0.84}
             dimAmount={0.15}
-            holdDistance={200}
+            holdDistance={260}
             smoothScroll={false}
             useWindowScroll={true}
           >

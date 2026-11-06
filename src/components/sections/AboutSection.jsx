@@ -5,7 +5,7 @@ import { ArrowUpRightIcon } from '../common/Icons';
 
 export default function AboutSection({ theme }) {
   return (
-    <section id="about" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section id="about" className="min-h-screen flex flex-col justify-center py-16 md:py-24 scroll-mt-20 md:scroll-mt-24 isolate relative w-full space-y-8">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
           Profile
