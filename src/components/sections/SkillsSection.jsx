@@ -13,7 +13,7 @@ export default function SkillsSection() {
         </h2>
       </div>
 
-      <div className="divide-y divide-paper-border dark:divide-carbon-border border-y border-paper-border dark:border-carbon-border">
+      <div className="divide-y divide-paper-border dark:divide-carbon-border border-b border-paper-border dark:border-carbon-border">
         {skills.map((category) => (
           <div
             key={category.category}
