@@ -6,7 +6,7 @@ export default function SkillsSection() {
     <section id="skills" className="space-y-8 scroll-mt-24">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-          Capabilities
+          Skills
         </span>
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
           Technical Matrix
