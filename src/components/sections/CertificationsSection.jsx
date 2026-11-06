@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { CardSwap, Card } from '@/components/ui';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
@@ -18,10 +18,10 @@ const SKEW = "0deg";
 const VISIBLE_CARDS = 8;
 const CARD_RADIUS = "18px";
 const DELAY = 4000;
-const SPEED = 1;
-const BOUNCE = 0.35;
-const PARALLAX = 0.5;
-const HOVER_SPREAD = 0.12;
+const SPEED = 1.35;
+const BOUNCE = 0.22;
+const PARALLAX = 0.28;
+const HOVER_SPREAD = 0.08;
 const DIM = 0.5;
 const AUTOPLAY = true;
 const PAUSE_ON_HOVER = true;
@@ -63,14 +63,66 @@ export default function CertificationsSection({ theme, onSelectCert }) {
     activeIndexRef.current = activeIndex;
   }, [activeIndex]);
 
-  const handleCardClick = (clickedIndex) => {
+  const handleCardClick = useCallback((clickedIndex) => {
     if (clickedIndex === activeIndexRef.current) {
       const cert = certifications[clickedIndex];
       if (cert && onSelectCert) {
         onSelectCert(cert);
       }
     }
-  };
+  }, [onSelectCert]);
+
+  const handleCardChange = useCallback((newIndex) => {
+    setActiveIndex(newIndex);
+    activeIndexRef.current = newIndex;
+  }, []);
+
+  const cardElements = useMemo(
+    () =>
+      certifications.map((cert) => (
+        <Card key={cert.id} className="cursor-pointer select-none">
+          <div className="flex flex-col h-full p-4 sm:p-5 justify-between">
+            {/* Header: Issuer badge & Year */}
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-full bg-[var(--swap-badge)] grid place-items-center flex-shrink-0 text-[var(--swap-ink)]">
+                  <HugeiconsIcon icon={Certificate01Icon} size={16} strokeWidth={1.8} />
+                </span>
+                <span className="text-xs sm:text-sm font-mono font-medium truncate opacity-85">
+                  {cert.issuer}
+                </span>
+              </div>
+              <span className="text-[11px] sm:text-xs font-mono px-2.5 py-0.5 rounded bg-[var(--swap-badge)] font-semibold opacity-90 flex-shrink-0">
+                {cert.issuedYear}
+              </span>
+            </div>
+
+            {/* Center: Certificate Preview with Rim */}
+            <div className="relative flex-1 my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)] shadow-inner">
+              <img
+                src={cert.thumbnail}
+                alt={cert.title}
+                className="w-full h-full object-cover"
+                draggable={false}
+                loading="lazy"
+              />
+            </div>
+
+            {/* Footer: Credential Title & Inspection Cue */}
+            <div className="flex items-center justify-between gap-3 pt-1">
+              <h3 className="font-serif text-base sm:text-lg font-normal truncate">
+                {cert.title}
+              </h3>
+              <span className="text-xs font-mono opacity-70 hover:opacity-100 flex-shrink-0 flex items-center gap-1 transition-opacity">
+                <span>View</span>
+                <span>↗</span>
+              </span>
+            </div>
+          </div>
+        </Card>
+      )),
+    []
+  );
 
   const activeCert = certifications[activeIndex] || certifications[0];
 
@@ -109,53 +161,10 @@ export default function CertificationsSection({ theme, onSelectCert }) {
             draggable={DRAGGABLE}
             pad={isMobile ? 12 : 32}
             theme={theme}
-            onChange={(newIndex) => {
-              setActiveIndex(newIndex);
-              activeIndexRef.current = newIndex;
-            }}
+            onChange={handleCardChange}
             onCardClick={handleCardClick}
           >
-            {certifications.map((cert) => (
-              <Card key={cert.id} className="cursor-pointer select-none">
-                <div className="flex flex-col h-full p-4 sm:p-5 justify-between">
-                  {/* Header: Issuer badge & Year */}
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-8 h-8 rounded-full bg-[var(--swap-badge)] grid place-items-center flex-shrink-0 text-[var(--swap-ink)]">
-                        <HugeiconsIcon icon={Certificate01Icon} size={16} strokeWidth={1.8} />
-                      </span>
-                      <span className="text-xs sm:text-sm font-mono font-medium truncate opacity-85">
-                        {cert.issuer}
-                      </span>
-                    </div>
-                    <span className="text-[11px] sm:text-xs font-mono px-2.5 py-0.5 rounded bg-[var(--swap-badge)] font-semibold opacity-90 flex-shrink-0">
-                      {cert.issuedYear}
-                    </span>
-                  </div>
-
-                  {/* Center: Certificate Preview with Rim */}
-                  <div className="relative flex-1 my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)] shadow-inner">
-                    <img
-                      src={cert.thumbnail}
-                      alt={cert.title}
-                      className="w-full h-full object-cover transition-transform duration-500"
-                      draggable={false}
-                    />
-                  </div>
-
-                  {/* Footer: Credential Title & Inspection Cue */}
-                  <div className="flex items-center justify-between gap-3 pt-1">
-                    <h3 className="font-serif text-base sm:text-lg font-normal truncate">
-                      {cert.title}
-                    </h3>
-                    <span className="text-xs font-mono opacity-70 hover:opacity-100 flex-shrink-0 flex items-center gap-1 transition-opacity">
-                      <span>View</span>
-                      <span>↗</span>
-                    </span>
-                  </div>
-                </div>
-              </Card>
-            ))}
+            {cardElements}
           </CardSwap>
         </div>
 

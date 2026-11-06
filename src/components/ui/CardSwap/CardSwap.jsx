@@ -319,17 +319,47 @@ const CardSwap = forwardRef(
         const { el, shade } = card;
         if (!el) return;
         el.style.transform = `translate3d(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px, ${card.z.toFixed(2)}px) rotate(${card.r.toFixed(3)}deg) skewY(${s.skew}deg)`;
-        el.style.zIndex = String(layerOf(card));
+
+        const z = layerOf(card);
+        if (card.lastZ !== z) {
+          el.style.zIndex = String(z);
+          card.lastZ = z;
+        }
+
         const fade = clamp(s.visible - card.p, 0, 1);
-        el.style.opacity = fade < 1 ? fade.toFixed(3) : '';
-        el.style.visibility = fade <= 0.001 ? 'hidden' : '';
+        const opacity = fade < 1 ? fade.toFixed(3) : '';
+        if (card.lastOpacity !== opacity) {
+          el.style.opacity = opacity;
+          card.lastOpacity = opacity;
+        }
+
+        const isHidden = fade <= 0.001;
+        if (card.lastHidden !== isHidden) {
+          el.style.visibility = isHidden ? 'hidden' : '';
+          card.lastHidden = isHidden;
+        }
+
         if (shade) {
           const depthT = clamp(card.p / Math.max(1, s.visible - 1), 0, 1);
-          shade.style.opacity = (s.dim * 0.62 * depthT).toFixed(3);
+          const shadeOpacity = (s.dim * 0.62 * depthT).toFixed(3);
+          if (card.lastShadeOpacity !== shadeOpacity) {
+            shade.style.opacity = shadeOpacity;
+            card.lastShadeOpacity = shadeOpacity;
+          }
         }
-        el.style.cursor = card.phase === 'drag' ? 'grabbing' : card.pos > 0 ? 'pointer' : s.draggable ? 'grab' : '';
-        if (card.pos === 0) el.setAttribute('data-front', '');
-        else el.removeAttribute('data-front');
+
+        const cursor = card.phase === 'drag' ? 'grabbing' : card.pos > 0 ? 'pointer' : s.draggable ? 'grab' : '';
+        if (card.lastCursor !== cursor) {
+          el.style.cursor = cursor;
+          card.lastCursor = cursor;
+        }
+
+        const isFront = card.pos === 0;
+        if (card.lastFront !== isFront) {
+          if (isFront) el.setAttribute('data-front', '');
+          else el.removeAttribute('data-front');
+          card.lastFront = isFront;
+        }
       };
 
       const writeStage = s => {
@@ -419,7 +449,7 @@ const CardSwap = forwardRef(
           }
           if (card.hold > time || card.phase !== 'rest') busy = true;
           for (const axis of AXES) {
-            const limit = axis === 'p' ? 0.001 : 0.02;
+            const limit = axis === 'p' ? 0.005 : 0.08;
             if (Math.abs(target[axis] - card[axis]) > limit || Math.abs(card.v[axis]) > limit) busy = true;
           }
           write(card, s);
@@ -521,7 +551,19 @@ const CardSwap = forwardRef(
         }
       };
 
+      let cachedBox = null;
+      let cachedBoxTime = 0;
+      const getBox = () => {
+        const now = performance.now();
+        if (!cachedBox || now - cachedBoxTime > 300) {
+          cachedBox = root.getBoundingClientRect();
+          cachedBoxTime = now;
+        }
+        return cachedBox;
+      };
+
       const fit = () => {
+        cachedBox = null;
         const s = settingsRef.current;
         const w = root.clientWidth;
         const h = root.clientHeight;
@@ -531,7 +573,7 @@ const CardSwap = forwardRef(
       };
 
       const local = event => {
-        const box = root.getBoundingClientRect();
+        const box = getBox();
         return { x: event.clientX - box.left, y: event.clientY - box.top, w: box.width, h: box.height };
       };
 
@@ -674,6 +716,7 @@ const CardSwap = forwardRef(
         prev: () => shift(-1),
         refresh: () => {
           const s = settingsRef.current;
+          let changed = false;
           deck.forEach(card => {
             const el = slotRefs.current[card.index];
             const shade = shadeRefs.current[card.index];
@@ -681,14 +724,14 @@ const CardSwap = forwardRef(
             card.el = el;
             card.shade = shade;
             write(card, s);
+            changed = true;
           });
           if (s.autoplay !== state.autoplay || s.delay !== state.delay) {
             state.autoplay = s.autoplay;
             state.delay = s.delay;
             schedule();
           }
-          fit();
-          wake();
+          if (changed) wake();
         }
       };
 
