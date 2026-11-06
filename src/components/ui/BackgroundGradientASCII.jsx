@@ -5,14 +5,14 @@ import { useTheme } from '../../hooks/useTheme';
 export default function BackgroundGradientASCII() {
   const { isDark } = useTheme();
 
-  // Theme palettes and opacities designed for subtle, high-legibility ambient background
+  // Theme palettes and opacities aligned with Tailwind Paper & Carbon tokens
   const colors = isDark
-    ? ['#0C0C0D', '#141416', '#1E293B', '#38BDF8']
-    : ['#F8F8F7', '#F1F5F9', '#CBD5E1', '#64748B'];
+    ? ['#0C0C0D', '#141416', '#232326', '#3F3F46']
+    : ['#F8F8F7', '#F0F0EE', '#E6E6E4', '#D4D4D8'];
 
-  const glyphOpacity = isDark ? 0.42 : 0.32;
-  const gradientOpacity = isDark ? 0.22 : 0.18;
-  const glow = isDark ? 0.15 : 0.06;
+  const glyphOpacity = isDark ? 0.38 : 0.28;
+  const gradientOpacity = isDark ? 0.20 : 0.15;
+  const glow = isDark ? 0.10 : 0.04;
 
   return (
     <div className="w-full h-full relative">
