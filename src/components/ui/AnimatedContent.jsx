@@ -57,7 +57,7 @@ const AnimatedContent = ({
     const el = ref.current;
     if (!el) return undefined;
 
-    let scroller = container || document.getElementById('snap-main-container') || null;
+    let scroller = container || null;
     if (typeof scroller === 'string') scroller = document.querySelector(scroller);
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;

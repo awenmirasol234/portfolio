@@ -1,5 +1,5 @@
 import React from 'react';
-import Modal from './Modal';
+import { Modal } from '@/components/ui';
 
 export default function CertModal({ cert, onClose }) {
   if (!cert) return null;

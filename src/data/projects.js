@@ -99,14 +99,6 @@ export const projects = [
   },
 ]
 
-export function getProjectBySlug(slug) {
-  return projects.find((p) => p.slug === slug)
-}
-
-export function getAllProjectSlugs() {
-  return projects.map((p) => p.slug)
-}
-
 /** Same sort as the homepage projects grid (featured first, then year desc). */
 export function getSortedProjects() {
   return [...projects].sort((a, b) => {

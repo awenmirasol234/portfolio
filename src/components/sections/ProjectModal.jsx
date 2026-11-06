@@ -1,6 +1,5 @@
 import React from 'react';
-import Modal from './Modal';
-import { ArrowUpRightIcon } from './Icons';
+import { Modal, ArrowUpRightIcon } from '@/components/ui';
 
 export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
@@ -98,7 +97,7 @@ export default function ProjectModal({ project, onClose }) {
                 rel="noopener noreferrer"
                 className="px-4 py-2 rounded-md border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider inline-flex items-center"
               >
-                <span>Live Demonstration</span>
+                <span>Live Demo</span>
                 <ArrowUpRightIcon />
               </a>
             )}

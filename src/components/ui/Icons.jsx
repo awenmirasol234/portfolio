@@ -92,5 +92,3 @@ export function CodeIcon({ className = 'w-6 h-6' }) {
     </svg>
   );
 }
-
-

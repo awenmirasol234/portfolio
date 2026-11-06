@@ -50,48 +50,50 @@ portfolio/
 │   ├── logos/                  # Institutional logos (ctu-logo.svg)
 │   └── resume.pdf              # Curriculum vitae
 ├── src/
-│   ├── main.jsx                # Single React root entry point
+│   ├── main.jsx                # Single React root entry point with ThemeProvider
 │   ├── App.jsx                 # Top-level orchestrator & section spacing
+│   ├── context/
+│   │   └── ThemeContext.jsx    # Unified reactive theme context & useTheme hook
 │   ├── data/                   # Content definitions as pure ES modules
 │   │   ├── bio.js              # Personal profile, slogan, social links
 │   │   ├── certifications.js   # Credentials, issuers, and preview assets
 │   │   ├── education.js        # Degree, institution, and background
 │   │   ├── experience.js       # Career chronology and impact milestones
 │   │   ├── faqs.js             # Free Systems Session and consulting FAQs
-│   │   ├── navigation.js       # Header nav items and anchor links
+│   │   ├── navigation.js       # Synced sectionIds, nav items, anchor links
 │   │   ├── projects.js         # Showcase project cards, tags, and metrics
 │   │   ├── skills.js           # 27 categorized technologies and SVG paths
 │   │   └── index.js            # Central data barrel export
 │   ├── hooks/
+│   │   ├── useActiveSection.js # ScrollSpy active section detection
 │   │   ├── useScrollLock.js    # Body scroll lock hook for modal dialogs
-│   │   ├── useTheme.js         # Reactive theme management
+│   │   ├── useTheme.js         # Reactive theme management export
 │   │   └── index.js            # Hooks barrel export
 │   ├── lib/
 │   │   └── utils.js            # Class name merger helper (cn)
 │   ├── components/
-│   │   ├── common/             # Reusable UI chrome (Modals, Toast, Icons)
-│   │   │   ├── CertModal.jsx
-│   │   │   ├── Icons.jsx
-│   │   │   ├── Modal.jsx       # Reusable accessible dialog shell
-│   │   │   ├── ProjectModal.jsx
-│   │   │   ├── Toast.jsx
-│   │   │   └── index.js        # Common components barrel export
 │   │   ├── layout/             # Application shell & ambient layers
 │   │   │   ├── BackgroundGradientASCII.jsx # Ambient WebGL ASCII canvas background
 │   │   │   ├── Footer.jsx
-│   │   │   ├── Navbar.jsx
+│   │   │   ├── Navbar.jsx      # Floating pill header dock
+│   │   │   ├── SplashScreen.jsx # Editorial terminal boot & curtain reveal
 │   │   │   └── index.js        # Layout components barrel export
-│   │   ├── sections/           # Semantic content sections
+│   │   ├── sections/           # Semantic content sections & domain modals
 │   │   │   ├── AboutSection.jsx
 │   │   │   ├── CertificationsSection.jsx
+│   │   │   ├── CertModal.jsx   # Domain certificate lightbox modal
 │   │   │   ├── EducationFaqSection.jsx
 │   │   │   ├── ExperienceSection.jsx
 │   │   │   ├── HeroSection.jsx
+│   │   │   ├── ProjectModal.jsx # Domain technical project modal
 │   │   │   ├── ProjectsSection.jsx
 │   │   │   ├── SkillsSection.jsx
 │   │   │   └── index.js        # Sections barrel export
-│   │   └── ui/                 # Interactive 3D and canvas effect primitives
+│   │   └── ui/                 # Reusable UI primitives (aligned with components.json)
 │   │       ├── AnimatedContent.jsx
+│   │       ├── Icons.jsx       # Monochromatic SVG icons
+│   │       ├── Modal.jsx       # Accessible dialog shell with portal mounting
+│   │       ├── Toast.jsx       # Feedback toast notification
 │   │       ├── BorderGlow/
 │   │       ├── CardSwap/
 │   │       ├── GradientASCII/

@@ -1,6 +1,6 @@
 import React from 'react';
 import { bio } from '@/data';
-import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/common';
+import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();

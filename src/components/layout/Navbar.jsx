@@ -1,15 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { bio, navItems, sectionIds } from '@/data';
-import { useActiveSection, useScrollLock } from '@/hooks';
+import { useActiveSection, useScrollLock, useTheme } from '@/hooks';
 import {
   SunIcon,
   MoonIcon,
   MenuIcon,
   CloseIcon,
   ArrowUpRightIcon,
-} from '@/components/common';
+} from '@/components/ui';
 
-export default function Navbar({ isDark, toggleTheme }) {
+export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleTheme }) {
+  const themeContext = useTheme();
+  const isDark = propIsDark !== undefined ? propIsDark : themeContext.isDark;
+  const toggleTheme = propToggleTheme || themeContext.toggleTheme;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const activeSection = useActiveSection(sectionIds, 200);
 
