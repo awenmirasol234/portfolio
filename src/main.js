@@ -5,6 +5,7 @@ import ProjectsScrollStack from './components/ProjectsScrollStack.jsx'
 import AboutProfileCard from './components/AboutProfileCard.jsx'
 import CertificationsCardSwap from './components/CertificationsCardSwap.jsx'
 import EducationCard from './components/EducationCard.jsx'
+import BackgroundGradientASCII from './components/BackgroundGradientASCII.jsx'
 import {
   bio,
   certifications,
@@ -24,6 +25,7 @@ let projectsRoot = null
 let aboutProfileRoot = null
 let certificationsRoot = null
 let educationRoot = null
+let bgAsciiRoot = null
 
 // Real-time Manila / Cebu time formatter
 function getLocalTime() {
@@ -87,8 +89,19 @@ function renderApp() {
     educationRoot = null
   }
 
+  if (bgAsciiRoot) {
+    try {
+      bgAsciiRoot.unmount()
+    } catch (e) {}
+    bgAsciiRoot = null
+  }
+
   app.innerHTML = `
-    <!-- Top Editorial Header & Masthead -->
+    <!-- Ambient Background ASCII Gradient -->
+    <div id="bg-gradient-ascii-mount" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <div class="relative z-10 flex flex-col min-h-screen">
+      <!-- Top Editorial Header & Masthead -->
     <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-light/85 dark:bg-carbon-dark/85 border-b border-paper-border dark:border-carbon-border transition-colors">
       <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <a href="#" class="group flex items-center">
@@ -448,6 +461,7 @@ function renderApp() {
         </div>
       </footer>
     </main>
+    </div>
 
     <!-- Project Deep-Dive Modal Drawer -->
     <div id="project-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
@@ -480,10 +494,22 @@ function renderApp() {
   `
 
   setupEvents()
+  mountBackgroundGradientASCII()
   updateProjectsStack()
   mountAboutProfileCard()
   mountCertificationsCardSwap()
   mountEducationCard()
+}
+
+function mountBackgroundGradientASCII() {
+  const mountPoint = document.getElementById('bg-gradient-ascii-mount')
+  if (!mountPoint) return
+
+  if (!bgAsciiRoot) {
+    bgAsciiRoot = createRoot(mountPoint)
+  }
+
+  bgAsciiRoot.render(React.createElement(BackgroundGradientASCII))
 }
 
 function mountEducationCard() {
