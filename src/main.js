@@ -172,12 +172,11 @@ function renderApp() {
           </div>
         </nav>
       </div>
-      </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-6 py-12 md:py-20 space-y-24 md:space-y-32">
+    <main class="max-w-6xl mx-auto px-6 pt-8 sm:pt-12 pb-16 md:pb-24 space-y-24 md:space-y-32">
       <!-- Hero Section: Pure Typographic Editorial Statement -->
-      <section class="space-y-8 pt-4 sm:pt-8">
+      <section class="space-y-8">
         <div class="space-y-6 max-w-4xl">
           <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
             <span>${bio.location}</span>
