@@ -6,7 +6,8 @@ export default function ProjectsSection({ onSelectProject }) {
   const projects = getSortedProjects();
 
   const stackKey = projects.map((p) => p.slug).join(':');
-  const itemScale = 0.04;
+  // Tuned for up to 8-10 cards: subtle 3% scale step and 18px tab offset to prevent viewport overflow
+  const itemScale = 0.03;
   const baseScale =
     projects.length > 1 ? Math.max(0.5, 1 - (projects.length - 1) * itemScale) : 1;
 
@@ -30,11 +31,11 @@ export default function ProjectsSection({ onSelectProject }) {
           <ScrollStack
             key={stackKey}
             itemDistance={50}
-            itemStackDistance={24}
+            itemStackDistance={18}
             stackPosition="17%"
             itemScale={itemScale}
             baseScale={baseScale}
-            dimAmount={0.15}
+            dimAmount={0.12}
             holdDistance={200}
             smoothScroll={false}
             useWindowScroll={true}
