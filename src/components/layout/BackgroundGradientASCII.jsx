@@ -7,12 +7,12 @@ export default function BackgroundGradientASCII() {
 
   // Theme palettes and opacities aligned with Tailwind Paper & Carbon tokens
   const colors = isDark
-    ? ['#0C0C0D', '#141416', '#232326', '#3F3F46']
-    : ['#F8F8F7', '#F0F0EE', '#E6E6E4', '#D4D4D8'];
+    ? ['#0C0C0D', '#141416', '#27272A', '#52525B', '#A1A1AA', '#E4E4E7']
+    : ['#F8F8F7', '#F0F0EE', '#D4D4D8', '#A1A1AA', '#52525B', '#18181B'];
 
-  const glyphOpacity = isDark ? 0.38 : 0.28;
-  const gradientOpacity = isDark ? 0.20 : 0.15;
-  const glow = isDark ? 0.10 : 0.04;
+  const glyphOpacity = isDark ? 0.32 : 0.24;
+  const gradientOpacity = isDark ? 0.18 : 0.08;
+  const glow = isDark ? 0.08 : 0.0;
 
   return (
     <div className="w-full h-full relative">
