@@ -18,24 +18,24 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 
 const THEMES = {
   dark: {
-    '--swap-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
-    '--swap-tile-edge': 'rgba(255, 255, 255, 0.07)',
+    '--swap-tile': 'linear-gradient(180deg, #1c1c1f 0%, #141416 100%)',
+    '--swap-tile-edge': 'rgba(255, 255, 255, 0.08)',
     '--swap-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--swap-shadow': '0 30px 60px -24px rgba(0, 0, 0, 0.8), 0 10px 24px -12px rgba(0, 0, 0, 0.55)',
     '--swap-media-edge': 'rgba(255, 255, 255, 0.06)',
     '--swap-ink': '#f4f4f5',
     '--swap-badge': 'rgba(255, 255, 255, 0.08)',
-    '--swap-shade': '#100e15'
+    '--swap-shade': '#0C0C0D'
   },
   light: {
-    '--swap-tile': 'linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%)',
+    '--swap-tile': 'linear-gradient(180deg, #ffffff 0%, #f9f9f8 100%)',
     '--swap-tile-edge': 'rgba(24, 24, 27, 0.08)',
     '--swap-tile-highlight': 'rgba(255, 255, 255, 1)',
     '--swap-shadow': '0 30px 60px -28px rgba(24, 24, 27, 0.35), 0 10px 24px -14px rgba(24, 24, 27, 0.2)',
     '--swap-media-edge': 'rgba(24, 24, 27, 0.06)',
     '--swap-ink': '#27272a',
     '--swap-badge': 'rgba(24, 24, 27, 0.05)',
-    '--swap-shade': '#ffffff'
+    '--swap-shade': '#F8F8F7'
   }
 };
 
@@ -155,6 +155,7 @@ const CardSwap = forwardRef(
       hoverSpread: propHoverSpread,
       dim = 0.5,
       cardRadius = 18,
+      cardBg,
       intro = true,
       theme = 'dark',
       onCardClick,
@@ -762,6 +763,7 @@ const CardSwap = forwardRef(
 
     const rootStyle = {
       ...(THEMES[theme] ?? THEMES.dark),
+      ...(cardBg ? { '--swap-tile': cardBg } : {}),
       '--swap-w': `${cardWidth}px`,
       '--swap-h': `${cardHeight}px`,
       '--swap-ox': `${bounds.originX}px`,
