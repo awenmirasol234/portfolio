@@ -1,0 +1,70 @@
+.scroll-stack {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack--window {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack--contained {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.scroll-stack__inner {
+  position: relative;
+  padding-inline: clamp(0.25rem, 1.5%, 1.5rem);
+}
+
+.scroll-stack__slot {
+  position: sticky;
+}
+
+.scroll-stack-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 20rem;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #171717;
+  border: 1px solid #E6E6E4;
+  box-shadow:
+    0 12px 36px -12px rgba(0, 0, 0, 0.14),
+    0 2px 6px -1px rgba(0, 0, 0, 0.05);
+  transform-origin: 50% 0;
+  will-change: transform;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:is(.dark) .scroll-stack-card {
+  background: #141416;
+  color: #EDEDED;
+  border-color: #232326;
+  box-shadow:
+    0 16px 40px -16px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.scroll-stack-card:hover {
+  border-color: #A3A3A3;
+}
+
+:is(.dark) .scroll-stack-card:hover {
+  border-color: #52525B;
+}
+
+.scroll-stack-card__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--scroll-stack-dim, 0);
+  pointer-events: none;
+}
+

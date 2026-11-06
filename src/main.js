@@ -1,4 +1,7 @@
 import './styles/main.css'
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import ProjectsScrollStack from './components/ProjectsScrollStack.jsx'
 import {
   bio,
   certifications,
@@ -15,6 +18,7 @@ import {
 let activeProjectFilter = 'all'
 let selectedProject = null
 let selectedCert = null
+let projectsRoot = null
 
 // Real-time Manila / Cebu time formatter
 function getLocalTime() {
@@ -49,6 +53,13 @@ const Icons = {
 function renderApp() {
   const app = document.getElementById('app')
   if (!app) return
+
+  if (projectsRoot) {
+    try {
+      projectsRoot.unmount()
+    } catch (e) {}
+    projectsRoot = null
+  }
 
   const sortedProjects = getSortedProjects()
   const filteredProjects = activeProjectFilter === 'all'
@@ -190,57 +201,7 @@ function renderApp() {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          ${filteredProjects.map((project, idx) => `
-            <article class="group project-card cursor-pointer rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-600 transition-all duration-300 flex flex-col overflow-hidden" data-slug="${project.slug}">
-              <div class="relative aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-neutral-950 border-b border-paper-border dark:border-carbon-border">
-                <img src="${project.thumbnail}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" />
-                <div class="absolute top-3 left-3 flex items-center space-x-2">
-                  <span class="px-2 py-0.5 text-[10px] font-mono uppercase font-semibold bg-neutral-900/80 text-white dark:bg-white/90 dark:text-neutral-900 backdrop-blur-sm rounded">
-                    0${idx + 1}
-                  </span>
-                  ${project.featured ? `
-                    <span class="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100/90 dark:bg-neutral-900/90 text-neutral-800 dark:text-neutral-200 backdrop-blur-sm rounded border border-neutral-300 dark:border-neutral-700">
-                      Featured
-                    </span>
-                  ` : ''}
-                </div>
-                <div class="absolute top-3 right-3 text-xs font-mono px-2 py-0.5 bg-neutral-900/80 text-white dark:bg-white/90 dark:text-neutral-900 backdrop-blur-sm rounded">
-                  ${project.year}
-                </div>
-              </div>
-
-              <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <h3 class="font-serif text-2xl font-normal group-hover:underline underline-offset-4 decoration-1 text-neutral-900 dark:text-neutral-100">
-                      ${project.title}
-                    </h3>
-                    <span class="text-xs font-mono text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors">
-                      View details →
-                    </span>
-                  </div>
-                  <p class="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed">
-                    ${project.description}
-                  </p>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 pt-2 border-t border-neutral-100 dark:border-neutral-800/60">
-                  ${project.technologies.slice(0, 4).map(tech => `
-                    <span class="px-2 py-0.5 text-[11px] font-mono text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-900 rounded border border-paper-border dark:border-carbon-border">
-                      ${tech}
-                    </span>
-                  `).join('')}
-                  ${project.technologies.length > 4 ? `
-                    <span class="px-1.5 py-0.5 text-[11px] font-mono text-neutral-400">
-                      +${project.technologies.length - 4}
-                    </span>
-                  ` : ''}
-                </div>
-              </div>
-            </article>
-          `).join('')}
-        </div>
+        <div id="projects-scroll-stack-mount"></div>
       </section>
 
       <!-- Dedicated About Section: Editorial Portrait & Background -->
@@ -563,6 +524,30 @@ function renderApp() {
   `
 
   setupEvents()
+  updateProjectsStack()
+}
+
+function updateProjectsStack() {
+  const mountPoint = document.getElementById('projects-scroll-stack-mount')
+  if (!mountPoint) return
+
+  const sortedProjects = getSortedProjects()
+  const filteredProjects = activeProjectFilter === 'all'
+    ? sortedProjects
+    : activeProjectFilter === 'featured'
+      ? sortedProjects.filter(p => p.featured)
+      : sortedProjects.filter(p => p.type === activeProjectFilter)
+
+  if (!projectsRoot) {
+    projectsRoot = createRoot(mountPoint)
+  }
+
+  projectsRoot.render(
+    React.createElement(ProjectsScrollStack, {
+      projects: filteredProjects,
+      onSelectProject: (project) => openProjectModal(project),
+    })
+  )
 }
 
 function setupEvents() {
@@ -579,7 +564,15 @@ function setupEvents() {
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.onclick = (e) => {
       activeProjectFilter = e.currentTarget.getAttribute('data-filter')
-      renderApp()
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const f = b.getAttribute('data-filter')
+        if (f === activeProjectFilter) {
+          b.className = 'filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold'
+        } else {
+          b.className = 'filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
+        }
+      })
+      updateProjectsStack()
     }
   })
 
@@ -596,15 +589,6 @@ function setupEvents() {
       }
     }
   }
-
-  // Project Cards Click
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.onclick = () => {
-      const slug = card.getAttribute('data-slug')
-      const project = getSortedProjects().find(p => p.slug === slug)
-      if (project) openProjectModal(project)
-    }
-  })
 
   // Cert Cards Click
   document.querySelectorAll('.cert-card').forEach(card => {
