@@ -54,12 +54,9 @@ export default function CertificationsCardSwap({ onSelectCert }) {
       <div className="w-full h-[480px] sm:h-[520px] md:h-[540px] relative flex items-center justify-center overflow-hidden">
         <CardSwap
           ref={cardSwapRef}
+          preset="flat"
           width={440}
           height={320}
-          cardDistance={45}
-          verticalDistance={40}
-          depth={70}
-          skewAmount={5}
           visibleCards={5}
           delay={4500}
           autoplay={true}

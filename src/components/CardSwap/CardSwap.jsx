@@ -39,6 +39,14 @@ const THEMES = {
   }
 };
 
+export const PRESETS = {
+  stack: { cardDistance: 60, verticalDistance: 70, depth: 90, skewAmount: 6 },
+  flat: { cardDistance: 50, verticalDistance: 46, depth: 80, skewAmount: 0 },
+  tower: { cardDistance: 0, verticalDistance: 56, depth: 100, skewAmount: 0 },
+  fan: { cardDistance: 96, verticalDistance: 26, depth: 70, skewAmount: 10 },
+  calm: { speed: 0.6, bounce: 0, delay: 6000, hoverSpread: 0 }
+};
+
 const DEFAULT_ITEMS = [
   {
     title: 'Golden hour',
@@ -129,21 +137,22 @@ const CardSwap = forwardRef(
   (
     {
       items,
+      preset,
       width = 460,
       height = 340,
-      cardDistance = 60,
-      verticalDistance = 70,
-      depth = 90,
-      skewAmount = 6,
+      cardDistance: propCardDistance,
+      verticalDistance: propVerticalDistance,
+      depth: propDepth,
+      skewAmount: propSkewAmount,
       visibleCards = 4,
-      delay = 4000,
+      delay: propDelay,
       autoplay = true,
       pauseOnHover = true,
       draggable = true,
-      speed = 1,
-      bounce = 0.35,
+      speed: propSpeed,
+      bounce: propBounce,
       parallax = 0.5,
-      hoverSpread = 0.12,
+      hoverSpread: propHoverSpread,
       dim = 0.5,
       cardRadius = 18,
       intro = true,
@@ -155,6 +164,16 @@ const CardSwap = forwardRef(
     },
     ref
   ) => {
+    const presetConfig = (preset && PRESETS[preset]) || {};
+    const cardDistance = propCardDistance ?? presetConfig.cardDistance ?? 60;
+    const verticalDistance = propVerticalDistance ?? presetConfig.verticalDistance ?? 70;
+    const depth = propDepth ?? presetConfig.depth ?? 90;
+    const skewAmount = propSkewAmount ?? presetConfig.skewAmount ?? 6;
+    const delay = propDelay ?? presetConfig.delay ?? 4000;
+    const speed = propSpeed ?? presetConfig.speed ?? 1;
+    const bounce = propBounce ?? presetConfig.bounce ?? 0.35;
+    const hoverSpread = propHoverSpread ?? presetConfig.hoverSpread ?? 0.12;
+
     const rootRef = useRef(null);
     const stageRef = useRef(null);
     const slotRefs = useRef([]);
