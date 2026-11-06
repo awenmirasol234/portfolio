@@ -5,7 +5,8 @@ export const certifications = [
     issuer: 'DSWD Field Office 7',
     status: 'no-expiry',
     issuedYear: 2025,
-    thumbnail: '/images/certificates/dswd-slp.webp',
+    thumbnail: '/images/certificates/previews/dswd-slp.webp',
+    fullImage: '/images/certificates/dswd-slp.webp',
   },
   {
     id: 2,
@@ -13,7 +14,8 @@ export const certifications = [
     issuer: 'Cebu Technological University',
     status: 'no-expiry',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/electronic-scoreboard-system.webp',
+    thumbnail: '/images/certificates/previews/electronic-scoreboard-system.webp',
+    fullImage: '/images/certificates/electronic-scoreboard-system.webp',
   },
   {
     id: 3,
@@ -21,7 +23,8 @@ export const certifications = [
     issuer: 'Security Blue Team',
     status: 'no-expiry',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/introduction-to-penetration-testing-course.webp',
+    thumbnail: '/images/certificates/previews/introduction-to-penetration-testing-course.webp',
+    fullImage: '/images/certificates/introduction-to-penetration-testing-course.webp',
   },
   {
     id: 4,
@@ -29,7 +32,8 @@ export const certifications = [
     issuer: 'Security Blue Team',
     status: 'no-expiry',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/introduction-to-dark-web-operations-course.webp',
+    thumbnail: '/images/certificates/previews/introduction-to-dark-web-operations-course.webp',
+    fullImage: '/images/certificates/introduction-to-dark-web-operations-course.webp',
   },
   {
     id: 5,
@@ -37,7 +41,8 @@ export const certifications = [
     issuer: 'Security Blue Team',
     status: 'no-expiry',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/introduction-to-vulnerability-management-course.webp',
+    thumbnail: '/images/certificates/previews/introduction-to-vulnerability-management-course.webp',
+    fullImage: '/images/certificates/introduction-to-vulnerability-management-course.webp',
   },
   {
     id: 6,
@@ -45,6 +50,7 @@ export const certifications = [
     issuer: 'Cisco Networking Academy',
     status: 'no-expiry',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/introduction-to-cybersecurity-course.webp',
+    thumbnail: '/images/certificates/previews/introduction-to-cybersecurity-course.webp',
+    fullImage: '/images/certificates/introduction-to-cybersecurity-course.webp',
   },
 ]

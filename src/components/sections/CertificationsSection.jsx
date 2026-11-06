@@ -164,7 +164,7 @@ export default function CertificationsSection({ theme, onSelectCert }) {
           {/* Left: Active Certificate Index & Details */}
           <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
             <span className="px-2 py-1 text-xs font-mono font-semibold uppercase rounded bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex-shrink-0">
-              0{activeIndex + 1} / 0{certifications.length}
+              {String(activeIndex + 1).padStart(2, '0')} / {String(certifications.length).padStart(2, '0')}
             </span>
             <div className="min-w-0">
               <p className="font-serif text-sm font-normal text-neutral-900 dark:text-neutral-100 truncate">
