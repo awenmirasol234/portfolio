@@ -21,7 +21,7 @@ export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleThem
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1024) {
+      if (window.innerWidth >= 768) {
         setMobileMenuOpen(false);
       }
     };
@@ -42,7 +42,7 @@ export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleThem
     <>
       {/* Floating Pill Header Dock */}
       <header className="fixed top-3 sm:top-5 inset-x-0 z-40 flex flex-col items-center px-4 pointer-events-none">
-        <div className="pointer-events-auto max-w-5xl w-full sm:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-all duration-300">
+        <div className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-all duration-300">
           {/* Brand / Logo */}
           <a
             href="#"
@@ -55,14 +55,14 @@ export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleThem
 
           {/* Vertical Divider */}
           <div
-            className="hidden lg:block h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1"
+            className="hidden md:block h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1"
             aria-hidden="true"
           />
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop & Tablet Navigation Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400"
+            className="hidden md:flex items-center gap-0.5 lg:gap-1 text-[11px] lg:text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400"
           >
             {navItems.map((item) => {
               const isActive = activeSection === item.href.replace('#', '');
@@ -70,7 +70,7 @@ export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleThem
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-1.5 rounded-full transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap ${
+                  className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap ${
                     isActive
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
                       : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
@@ -84,7 +84,7 @@ export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleThem
 
           {/* Vertical Divider */}
           <div
-            className="hidden lg:block h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1"
+            className="hidden md:block h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1"
             aria-hidden="true"
           />
 
@@ -104,7 +104,7 @@ export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleThem
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle Navigation Menu"
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 rounded-full border border-neutral-200/80 dark:border-neutral-800/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors flex items-center justify-center"
+              className="md:hidden p-2 rounded-full border border-neutral-200/80 dark:border-neutral-800/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors flex items-center justify-center"
             >
               {mobileMenuOpen ? (
                 <CloseIcon className="w-4 h-4" />
@@ -117,7 +117,7 @@ export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleThem
 
         {/* Mobile Floating Dropdown Island */}
         <div
-          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 backdrop-blur-xl shadow-2xl p-4 lg:hidden transition-all duration-300 origin-top ${
+          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 backdrop-blur-xl shadow-2xl p-4 md:hidden transition-all duration-300 origin-top ${
             mobileMenuOpen
               ? 'opacity-100 scale-100 translate-y-0 visible'
               : 'opacity-0 scale-95 -translate-y-2 pointer-events-none invisible h-0 p-0 overflow-hidden border-0'
@@ -172,7 +172,7 @@ export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleThem
       {/* Mobile Backdrop Overlay to dismiss on outside click */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/25 dark:bg-black/60 backdrop-blur-sm lg:hidden transition-opacity"
+          className="fixed inset-0 z-30 bg-black/25 dark:bg-black/60 backdrop-blur-sm md:hidden transition-opacity"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
