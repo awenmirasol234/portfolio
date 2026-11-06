@@ -82,14 +82,14 @@ export default function Navbar({ isDark, toggleTheme }) {
         }`}
       >
         <nav className="max-w-6xl mx-auto px-6 py-6 flex flex-col space-y-4 text-xs font-mono uppercase tracking-widest text-neutral-700 dark:text-neutral-300">
-          {navItems.map((item, index) => (
+          {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
               className="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors border-b border-neutral-200/50 dark:border-neutral-800/50"
             >
-              <span>{`0${index + 1}. ${item.label}`}</span>
+              <span>{item.label}</span>
               <span className="text-neutral-400">→</span>
             </a>
           ))}
