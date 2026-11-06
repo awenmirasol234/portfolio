@@ -372,13 +372,13 @@ function renderApp() {
 
           ${education.map(edu => `
             <div class="p-6 rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card space-y-3">
-              <div class="flex items-center space-x-3">
-                <img src="${edu.logo}" alt="${edu.institution}" class="w-8 h-8 rounded-full bg-white p-1 border border-neutral-300 dark:border-neutral-700" />
-                <div>
+              <div class="flex items-start sm:items-center space-x-4">
+                <img src="${edu.logo}" alt="${edu.institution}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-1.5 border border-neutral-300 dark:border-neutral-700 shadow-sm flex-shrink-0 object-contain" />
+                <div class="min-w-0">
                   <h3 class="font-serif text-lg font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
                     ${edu.institution}
                   </h3>
-                  <p class="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+                  <p class="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-0.5">
                     ${edu.location}
                   </p>
                 </div>
