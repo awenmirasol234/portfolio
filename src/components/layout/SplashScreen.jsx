@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { gsap } from 'gsap';
 import { bio } from '@/data';
+import { CodeIcon } from '@/components/common';
 
 /**
  * Minimal Editorial Splash Screen
@@ -91,6 +92,11 @@ export default function SplashScreen({ onReveal, onComplete }) {
         ref={contentRef}
         className="flex flex-col items-center text-center space-y-3"
       >
+        {/* Coding Icon */}
+        <div className="text-neutral-800 dark:text-neutral-200 mb-0.5" aria-hidden="true">
+          <CodeIcon className="w-8 h-8 sm:w-9 sm:h-9" />
+        </div>
+
         {/* Minimal Wordmark */}
         <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-neutral-900 dark:text-neutral-100">
           {bio.name}
