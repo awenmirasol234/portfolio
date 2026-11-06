@@ -15,7 +15,6 @@ import {
 } from '../data/index.js'
 
 // State
-let activeProjectFilter = 'all'
 let selectedProject = null
 let selectedCert = null
 let projectsRoot = null
@@ -60,13 +59,6 @@ function renderApp() {
     } catch (e) {}
     projectsRoot = null
   }
-
-  const sortedProjects = getSortedProjects()
-  const filteredProjects = activeProjectFilter === 'all'
-    ? sortedProjects
-    : activeProjectFilter === 'featured'
-      ? sortedProjects.filter(p => p.featured)
-      : sortedProjects.filter(p => p.type === activeProjectFilter)
 
   app.innerHTML = `
     <!-- Top Editorial Header & Masthead -->
@@ -177,28 +169,13 @@ function renderApp() {
         </div>
       </section>
 
-      <!-- Projects Section: Modern Editorial Grid -->
+      <!-- Projects Section: Scroll Stack -->
       <section id="projects" class="space-y-8 scroll-mt-24">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-paper-border dark:border-carbon-border">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">Catalogue / Index</span>
-            <h2 class="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-              Selected Works
-            </h2>
-          </div>
-
-          <!-- Filter Pill Tabs -->
-          <div class="w-full sm:w-auto overflow-x-auto flex items-center space-x-1 p-1 rounded-md bg-neutral-100 dark:bg-neutral-900 border border-paper-border dark:border-carbon-border text-xs font-mono">
-            <button class="filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors ${activeProjectFilter === 'all' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="all">
-              All (${sortedProjects.length})
-            </button>
-            <button class="filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors ${activeProjectFilter === 'featured' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="featured">
-              Featured (${sortedProjects.filter(p => p.featured).length})
-            </button>
-            <button class="filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors ${activeProjectFilter === 'mobile' ? 'bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold' : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}" data-filter="mobile">
-              Mobile
-            </button>
-          </div>
+        <div class="pb-4 border-b border-paper-border dark:border-carbon-border">
+          <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">Catalogue / Index</span>
+          <h2 class="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
+            Selected Works
+          </h2>
         </div>
 
         <div id="projects-scroll-stack-mount"></div>
@@ -531,20 +508,13 @@ function updateProjectsStack() {
   const mountPoint = document.getElementById('projects-scroll-stack-mount')
   if (!mountPoint) return
 
-  const sortedProjects = getSortedProjects()
-  const filteredProjects = activeProjectFilter === 'all'
-    ? sortedProjects
-    : activeProjectFilter === 'featured'
-      ? sortedProjects.filter(p => p.featured)
-      : sortedProjects.filter(p => p.type === activeProjectFilter)
-
   if (!projectsRoot) {
     projectsRoot = createRoot(mountPoint)
   }
 
   projectsRoot.render(
     React.createElement(ProjectsScrollStack, {
-      projects: filteredProjects,
+      projects: getSortedProjects(),
       onSelectProject: (project) => openProjectModal(project),
     })
   )
@@ -559,22 +529,6 @@ function setupEvents() {
       localStorage.setItem('theme', isDark ? 'dark' : 'light')
     }
   }
-
-  // Filter Buttons
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.onclick = (e) => {
-      activeProjectFilter = e.currentTarget.getAttribute('data-filter')
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        const f = b.getAttribute('data-filter')
-        if (f === activeProjectFilter) {
-          b.className = 'filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors bg-white dark:bg-carbon-card shadow-sm text-neutral-900 dark:text-white font-semibold'
-        } else {
-          b.className = 'filter-btn flex-1 sm:flex-initial text-center px-3 py-1.5 rounded whitespace-nowrap transition-colors text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
-        }
-      })
-      updateProjectsStack()
-    }
-  })
 
   // Copy Email Button
   const copyBtn = document.getElementById('copy-email-btn')
