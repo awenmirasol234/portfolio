@@ -44,49 +44,60 @@ portfolio/
 ├── .agents/                    # Agent skills and MCP configurations
 │   ├── mcp_config.json         # shadcn / React Bits MCP server setup
 │   └── skills/                 # Custom design, architecture, and interview skills
-├── data/                       # Content definitions as pure ES modules
-│   ├── bio.js                  # Personal profile, slogan, social links
-│   ├── certifications.js       # Credentials, issuers, and preview assets
-│   ├── education.js            # Degree, institution, and background
-│   ├── experience.js           # Career chronology and impact milestones
-│   ├── faqs.js                 # Free Systems Session and consulting FAQs
-│   ├── navigation.js           # Header nav items and anchor links
-│   ├── projects.js             # Showcase project cards, tags, and metrics
-│   └── skills.js               # 29 categorized technologies and SVG paths
 ├── public/                     # Static assets referenced from root (/icons/..., /images/...)
 │   ├── icons/                  # High-resolution technology SVGs
 │   ├── images/                 # Optimized WebP assets (avatar, project mocks)
+│   ├── logos/                  # Institutional logos (ctu-logo.svg)
 │   └── resume.pdf              # Curriculum vitae
 ├── src/
 │   ├── main.jsx                # Single React root entry point
 │   ├── App.jsx                 # Top-level orchestrator & section spacing
+│   ├── data/                   # Content definitions as pure ES modules
+│   │   ├── bio.js              # Personal profile, slogan, social links
+│   │   ├── certifications.js   # Credentials, issuers, and preview assets
+│   │   ├── education.js        # Degree, institution, and background
+│   │   ├── experience.js       # Career chronology and impact milestones
+│   │   ├── faqs.js             # Free Systems Session and consulting FAQs
+│   │   ├── navigation.js       # Header nav items and anchor links
+│   │   ├── projects.js         # Showcase project cards, tags, and metrics
+│   │   ├── skills.js           # 27 categorized technologies and SVG paths
+│   │   └── index.js            # Central data barrel export
 │   ├── hooks/
-│   │   └── useTheme.js         # Reactive theme management
+│   │   ├── useScrollLock.js    # Body scroll lock hook for modal dialogs
+│   │   ├── useTheme.js         # Reactive theme management
+│   │   └── index.js            # Hooks barrel export
+│   ├── lib/
+│   │   └── utils.js            # Class name merger helper (cn)
 │   ├── components/
 │   │   ├── common/             # Reusable UI chrome (Modals, Toast, Icons)
 │   │   │   ├── CertModal.jsx
 │   │   │   ├── Icons.jsx
+│   │   │   ├── Modal.jsx       # Reusable accessible dialog shell
 │   │   │   ├── ProjectModal.jsx
-│   │   │   └── Toast.jsx
-│   │   ├── layout/             # Application shell (Navbar, Footer)
+│   │   │   ├── Toast.jsx
+│   │   │   └── index.js        # Common components barrel export
+│   │   ├── layout/             # Application shell & ambient layers
+│   │   │   ├── BackgroundGradientASCII.jsx # Ambient WebGL ASCII canvas background
 │   │   │   ├── Footer.jsx
-│   │   │   └── Navbar.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   └── index.js        # Layout components barrel export
 │   │   ├── sections/           # Semantic content sections
 │   │   │   ├── AboutSection.jsx
 │   │   │   ├── CertificationsSection.jsx
 │   │   │   ├── EducationFaqSection.jsx
 │   │   │   ├── ExperienceSection.jsx
-│   │   │   ├── Hero.jsx
+│   │   │   ├── HeroSection.jsx
 │   │   │   ├── ProjectsSection.jsx
-│   │   │   └── SkillsSection.jsx
+│   │   │   ├── SkillsSection.jsx
+│   │   │   └── index.js        # Sections barrel export
 │   │   └── ui/                 # Interactive 3D and canvas effect primitives
 │   │       ├── AnimatedContent.jsx
-│   │       ├── BackgroundGradientASCII.jsx
 │   │       ├── BorderGlow/
 │   │       ├── CardSwap/
 │   │       ├── GradientASCII/
 │   │       ├── ProfileCard/
-│   │       └── ScrollStack/
+│   │       ├── ScrollStack/
+│   │       └── index.js        # UI primitives barrel export
 │   └── styles/
 │       └── main.css            # Tailwind directives and utility classes
 ├── components.json             # React Bits registry configuration

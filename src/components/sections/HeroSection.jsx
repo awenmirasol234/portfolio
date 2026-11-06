@@ -1,9 +1,9 @@
 import React from 'react';
-import { bio } from '../../../data/index.js';
-import { ArrowUpRightIcon, CopyIcon, CheckIcon } from '../common/Icons';
-import AnimatedContent from '../ui/AnimatedContent';
+import { bio } from '@/data';
+import { ArrowUpRightIcon, CopyIcon, CheckIcon } from '@/components/common/Icons';
+import AnimatedContent from '@/components/ui/AnimatedContent';
 
-export default function Hero({ onCopyEmail, copied }) {
+export default function HeroSection({ onCopyEmail, copied }) {
   return (
     <section className="space-y-8">
       <AnimatedContent

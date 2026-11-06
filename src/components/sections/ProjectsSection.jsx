@@ -1,6 +1,6 @@
 import React from 'react';
-import ScrollStack, { ScrollStackItem } from '../ui/ScrollStack/ScrollStack';
-import { getSortedProjects } from '../../../data/index.js';
+import { ScrollStack, ScrollStackItem } from '@/components/ui';
+import { getSortedProjects } from '@/data';
 
 export default function ProjectsSection({ onSelectProject }) {
   const projects = getSortedProjects();

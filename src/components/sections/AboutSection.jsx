@@ -1,7 +1,7 @@
 import React from 'react';
-import ProfileCard from '../ui/ProfileCard/ProfileCard';
-import { bio } from '../../../data/index.js';
-import { ArrowUpRightIcon } from '../common/Icons';
+import { ProfileCard } from '@/components/ui';
+import { bio } from '@/data';
+import { ArrowUpRightIcon } from '@/components/common';
 
 export default function AboutSection({ theme }) {
   return (

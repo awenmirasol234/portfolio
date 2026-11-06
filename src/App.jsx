@@ -1,18 +1,16 @@
 import React, { useState, useCallback } from 'react';
-import { useTheme } from './hooks/useTheme';
-import BackgroundGradientASCII from './components/ui/BackgroundGradientASCII';
-import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
-import Hero from './components/sections/Hero';
-import ProjectsSection from './components/sections/ProjectsSection';
-import AboutSection from './components/sections/AboutSection';
-import ExperienceSection from './components/sections/ExperienceSection';
-import SkillsSection from './components/sections/SkillsSection';
-import CertificationsSection from './components/sections/CertificationsSection';
-import EducationFaqSection from './components/sections/EducationFaqSection';
-import ProjectModal from './components/common/ProjectModal';
-import CertModal from './components/common/CertModal';
-import Toast from './components/common/Toast';
+import { useTheme } from '@/hooks';
+import { Navbar, Footer, BackgroundGradientASCII } from '@/components/layout';
+import {
+  HeroSection,
+  ProjectsSection,
+  AboutSection,
+  ExperienceSection,
+  SkillsSection,
+  CertificationsSection,
+  EducationFaqSection,
+} from '@/components/sections';
+import { ProjectModal, CertModal, Toast } from '@/components/common';
 
 export default function App() {
   const { theme, isDark, toggleTheme } = useTheme();
@@ -54,7 +52,7 @@ export default function App() {
       {/* Main Content Layout */}
       <div className="relative z-10 w-full min-h-screen overflow-x-clip">
         <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-32 space-y-36 md:space-y-48 lg:space-y-56">
-          <Hero onCopyEmail={handleCopyEmail} copied={copiedEmail} />
+          <HeroSection onCopyEmail={handleCopyEmail} copied={copiedEmail} />
           <ProjectsSection onSelectProject={setSelectedProject} />
           <AboutSection theme={theme} />
           <ExperienceSection />

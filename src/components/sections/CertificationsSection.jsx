@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import CardSwap, { Card } from '../ui/CardSwap/CardSwap';
+import { CardSwap, Card } from '@/components/ui';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   Certificate01Icon,
   ArrowLeft01Icon,
   ArrowRight01Icon,
 } from '@hugeicons/core-free-icons';
-import { certifications } from '../../../data/index.js';
+import { certifications } from '@/data';
 
 export default function CertificationsSection({ theme, onSelectCert }) {
   const [viewportWidth, setViewportWidth] = useState(() =>

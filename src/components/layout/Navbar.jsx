@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { bio, navItems } from '../../../data/index.js';
+import { bio, navItems } from '@/data';
 import {
   SunIcon,
   MoonIcon,
   MenuIcon,
   CloseIcon,
   ArrowUpRightIcon,
-} from '../common/Icons';
+} from '@/components/common';
 
 export default function Navbar({ isDark, toggleTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

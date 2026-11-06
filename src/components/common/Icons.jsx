@@ -24,14 +24,6 @@ export function ArrowUpRightIcon({ className = 'w-3.5 h-3.5 inline-block ml-1 tr
   );
 }
 
-export function ArrowDownIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-    </svg>
-  );
-}
-
 export function CopyIcon({ className = 'w-3.5 h-3.5' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">

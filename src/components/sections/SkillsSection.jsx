@@ -1,6 +1,6 @@
 import React from 'react';
-import { skills } from '../../../data/index.js';
-import AnimatedContent from '../ui/AnimatedContent';
+import { skills } from '@/data';
+import { AnimatedContent } from '@/components/ui';
 
 export default function SkillsSection() {
   const languages = skills.find((c) => c.category === 'Languages')?.items || [];
