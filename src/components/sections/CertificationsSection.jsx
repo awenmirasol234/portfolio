@@ -58,7 +58,7 @@ export default function CertificationsSection({ theme, onSelectCert }) {
           Validation
         </span>
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-          Certifications & Recognition
+          Certifications
         </h2>
       </div>
 
