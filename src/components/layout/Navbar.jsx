@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { bio, navItems } from '@/data';
+import { bio, navItems, sectionIds } from '@/data';
+import { useActiveSection, useScrollLock } from '@/hooks';
 import {
   SunIcon,
   MoonIcon,
@@ -10,6 +11,10 @@ import {
 
 export default function Navbar({ isDark, toggleTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const activeSection = useActiveSection(sectionIds, 200);
+
+  // Lock background scroll when mobile menu is open
+  useScrollLock(mobileMenuOpen);
 
   useEffect(() => {
     const handleResize = () => {
@@ -31,89 +36,144 @@ export default function Navbar({ isDark, toggleTheme }) {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 w-full backdrop-blur-md bg-paper-light/85 dark:bg-carbon-dark/85 border-b border-paper-border dark:border-carbon-border transition-colors">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="group flex items-center">
-          <span className="font-serif text-lg font-semibold tracking-tight group-hover:opacity-70 transition-opacity">
-            {bio.name}
-          </span>
-        </a>
+    <>
+      {/* Floating Pill Header Dock */}
+      <header className="fixed top-3 sm:top-5 inset-x-0 z-40 flex flex-col items-center px-4 pointer-events-none">
+        <div className="pointer-events-auto max-w-5xl w-full sm:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-all duration-300">
+          {/* Brand / Logo */}
+          <a
+            href="#"
+            className="flex items-center gap-2 pl-2 sm:pl-3 pr-2 py-1 rounded-full hover:bg-neutral-200/40 dark:hover:bg-neutral-800/40 transition-colors group"
+          >
+            <span className="font-serif text-sm sm:text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:opacity-80 transition-opacity whitespace-nowrap">
+              <span className="sm:inline">{bio.name}</span>
+            </span>
+          </a>
 
-        {/* Navigation Links, Mobile Menu & Theme Toggle */}
-        <div className="flex items-center space-x-3 sm:space-x-4">
-          <nav className="hidden lg:flex items-center space-x-6 text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="hover:text-neutral-900 dark:hover:text-white transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+          {/* Vertical Divider */}
+          <div
+            className="hidden lg:block h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1"
+            aria-hidden="true"
+          />
+
+          {/* Desktop Navigation Links */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400"
+          >
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.replace('#', '');
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`px-3 py-1.5 rounded-full transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap ${
+                    isActive
+                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle Color Theme"
-            className="p-2 rounded-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 transition-colors"
-          >
-            {isDark ? <SunIcon /> : <MoonIcon />}
-          </button>
+          {/* Vertical Divider */}
+          <div
+            className="hidden lg:block h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1"
+            aria-hidden="true"
+          />
 
-          {/* Mobile Hamburger Toggle Button */}
-          <button
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle Navigation Menu"
-            aria-expanded={mobileMenuOpen}
-            className="lg:hidden p-2 rounded-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 transition-colors flex items-center justify-center"
-          >
-            {mobileMenuOpen ? <CloseIcon className="w-4 h-4" /> : <MenuIcon className="w-4 h-4" />}
-          </button>
-        </div>
-      </div>
+          {/* Utility Action Buttons */}
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            {/* Theme Toggle Button */}
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle Color Theme"
+              className="p-2 rounded-full border border-neutral-200/80 dark:border-neutral-800/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors flex items-center justify-center"
+            >
+              {isDark ? <SunIcon /> : <MoonIcon />}
+            </button>
 
-      {/* Mobile Navigation Drawer */}
-      <div
-        className={`w-full lg:hidden border-t border-paper-border dark:border-carbon-border bg-paper-light/98 dark:bg-carbon-dark/98 backdrop-blur-md transition-all duration-300 ${
-          mobileMenuOpen
-            ? 'block opacity-100 translate-y-0'
-            : 'hidden opacity-0 -translate-y-2'
-        }`}
-      >
-        <nav className="max-w-6xl mx-auto px-6 py-6 flex flex-col space-y-4 text-xs font-mono uppercase tracking-widest text-neutral-700 dark:text-neutral-300">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="mobile-nav-link py-2 flex items-center justify-between hover:text-neutral-950 dark:hover:text-white transition-colors border-b border-neutral-200/50 dark:border-neutral-800/50"
+            {/* Mobile Menu Hamburger Button */}
+            <button
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 rounded-full border border-neutral-200/80 dark:border-neutral-800/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors flex items-center justify-center"
             >
-              <span>{item.label}</span>
-              <span className="text-neutral-400">→</span>
-            </a>
-          ))}
-
-          <div className="pt-4 border-t border-paper-border dark:border-carbon-border flex flex-col sm:flex-row gap-3">
-            <a
-              href={bio.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-md border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-center text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center justify-center"
-            >
-              <span>Resume (PDF)</span>
-              <ArrowUpRightIcon />
-            </a>
-            <a
-              href={`mailto:${bio.email}`}
-              className="px-4 py-2.5 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-center text-xs font-mono uppercase tracking-wider font-semibold transition-opacity hover:opacity-90"
-            >
-              Get in Touch
-            </a>
+              {mobileMenuOpen ? (
+                <CloseIcon className="w-4 h-4" />
+              ) : (
+                <MenuIcon className="w-4 h-4" />
+              )}
+            </button>
           </div>
-        </nav>
-      </div>
-    </header>
+        </div>
+
+        {/* Mobile Floating Dropdown Island */}
+        <div
+          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 backdrop-blur-xl shadow-2xl p-4 lg:hidden transition-all duration-300 origin-top ${
+            mobileMenuOpen
+              ? 'opacity-100 scale-100 translate-y-0 visible'
+              : 'opacity-0 scale-95 -translate-y-2 pointer-events-none invisible h-0 p-0 overflow-hidden border-0'
+          }`}
+        >
+          <nav
+            aria-label="Mobile Navigation"
+            className="flex flex-col space-y-1 text-xs font-mono uppercase tracking-widest text-neutral-700 dark:text-neutral-300"
+          >
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.replace('#', '');
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3.5 py-2.5 rounded-2xl flex items-center justify-between transition-colors ${
+                    isActive
+                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
+                      : 'hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className={isActive ? 'opacity-90' : 'text-neutral-400'}>→</span>
+                </a>
+              );
+            })}
+
+            <div className="pt-3 mt-2 border-t border-paper-border dark:border-carbon-border flex flex-col sm:flex-row gap-2">
+              <a
+                href={bio.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-4 py-2.5 rounded-full border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-center text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1"
+              >
+                <span>Resume (PDF)</span>
+                <ArrowUpRightIcon />
+              </a>
+              <a
+                href={`mailto:${bio.email}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-4 py-2.5 rounded-full bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-center text-xs font-mono uppercase tracking-wider font-semibold transition-opacity hover:opacity-90"
+              >
+                Get in Touch
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile Backdrop Overlay to dismiss on outside click */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/25 dark:bg-black/60 backdrop-blur-sm lg:hidden transition-opacity"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+    </>
   );
 }
-

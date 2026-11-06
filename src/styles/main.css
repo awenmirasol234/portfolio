@@ -34,7 +34,7 @@
 /* Smooth scrolling with sticky/fixed navbar clearance and defensive mobile horizontal overflow clipping */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
   overflow-x: clip;
   max-width: 100%;
 }
