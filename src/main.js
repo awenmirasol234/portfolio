@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import ProjectsScrollStack from './components/ProjectsScrollStack.jsx'
 import AboutProfileCard from './components/AboutProfileCard.jsx'
 import CertificationsCardSwap from './components/CertificationsCardSwap.jsx'
+import EducationCard from './components/EducationCard.jsx'
 import {
   bio,
   certifications,
@@ -22,6 +23,7 @@ let selectedCert = null
 let projectsRoot = null
 let aboutProfileRoot = null
 let certificationsRoot = null
+let educationRoot = null
 
 // Real-time Manila / Cebu time formatter
 function getLocalTime() {
@@ -76,6 +78,13 @@ function renderApp() {
       certificationsRoot.unmount()
     } catch (e) {}
     certificationsRoot = null
+  }
+
+  if (educationRoot) {
+    try {
+      educationRoot.unmount()
+    } catch (e) {}
+    educationRoot = null
   }
 
   app.innerHTML = `
@@ -370,32 +379,7 @@ function renderApp() {
             </h2>
           </div>
 
-          ${education.map(edu => `
-            <div class="p-6 rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card space-y-3">
-              <div class="flex items-start sm:items-center space-x-4">
-                <img src="${edu.logo}" alt="${edu.institution}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-1.5 border border-neutral-300 dark:border-neutral-700 shadow-sm flex-shrink-0 object-contain" />
-                <div class="min-w-0">
-                  <h3 class="font-serif text-lg font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
-                    ${edu.institution}
-                  </h3>
-                  <p class="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-0.5">
-                    ${edu.location}
-                  </p>
-                </div>
-              </div>
-              <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800 text-sm">
-                <p class="font-medium text-neutral-800 dark:text-neutral-200">
-                  ${edu.degree} in ${edu.field}
-                </p>
-                <p class="text-xs font-mono text-neutral-500 mt-1">
-                  ${edu.startYear} — ${edu.endYear || 'Present'} (${edu.status})
-                </p>
-                <p class="text-xs text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
-                  ${edu.description}
-                </p>
-              </div>
-            </div>
-          `).join('')}
+          <div id="education-card-mount" class="w-full"></div>
         </div>
 
         <!-- FAQs Accordion -->
@@ -499,6 +483,18 @@ function renderApp() {
   updateProjectsStack()
   mountAboutProfileCard()
   mountCertificationsCardSwap()
+  mountEducationCard()
+}
+
+function mountEducationCard() {
+  const mountPoint = document.getElementById('education-card-mount')
+  if (!mountPoint) return
+
+  if (!educationRoot) {
+    educationRoot = createRoot(mountPoint)
+  }
+
+  educationRoot.render(React.createElement(EducationCard))
 }
 
 function mountCertificationsCardSwap() {
