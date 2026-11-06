@@ -8,6 +8,25 @@ import {
 } from '@hugeicons/core-free-icons';
 import { certifications } from '@/data';
 
+// ============================================================================
+// CardSwap Configuration Parameters
+// ============================================================================
+const CARD_DISTANCE = "50px";
+const VERTICAL_DISTANCE = "45px";
+const DEPTH = "90px";
+const SKEW = "0deg";
+const VISIBLE_CARDS = 8;
+const CARD_RADIUS = "18px";
+const DELAY = 4000;
+const SPEED = 1;
+const BOUNCE = 0.35;
+const PARALLAX = 0.5;
+const HOVER_SPREAD = 0.12;
+const DIM = 0.5;
+const AUTOPLAY = true;
+const PAUSE_ON_HOVER = true;
+const DRAGGABLE = true;
+
 export default function CertificationsSection({ theme, onSelectCert }) {
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1024
@@ -67,18 +86,24 @@ export default function CertificationsSection({ theme, onSelectCert }) {
         <div className="w-full h-[380px] sm:h-[480px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
           <CardSwap
             ref={cardSwapRef}
-            preset="flat"
             width={cardWidth}
             height={cardHeight}
-            cardDistance={isMobile ? 18 : 50}
-            verticalDistance={isMobile ? 22 : 46}
-            visibleCards={isMobile ? 3 : 5}
+            cardDistance={CARD_DISTANCE}
+            verticalDistance={VERTICAL_DISTANCE}
+            depth={DEPTH}
+            skewAmount={SKEW}
+            visibleCards={VISIBLE_CARDS}
+            cardRadius={CARD_RADIUS}
+            delay={DELAY}
+            speed={SPEED}
+            bounce={BOUNCE}
+            parallax={PARALLAX}
+            hoverSpread={HOVER_SPREAD}
+            dim={DIM}
+            autoplay={AUTOPLAY}
+            pauseOnHover={PAUSE_ON_HOVER}
+            draggable={DRAGGABLE}
             pad={isMobile ? 12 : 32}
-            cardRadius={isMobile ? 14 : 18}
-            delay={4500}
-            autoplay={true}
-            pauseOnHover={true}
-            draggable={true}
             theme={theme}
             onChange={(newIndex) => {
               setActiveIndex(newIndex);

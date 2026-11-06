@@ -111,6 +111,15 @@ const ItemCard = ({ item }) => (
   </Card>
 );
 
+const toNumeric = (val, fallback = 0) => {
+  if (typeof val === 'number') return isNaN(val) ? fallback : val;
+  if (typeof val === 'string') {
+    const parsed = parseFloat(val);
+    return isNaN(parsed) ? fallback : parsed;
+  }
+  return fallback;
+};
+
 const CardSwap = forwardRef(
   (
     {
@@ -122,6 +131,7 @@ const CardSwap = forwardRef(
       verticalDistance: propVerticalDistance,
       depth: propDepth,
       skewAmount: propSkewAmount,
+      skew: propSkew,
       visibleCards = 4,
       delay: propDelay,
       autoplay = true,
@@ -145,14 +155,18 @@ const CardSwap = forwardRef(
     ref
   ) => {
     const presetConfig = (preset && PRESETS[preset]) || {};
-    const cardDistance = propCardDistance ?? presetConfig.cardDistance ?? 60;
-    const verticalDistance = propVerticalDistance ?? presetConfig.verticalDistance ?? 70;
-    const depth = propDepth ?? presetConfig.depth ?? 90;
-    const skewAmount = propSkewAmount ?? presetConfig.skewAmount ?? 6;
-    const delay = propDelay ?? presetConfig.delay ?? 4000;
-    const speed = propSpeed ?? presetConfig.speed ?? 1;
-    const bounce = propBounce ?? presetConfig.bounce ?? 0.35;
-    const hoverSpread = propHoverSpread ?? presetConfig.hoverSpread ?? 0.12;
+    const cardDistance = toNumeric(propCardDistance ?? presetConfig.cardDistance, 60);
+    const verticalDistance = toNumeric(propVerticalDistance ?? presetConfig.verticalDistance, 70);
+    const depth = toNumeric(propDepth ?? presetConfig.depth, 90);
+    const skewAmount = toNumeric(propSkewAmount ?? propSkew ?? presetConfig.skewAmount, 6);
+    const delay = toNumeric(propDelay ?? presetConfig.delay, 4000);
+    const speed = toNumeric(propSpeed ?? presetConfig.speed, 1);
+    const bounce = toNumeric(propBounce ?? presetConfig.bounce, 0.35);
+    const hoverSpread = toNumeric(propHoverSpread ?? presetConfig.hoverSpread, 0.12);
+    const parsedVisibleCards = toNumeric(visibleCards, 4);
+    const parsedParallax = toNumeric(parallax, 0.5);
+    const parsedDim = toNumeric(dim, 0.5);
+    const parsedRadius = toNumeric(cardRadius, 18);
 
     const rootRef = useRef(null);
     const stageRef = useRef(null);
@@ -171,7 +185,7 @@ const CardSwap = forwardRef(
     const count = cards.length;
     const cardWidth = Math.max(40, Number(width) || 460);
     const cardHeight = Math.max(40, Number(height) || 340);
-    const visible = clamp(Math.round(visibleCards), 1, Math.max(1, count));
+    const visible = clamp(Math.round(parsedVisibleCards), 1, Math.max(1, count));
 
     const bounds = useMemo(
       () =>
@@ -203,9 +217,9 @@ const CardSwap = forwardRef(
       draggable,
       speed: clamp(speed, 0.1, 4),
       bounce: clamp(bounce, 0, 1),
-      parallax: clamp(parallax, 0, 1),
+      parallax: clamp(parsedParallax, 0, 1),
       hoverSpread: Math.max(0, hoverSpread),
-      dim: clamp(dim, 0, 1),
+      dim: clamp(parsedDim, 0, 1),
       bounds,
       onCardClick,
       onChange
@@ -751,7 +765,7 @@ const CardSwap = forwardRef(
       '--swap-stage-w': `${bounds.width}px`,
       '--swap-stage-h': `${bounds.height}px`,
       '--swap-ratio': `${bounds.width} / ${bounds.height}`,
-      '--swap-radius': `${Math.max(0, cardRadius)}px`
+      '--swap-radius': `${Math.max(0, parsedRadius)}px`
     };
 
     return (
