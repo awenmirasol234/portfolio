@@ -38,7 +38,7 @@ const ScrollStack = ({
   itemStackDistance = 24,
   stackPosition = '15%',
   itemScale = 0.05,
-  baseScale = 0.8,
+  baseScale,
   dimAmount = 0.2,
   blurAmount = 0,
   tiltAmount = 0,
@@ -56,13 +56,18 @@ const ScrollStack = ({
   const scheduleRef = useRef(null);
   const items = Children.toArray(children);
 
+  const resolvedBaseScale =
+    baseScale !== undefined
+      ? baseScale
+      : Math.max(0.5, 1 - (items.length - 1) * itemScale);
+
   useLayoutEffect(() => {
     settingsRef.current = {
       itemDistance,
       itemStackDistance,
       stackPosition,
       itemScale,
-      baseScale,
+      baseScale: resolvedBaseScale,
       dimAmount,
       blurAmount,
       tiltAmount,

@@ -6,6 +6,9 @@ export default function ProjectsSection({ onSelectProject }) {
   const projects = getSortedProjects();
 
   const stackKey = projects.map((p) => p.slug).join(':');
+  const itemScale = 0.04;
+  const baseScale =
+    projects.length > 1 ? Math.max(0.5, 1 - (projects.length - 1) * itemScale) : 1;
 
   return (
     <section id="projects" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
@@ -29,8 +32,8 @@ export default function ProjectsSection({ onSelectProject }) {
             itemDistance={50}
             itemStackDistance={24}
             stackPosition="17%"
-            itemScale={0.04}
-            baseScale={0.84}
+            itemScale={itemScale}
+            baseScale={baseScale}
             dimAmount={0.15}
             holdDistance={200}
             smoothScroll={false}
