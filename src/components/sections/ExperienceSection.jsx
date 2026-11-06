@@ -1,5 +1,6 @@
 import React from 'react';
 import { experience } from '../../../data/index.js';
+import AnimatedContent from '../ui/AnimatedContent';
 
 export default function ExperienceSection() {
   return (
@@ -13,7 +14,14 @@ export default function ExperienceSection() {
         </h2>
       </div>
 
-      <div className="divide-y divide-paper-border dark:divide-carbon-border">
+      <AnimatedContent
+        trigger="scroll"
+        distance={40}
+        duration={0.8}
+        stagger={0.12}
+        threshold={0.1}
+        className="divide-y divide-paper-border dark:divide-carbon-border"
+      >
         {experience.map((exp) => (
           <div key={exp.id} className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
             <div className="md:col-span-4 space-y-1">
@@ -60,7 +68,7 @@ export default function ExperienceSection() {
             </div>
           </div>
         ))}
-      </div>
+      </AnimatedContent>
     </section>
   );
 }

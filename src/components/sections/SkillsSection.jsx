@@ -1,5 +1,6 @@
 import React from 'react';
 import { skills } from '../../../data/index.js';
+import AnimatedContent from '../ui/AnimatedContent';
 
 export default function SkillsSection() {
   return (
@@ -13,7 +14,14 @@ export default function SkillsSection() {
         </h2>
       </div>
 
-      <div className="divide-y divide-paper-border dark:divide-carbon-border border-b border-paper-border dark:border-carbon-border">
+      <AnimatedContent
+        trigger="scroll"
+        distance={35}
+        duration={0.8}
+        stagger={0.1}
+        threshold={0.1}
+        className="divide-y divide-paper-border dark:divide-carbon-border border-b border-paper-border dark:border-carbon-border"
+      >
         {skills.map((category) => (
           <div
             key={category.category}
@@ -42,7 +50,7 @@ export default function SkillsSection() {
             </div>
           </div>
         ))}
-      </div>
+      </AnimatedContent>
     </section>
   );
 }

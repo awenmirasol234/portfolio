@@ -1,12 +1,19 @@
 import React from 'react';
 import BorderGlow from '../ui/BorderGlow/BorderGlow';
 import { education, faqs } from '../../../data/index.js';
+import AnimatedContent from '../ui/AnimatedContent';
 
 export default function EducationFaqSection({ isDark }) {
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-6 border-t border-paper-border dark:border-carbon-border">
       {/* Education Column */}
-      <div className="lg:col-span-5 space-y-6">
+      <AnimatedContent
+        trigger="scroll"
+        distance={40}
+        duration={0.8}
+        threshold={0.1}
+        className="lg:col-span-5 space-y-6"
+      >
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
             Academic
@@ -67,10 +74,17 @@ export default function EducationFaqSection({ isDark }) {
             </BorderGlow>
           ))}
         </div>
-      </div>
+      </AnimatedContent>
 
       {/* FAQs Column */}
-      <div className="lg:col-span-7 space-y-6">
+      <AnimatedContent
+        trigger="scroll"
+        distance={40}
+        duration={0.8}
+        delay={0.15}
+        threshold={0.1}
+        className="lg:col-span-7 space-y-6"
+      >
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
             Queries
@@ -98,7 +112,7 @@ export default function EducationFaqSection({ isDark }) {
             </details>
           ))}
         </div>
-      </div>
+      </AnimatedContent>
     </section>
   );
 }
