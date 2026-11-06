@@ -3,6 +3,7 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import ProjectsScrollStack from './components/ProjectsScrollStack.jsx'
 import AboutProfileCard from './components/AboutProfileCard.jsx'
+import CertificationsCardSwap from './components/CertificationsCardSwap.jsx'
 import {
   bio,
   certifications,
@@ -20,6 +21,7 @@ let selectedProject = null
 let selectedCert = null
 let projectsRoot = null
 let aboutProfileRoot = null
+let certificationsRoot = null
 
 // Real-time Manila / Cebu time formatter
 function getLocalTime() {
@@ -67,6 +69,13 @@ function renderApp() {
       aboutProfileRoot.unmount()
     } catch (e) {}
     aboutProfileRoot = null
+  }
+
+  if (certificationsRoot) {
+    try {
+      certificationsRoot.unmount()
+    } catch (e) {}
+    certificationsRoot = null
   }
 
   app.innerHTML = `
@@ -347,24 +356,7 @@ function renderApp() {
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          ${certifications.map(cert => `
-            <div class="cert-card cursor-pointer group rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card overflow-hidden hover:border-neutral-400 dark:hover:border-neutral-600 transition-all" data-id="${cert.id}">
-              <div class="aspect-[4/3] bg-neutral-100 dark:bg-neutral-950 overflow-hidden border-b border-paper-border dark:border-carbon-border">
-                <img src="${cert.thumbnail}" alt="${cert.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-              </div>
-              <div class="p-5 space-y-2">
-                <div class="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-neutral-400">
-                  <span>${cert.issuer}</span>
-                  <span>${cert.issuedYear}</span>
-                </div>
-                <h3 class="font-serif text-base font-normal text-neutral-900 dark:text-neutral-100 group-hover:underline underline-offset-2">
-                  ${cert.title}
-                </h3>
-              </div>
-            </div>
-          `).join('')}
-        </div>
+        <div id="certifications-card-swap-mount" class="w-full"></div>
       </section>
 
       <!-- Education & FAQs -->
@@ -506,6 +498,22 @@ function renderApp() {
   setupEvents()
   updateProjectsStack()
   mountAboutProfileCard()
+  mountCertificationsCardSwap()
+}
+
+function mountCertificationsCardSwap() {
+  const mountPoint = document.getElementById('certifications-card-swap-mount')
+  if (!mountPoint) return
+
+  if (!certificationsRoot) {
+    certificationsRoot = createRoot(mountPoint)
+  }
+
+  certificationsRoot.render(
+    React.createElement(CertificationsCardSwap, {
+      onSelectCert: (cert) => openCertModal(cert),
+    })
+  )
 }
 
 function mountAboutProfileCard() {
@@ -558,15 +566,6 @@ function setupEvents() {
       }
     }
   }
-
-  // Cert Cards Click
-  document.querySelectorAll('.cert-card').forEach(card => {
-    card.onclick = () => {
-      const id = parseInt(card.getAttribute('data-id'), 10)
-      const cert = certifications.find(c => c.id === id)
-      if (cert) openCertModal(cert)
-    }
-  })
 
   // Modal Closers
   const modalBackdrop = document.getElementById('modal-backdrop')
