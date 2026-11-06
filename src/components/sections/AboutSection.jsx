@@ -52,7 +52,7 @@ export default function AboutSection({ theme }) {
               Background & Approach
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
-              Building reliable software designed for resilience, clarity, and real-world scale.
+              Building practical software designed to solve real-world problems.
             </h3>
           </div>
 
