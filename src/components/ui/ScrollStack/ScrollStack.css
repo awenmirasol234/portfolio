@@ -22,9 +22,6 @@
 
 .scroll-stack__slot {
   position: sticky;
-  will-change: transform;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
 }
 
 .scroll-stack-card {
@@ -46,7 +43,7 @@
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   overflow: hidden;
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  contain: layout style;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 

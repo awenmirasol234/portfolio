@@ -85,7 +85,8 @@ const ScrollStack = ({
     const target = windowed ? window : root;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const cache = new Map();
-    let frame = 0;
+    let measureFrame = 0;
+    let scrollFrame = 0;
     let glide = 0;
     let rest = 0;
     let complete = false;
@@ -95,7 +96,9 @@ const ScrollStack = ({
     let goal = 0;
     let written = 0;
     let last = 0;
-    let points = [];
+    let cachedPoints = [];
+    let cachedHeights = [];
+    let cachedOffset = 24;
     let reach = 0;
 
     const readScroll = () => (windowed ? window.scrollY : root.scrollTop);
@@ -113,44 +116,18 @@ const ScrollStack = ({
       return true;
     };
 
-    const update = () => {
-      frame = 0;
+    const applyScroll = () => {
+      scrollFrame = 0;
       const settings = settingsRef.current;
       const slots = Array.from(inner.children).filter(child => child.hasAttribute('data-stack-slot'));
-      if (!settings || !slots.length) return;
-
-      const viewHeight = windowed ? window.innerHeight : root.clientHeight;
-      const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
-      const stackTop = resolveOffset(settings.stackPosition, viewHeight);
-      const offset = settings.itemStackDistance;
-      const heights = slots.map(slot => slot.offsetHeight);
-      const lastPin = stackTop + (slots.length - 1) * offset;
-      const padTop = windowed ? 0 : stackTop;
-      const endHeight =
-        settings.holdDistance + (windowed ? 0 : Math.max(0, viewHeight - lastPin - heights[heights.length - 1]));
-
-      let moved = write('padTop', padTop, value => {
-        inner.style.paddingTop = `${value}px`;
-      });
-      moved =
-        write('endHeight', endHeight, value => {
-          end.style.height = `${value}px`;
-        }) || moved;
-
-      let flow = inner.getBoundingClientRect().top - viewTop + readScroll() + padTop;
-      points = heights.map((height, i) => {
-        const point = flow - stackTop - i * offset;
-        flow += height + settings.itemDistance;
-        return point;
-      });
-      reach = Math.max(40, (heights[0] + settings.itemDistance - offset) / 2);
+      if (!settings || !slots.length || !cachedPoints.length) return;
 
       const currentScroll = readScroll();
       const depths = slots.map(() => 0);
       let lastCover = 0;
       for (let j = 1; j < slots.length; j++) {
-        const span = Math.max(1, heights[j - 1] - offset);
-        const cover = Math.min(1, Math.max(0, (currentScroll - (points[j] - span)) / span));
+        const span = Math.max(1, (cachedHeights[j - 1] ?? 400) - cachedOffset);
+        const cover = Math.min(1, Math.max(0, (currentScroll - (cachedPoints[j] - span)) / span));
         for (let i = 0; i < j; i++) depths[i] += cover;
         lastCover = cover;
       }
@@ -170,11 +147,12 @@ const ScrollStack = ({
         const dim = 1 - Math.pow(1 - dimStep, depth);
         const transform = hasTilt
           ? (depth < 0.0005
-              ? 'translateZ(0)'
-              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)}) translateZ(0)`)
+              ? 'scale3d(1, 1, 1)'
+              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`)
           : (depth < 0.0005
-              ? 'translateZ(0)'
-              : `scale(${scale.toFixed(4)}) translateZ(0)`);
+              ? 'scale3d(1, 1, 1)'
+              : `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`);
+
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
         });
@@ -182,7 +160,12 @@ const ScrollStack = ({
           card.style.filter = value;
         });
         write(`dim${i}`, dim.toFixed(3), value => {
-          card.style.setProperty('--scroll-stack-dim', value);
+          const shade = card.querySelector('.scroll-stack-card__shade');
+          if (shade) {
+            shade.style.opacity = value;
+          } else {
+            card.style.setProperty('--scroll-stack-dim', value);
+          }
         });
       });
 
@@ -191,12 +174,54 @@ const ScrollStack = ({
         complete = done;
         if (done) settings.onStackComplete?.();
       }
-
-      if (moved) schedule();
     };
 
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    const measureLayout = () => {
+      measureFrame = 0;
+      const settings = settingsRef.current;
+      const slots = Array.from(inner.children).filter(child => child.hasAttribute('data-stack-slot'));
+      if (!settings || !slots.length) return;
+
+      const viewHeight = windowed ? window.innerHeight : root.clientHeight;
+      const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
+      const stackTop = resolveOffset(settings.stackPosition, viewHeight);
+      const offset = settings.itemStackDistance;
+      const heights = slots.map(slot => slot.offsetHeight);
+      const lastPin = stackTop + (slots.length - 1) * offset;
+      const padTop = windowed ? 0 : stackTop;
+      const endHeight =
+        settings.holdDistance + (windowed ? 0 : Math.max(0, viewHeight - lastPin - heights[heights.length - 1]));
+
+      write('padTop', padTop, value => {
+        inner.style.paddingTop = `${value}px`;
+      });
+      write('endHeight', endHeight, value => {
+        end.style.height = `${value}px`;
+      });
+
+      const currentScroll = readScroll();
+      const innerRect = inner.getBoundingClientRect();
+      const innerDocTop = (windowed ? innerRect.top + currentScroll : innerRect.top - viewTop + currentScroll) + padTop;
+
+      let flow = innerDocTop;
+      cachedPoints = heights.map((height, i) => {
+        const point = flow - stackTop - i * offset;
+        flow += height + settings.itemDistance;
+        return point;
+      });
+      cachedHeights = heights;
+      cachedOffset = offset;
+      reach = Math.max(40, (heights[0] + settings.itemDistance - offset) / 2);
+
+      applyScroll();
+    };
+
+    const scheduleMeasure = () => {
+      if (!measureFrame) measureFrame = requestAnimationFrame(measureLayout);
+    };
+
+    const scheduleScroll = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(applyScroll);
     };
 
     const step = now => {
@@ -236,9 +261,9 @@ const ScrollStack = ({
 
     const settle = () => {
       rest = 0;
-      if (!settingsRef.current?.snap || gliding || pressed || !points.length) return;
+      if (!settingsRef.current?.snap || gliding || pressed || !cachedPoints.length) return;
       const now = readScroll();
-      const nearest = points.reduce((best, point) => (Math.abs(point - now) < Math.abs(best - now) ? point : best));
+      const nearest = cachedPoints.reduce((best, point) => (Math.abs(point - now) < Math.abs(best - now) ? point : best));
       const gap = Math.abs(nearest - now);
       if (gap > 1 && gap < reach) glideTo(nearest);
     };
@@ -249,7 +274,7 @@ const ScrollStack = ({
     };
 
     const onScroll = () => {
-      schedule();
+      scheduleScroll();
       if (settingsRef.current?.snap && !gliding) settleSoon();
     };
 
@@ -277,20 +302,20 @@ const ScrollStack = ({
       if (settingsRef.current?.snap) settleSoon();
     };
 
-    const observer = new ResizeObserver(schedule);
+    const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(root);
-    observer.observe(inner);
     target.addEventListener('scroll', onScroll, { passive: true });
     target.addEventListener('wheel', onWheel, { passive: false });
     target.addEventListener('pointerdown', onPress, { passive: true });
     window.addEventListener('pointerup', onRelease, { passive: true });
     window.addEventListener('pointercancel', onRelease, { passive: true });
-    window.addEventListener('resize', schedule);
-    scheduleRef.current = schedule;
-    update();
+    window.addEventListener('resize', scheduleMeasure);
+    scheduleRef.current = scheduleMeasure;
+    measureLayout();
 
     return () => {
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(measureFrame);
+      cancelAnimationFrame(scrollFrame);
       cancelAnimationFrame(glide);
       window.clearTimeout(rest);
       observer.disconnect();
@@ -299,7 +324,7 @@ const ScrollStack = ({
       target.removeEventListener('pointerdown', onPress);
       window.removeEventListener('pointerup', onRelease);
       window.removeEventListener('pointercancel', onRelease);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', scheduleMeasure);
       scheduleRef.current = null;
     };
   }, [useWindowScroll]);
