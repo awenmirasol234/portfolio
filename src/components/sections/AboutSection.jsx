@@ -86,10 +86,10 @@ export default function AboutSection({ theme }) {
               <ArrowUpRightIcon />
             </a>
             <a
-              href={`mailto:${bio.email}`}
+              href={`mailto:${bio.email}?subject=Free%20Systems%20Session%20Inquiry`}
               className="px-5 py-2.5 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors"
             >
-              Contact Directly
+              Book Free Session
             </a>
           </div>
         </div>

@@ -9,27 +9,43 @@ export default function Footer() {
   return (
     <footer id="contact" className="pt-20 md:pt-28 pb-16 md:pb-24 border-t border-paper-border dark:border-carbon-border space-y-12 scroll-mt-28 md:scroll-mt-32">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        <div className="md:col-span-6 space-y-4">
+        <div className="md:col-span-7 lg:col-span-8 space-y-5">
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-            Inquiries
+            Inquiries · Free Systems Session
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-neutral-900 dark:text-neutral-50">
-            Let's create together.
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-neutral-900 dark:text-neutral-50 tracking-tight">
+            Turn your problems into systems.
           </h2>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-md leading-relaxed">
-            Open for full-stack engineering roles, mobile projects, and technical collaborations. Reach out via email or connect on socials.
-          </p>
-          <div className="pt-2">
+
+          <div className="space-y-3 pt-1 max-w-xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">
+              No Fluff. No Noise. Just Efficiency.
+            </p>
+            <blockquote className="font-serif text-lg sm:text-xl italic text-neutral-800 dark:text-neutral-200 border-l-2 border-neutral-400 dark:border-neutral-600 pl-4 py-0.5 leading-snug">
+              “The goal isn't to work harder. The goal is to build systems that work for you.”
+            </blockquote>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans pt-1">
+              Book a free session to diagnose your bottlenecks and map out reliable, automated web and mobile software that simply gets work done.
+            </p>
+          </div>
+
+          <div className="pt-3 flex flex-wrap items-center gap-4">
+            <a
+              href={`mailto:${bio.email}?subject=Free%20Systems%20Session%20Inquiry`}
+              className="px-6 py-3 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity inline-flex items-center space-x-2 shadow-sm"
+            >
+              <span>Book Free Session →</span>
+            </a>
             <a
               href={`mailto:${bio.email}`}
-              className="text-lg md:text-xl font-serif underline underline-offset-8 decoration-1 text-neutral-900 dark:text-neutral-100 hover:opacity-75 transition-opacity"
+              className="text-xs sm:text-sm font-mono text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 transition-colors"
             >
               {bio.email}
             </a>
           </div>
         </div>
 
-        <div className="md:col-span-6 flex flex-col md:items-end justify-between space-y-8">
+        <div className="md:col-span-5 lg:col-span-4 flex flex-col md:items-end justify-between space-y-8 md:min-h-[260px]">
           <div className="flex items-center space-x-4">
             <a
               href={bio.social.github}
@@ -69,4 +85,3 @@ export default function Footer() {
     </footer>
   );
 }
-
