@@ -20,7 +20,7 @@ export default function SkillsSection() {
             Skills
           </span>
           <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-            Technical Matrix
+            Tech Stack & Tools
           </h2>
         </div>
         <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
