@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { CloseIcon } from './Icons';
-import { useScrollLock } from '@/hooks/useScrollLock';
+import { useScrollLock } from '@/hooks';
 
 /**
  * Reusable accessible modal dialog shell with backdrop, keyboard dismiss,

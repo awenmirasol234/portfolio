@@ -3,9 +3,8 @@ import { ProfileCard, ArrowUpRightIcon } from '@/components/ui';
 import { bio } from '@/data';
 import { useTheme } from '@/hooks';
 
-export default function AboutSection({ theme: propTheme }) {
-  const themeContext = useTheme();
-  const theme = propTheme || themeContext.theme;
+export default function AboutSection() {
+  const { theme } = useTheme();
   return (
     <section id="about" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">

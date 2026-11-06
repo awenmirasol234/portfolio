@@ -3,9 +3,8 @@ import { BorderGlow, AnimatedContent } from '@/components/ui';
 import { education, faqs } from '@/data';
 import { useTheme } from '@/hooks';
 
-export default function EducationFaqSection({ isDark: propIsDark }) {
-  const themeContext = useTheme();
-  const isDark = propIsDark !== undefined ? propIsDark : themeContext.isDark;
+export default function EducationFaqSection() {
+  const { isDark } = useTheme();
   return (
     <section id="education" className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16 md:pt-20 border-t border-paper-border dark:border-carbon-border scroll-mt-28 md:scroll-mt-32">
       {/* Education Column */}

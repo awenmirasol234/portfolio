@@ -53,7 +53,8 @@ portfolio/
 │   ├── main.jsx                # Single React root entry point with ThemeProvider
 │   ├── App.jsx                 # Top-level orchestrator & section spacing
 │   ├── context/
-│   │   └── ThemeContext.jsx    # Unified reactive theme context & useTheme hook
+│   │   ├── ThemeContext.jsx    # Unified reactive theme context & useTheme hook
+│   │   └── index.js            # Context barrel export
 │   ├── data/                   # Content definitions as pure ES modules
 │   │   ├── bio.js              # Personal profile, slogan, social links
 │   │   ├── certifications.js   # Credentials, issuers, and preview assets
@@ -67,8 +68,7 @@ portfolio/
 │   ├── hooks/
 │   │   ├── useActiveSection.js # ScrollSpy active section detection
 │   │   ├── useScrollLock.js    # Body scroll lock hook for modal dialogs
-│   │   ├── useTheme.js         # Reactive theme management export
-│   │   └── index.js            # Hooks barrel export
+│   │   └── index.js            # Hooks barrel export (re-exports useTheme)
 │   ├── lib/
 │   │   └── utils.js            # Class name merger helper (cn)
 │   ├── components/
@@ -78,14 +78,16 @@ portfolio/
 │   │   │   ├── Navbar.jsx      # Floating pill header dock
 │   │   │   ├── SplashScreen.jsx # Editorial terminal boot & curtain reveal
 │   │   │   └── index.js        # Layout components barrel export
-│   │   ├── sections/           # Semantic content sections & domain modals
+│   │   ├── modals/             # Portal overlays & domain dialogs
+│   │   │   ├── CertModal.jsx   # Domain certificate lightbox modal
+│   │   │   ├── ProjectModal.jsx # Domain technical project modal
+│   │   │   └── index.js        # Modals barrel export
+│   │   ├── sections/           # Semantic page flow content sections
 │   │   │   ├── AboutSection.jsx
 │   │   │   ├── CertificationsSection.jsx
-│   │   │   ├── CertModal.jsx   # Domain certificate lightbox modal
 │   │   │   ├── EducationFaqSection.jsx
 │   │   │   ├── ExperienceSection.jsx
 │   │   │   ├── HeroSection.jsx
-│   │   │   ├── ProjectModal.jsx # Domain technical project modal
 │   │   │   ├── ProjectsSection.jsx
 │   │   │   ├── SkillsSection.jsx
 │   │   │   └── index.js        # Sections barrel export

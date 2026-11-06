@@ -1,7 +1,6 @@
 import React from 'react';
 import { bio } from '@/data';
-import { ArrowUpRightIcon, CopyIcon, CheckIcon } from '@/components/ui';
-import AnimatedContent from '@/components/ui/AnimatedContent';
+import { ArrowUpRightIcon, CopyIcon, CheckIcon, AnimatedContent } from '@/components/ui';
 
 export default function HeroSection({ onCopyEmail, copied }) {
   return (

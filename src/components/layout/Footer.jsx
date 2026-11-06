@@ -4,7 +4,7 @@ import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const xLink = bio.social.x || bio.social.facebook;
+  const xLink = bio.social.x;
 
   return (
     <footer id="contact" className="pt-20 md:pt-28 pb-16 md:pb-24 border-t border-paper-border dark:border-carbon-border space-y-12 scroll-mt-28 md:scroll-mt-32">

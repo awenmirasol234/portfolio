@@ -32,9 +32,8 @@ const DRAGGABLE = true;
 const MOBILE_CARD_MAX_WIDTH = 350;
 const MOBILE_CARD_HEIGHT_RATIO = 0.83;
 
-export default function CertificationsSection({ theme: propTheme, onSelectCert }) {
-  const themeContext = useTheme();
-  const theme = propTheme || themeContext.theme;
+export default function CertificationsSection({ onSelectCert }) {
+  const { theme } = useTheme();
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1024
   );

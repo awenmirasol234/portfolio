@@ -9,10 +9,8 @@ import {
   ArrowUpRightIcon,
 } from '@/components/ui';
 
-export default function Navbar({ isDark: propIsDark, toggleTheme: propToggleTheme }) {
-  const themeContext = useTheme();
-  const isDark = propIsDark !== undefined ? propIsDark : themeContext.isDark;
-  const toggleTheme = propToggleTheme || themeContext.toggleTheme;
+export default function Navbar() {
+  const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const activeSection = useActiveSection(sectionIds, 200);
 

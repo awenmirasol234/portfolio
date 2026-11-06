@@ -4,14 +4,13 @@ import { Navbar, Footer, BackgroundGradientASCII, SplashScreen } from '@/compone
 import {
   HeroSection,
   ProjectsSection,
-  ProjectModal,
   AboutSection,
   ExperienceSection,
   SkillsSection,
   CertificationsSection,
-  CertModal,
   EducationFaqSection,
 } from '@/components/sections';
+import { ProjectModal, CertModal } from '@/components/modals';
 import { Toast } from '@/components/ui';
 
 export default function App() {
