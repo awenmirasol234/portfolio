@@ -7,6 +7,9 @@ const resolveOffset = (value, size) => {
   if (typeof value === 'number') return value;
   const text = String(value).trim();
   if (text.endsWith('%')) return (parseFloat(text) / 100) * size;
+  if (text.endsWith('vh') || text.endsWith('dvh') || text.endsWith('svh')) {
+    return (parseFloat(text) / 100) * (typeof window !== 'undefined' ? window.innerHeight : size);
+  }
   return parseFloat(text) || 0;
 };
 
@@ -105,6 +108,8 @@ const ScrollStack = ({
     let cachedHeights = [];
     let cachedOffset = 24;
     let reach = 0;
+    let lastWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
+    let lastMeasuredHeight = typeof window !== 'undefined' ? window.innerHeight : 0;
 
     const readScroll = () => (windowed ? window.scrollY : root.scrollTop);
     const maxScroll = () =>
@@ -152,11 +157,11 @@ const ScrollStack = ({
         const dim = 1 - Math.pow(1 - dimStep, depth);
         const transform = hasTilt
           ? (depth < 0.0005
-              ? 'scale3d(1, 1, 1)'
-              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`)
+              ? 'scale3d(1, 1, 1) translate3d(0, 0, 0)'
+              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1) translate3d(0, 0, 0)`)
           : (depth < 0.0005
-              ? 'scale3d(1, 1, 1)'
-              : `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`);
+              ? 'scale3d(1, 1, 1) translate3d(0, 0, 0)'
+              : `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1) translate3d(0, 0, 0)`);
 
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
@@ -189,8 +194,14 @@ const ScrollStack = ({
 
       const viewHeight = windowed ? window.innerHeight : root.clientHeight;
       const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
-      const stackTop = resolveOffset(settings.stackPosition, viewHeight);
+      const stackTop = Math.round(resolveOffset(settings.stackPosition, viewHeight));
       const offset = settings.itemStackDistance;
+
+      // Update sticky slot top positions in exact pixels to prevent Safari percentage-sticky bug
+      slots.forEach((slot, index) => {
+        slot.style.top = `calc(${stackTop}px + ${index * offset}px)`;
+      });
+
       const heights = slots.map(slot => slot.offsetHeight);
       const lastPin = stackTop + (slots.length - 1) * offset;
       const padTop = windowed ? 0 : stackTop;
@@ -222,6 +233,19 @@ const ScrollStack = ({
     };
 
     const scheduleMeasure = () => {
+      const currentWidth = window.innerWidth;
+      const currentHeight = window.innerHeight;
+      // On mobile Safari, address bar collapse triggers vertical-only resize during scroll.
+      // Ignore minor vertical-only resizes (< 120px) while the page is scrolled to prevent trigger jump.
+      if (
+        currentWidth === lastWidth &&
+        Math.abs(currentHeight - lastMeasuredHeight) < 120 &&
+        readScroll() > 0
+      ) {
+        return;
+      }
+      lastWidth = currentWidth;
+      lastMeasuredHeight = currentHeight;
       if (!measureFrame) measureFrame = requestAnimationFrame(measureLayout);
     };
 
