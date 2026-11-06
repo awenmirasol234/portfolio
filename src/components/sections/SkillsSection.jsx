@@ -4,7 +4,7 @@ import AnimatedContent from '../ui/AnimatedContent';
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="space-y-8 scroll-mt-24">
+    <section id="skills" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
           Skills

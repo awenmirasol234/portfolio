@@ -5,7 +5,7 @@ import AnimatedContent from '../ui/AnimatedContent';
 
 export default function EducationFaqSection({ isDark }) {
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-6 border-t border-paper-border dark:border-carbon-border">
+    <section id="education" className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16 md:pt-20 border-t border-paper-border dark:border-carbon-border scroll-mt-28 md:scroll-mt-32">
       {/* Education Column */}
       <AnimatedContent
         trigger="scroll"
