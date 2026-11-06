@@ -38,7 +38,7 @@ export default function Footer() {
             </a>
             <a
               href={`mailto:${bio.email}`}
-              className="text-xs sm:text-sm font-mono text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 transition-colors"
+              className="text-xs sm:text-sm font-mono text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 transition-colors break-all sm:break-normal"
             >
               {bio.email}
             </a>

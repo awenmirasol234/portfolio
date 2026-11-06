@@ -39,7 +39,7 @@ export default function SkillsSection() {
         {/* Card 1: Core Stacks & Frameworks */}
         <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 01 / APPLICATION & CORE
               </span>
@@ -83,7 +83,7 @@ export default function SkillsSection() {
         {/* Card 2: Data & Backend Architecture */}
         <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 02 / DATA & APIS
               </span>
@@ -114,7 +114,7 @@ export default function SkillsSection() {
         {/* Card 3: Cloud & DevOps */}
         <div className="lg:col-span-6 p-6 sm:p-8 rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 03 / INFRASTRUCTURE
               </span>
@@ -145,7 +145,7 @@ export default function SkillsSection() {
         {/* Card 4: Developer Toolchain */}
         <div className="lg:col-span-6 p-6 sm:p-8 rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                 04 / WORKFLOW
               </span>

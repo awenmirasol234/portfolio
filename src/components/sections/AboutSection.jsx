@@ -18,7 +18,7 @@ export default function AboutSection({ theme }) {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start">
         {/* Editorial Portrait Card: Interactive Profile Card */}
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
-          <div className="w-full max-w-[340px]">
+          <div className="w-full max-w-[340px] overflow-hidden rounded-2xl">
             <ProfileCard
               name={bio.name}
               title={bio.role}

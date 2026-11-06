@@ -17,7 +17,7 @@ export default function Hero({ onCopyEmail, copied }) {
         <div className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
           <span>{bio.location}</span>
         </div>
-        <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal leading-[1.04] tracking-tight text-neutral-900 dark:text-neutral-50">
+        <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-[1.06] tracking-tight text-neutral-900 dark:text-neutral-50 break-words">
           Full-Stack Developer building software that <span className="italic font-light">delivers</span>.
         </h1>
         <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-normal leading-relaxed max-w-2xl pt-2">

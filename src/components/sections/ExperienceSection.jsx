@@ -37,11 +37,11 @@ export default function ExperienceSection() {
             </div>
 
             <div className="md:col-span-8 space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-base font-medium text-neutral-900 dark:text-neutral-100">
                   {exp.role}
                 </h4>
-                <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400">
+                <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 shrink-0">
                   {exp.type}
                 </span>
               </div>

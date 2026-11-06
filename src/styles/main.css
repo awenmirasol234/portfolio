@@ -31,10 +31,17 @@
   background: rgba(120, 120, 120, 0.45);
 }
 
-/* Smooth scrolling with sticky/fixed navbar clearance */
+/* Smooth scrolling with sticky/fixed navbar clearance and defensive mobile horizontal overflow clipping */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Modal animation utilities */

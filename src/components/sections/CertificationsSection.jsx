@@ -9,8 +9,8 @@ import {
 import { certifications } from '../../../data/index.js';
 
 export default function CertificationsSection({ theme, onSelectCert }) {
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1024
   );
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
@@ -18,12 +18,14 @@ export default function CertificationsSection({ theme, onSelectCert }) {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const mql = window.matchMedia('(max-width: 639px)');
-    const handler = (e) => setIsMobile(e.matches);
-    mql.addEventListener('change', handler);
-    setIsMobile(mql.matches);
-    return () => mql.removeEventListener('change', handler);
+    const handleResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const isMobile = viewportWidth < 640;
+  const cardWidth = isMobile ? Math.min(310, Math.max(260, viewportWidth - 64)) : 540;
+  const cardHeight = isMobile ? Math.round(cardWidth * 0.75) : 380;
 
   useEffect(() => {
     activeIndexRef.current = activeIndex;
@@ -57,8 +59,8 @@ export default function CertificationsSection({ theme, onSelectCert }) {
           <CardSwap
             ref={cardSwapRef}
             preset="flat"
-            width={isMobile ? 360 : 540}
-            height={isMobile ? 270 : 380}
+            width={cardWidth}
+            height={cardHeight}
             cardDistance={isMobile ? 18 : 50}
             verticalDistance={isMobile ? 22 : 46}
             visibleCards={isMobile ? 3 : 5}
