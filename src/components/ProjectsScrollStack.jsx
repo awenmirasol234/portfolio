@@ -17,7 +17,7 @@ export default function ProjectsScrollStack({ projects, onSelectProject }) {
     <div className="relative w-full">
       <ScrollStack
         key={stackKey}
-        itemDistance={140}
+        itemDistance={50}
         itemStackDistance={24}
         stackPosition="90px"
         itemScale={0.04}
