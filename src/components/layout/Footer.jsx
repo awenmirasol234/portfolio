@@ -78,7 +78,6 @@ export default function Footer() {
 
           <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 text-left md:text-right space-y-1">
             <p>© {currentYear} {bio.name}. All rights reserved.</p>
-            <p>Designed with Modern Editorial Monochromatic minimalism.</p>
           </div>
         </div>
       </div>
