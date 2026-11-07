@@ -40,16 +40,16 @@ const ScrollStack = ({
   itemDistance = 100,
   itemStackDistance = 24,
   stackPosition = '15%',
-  itemScale = 0.05,
+  itemScale = 0.03,
   baseScale,
   dimAmount = 0.2,
   blurAmount = 0,
   tiltAmount = 0,
   rotationAmount = 0,
   holdDistance = 200,
-  smoothScroll = true,
+  smoothScroll = false,
   snap = false,
-  useWindowScroll = false,
+  useWindowScroll = true,
   onStackComplete
 }) => {
   const rootRef = useRef(null);
@@ -333,6 +333,7 @@ const ScrollStack = ({
 
     const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(root);
+    observer.observe(inner);
     target.addEventListener('scroll', onScroll, { passive: true });
     target.addEventListener('wheel', onWheel, { passive: false });
     target.addEventListener('pointerdown', onPress, { passive: true });
@@ -356,7 +357,7 @@ const ScrollStack = ({
       window.removeEventListener('resize', scheduleMeasure);
       scheduleRef.current = null;
     };
-  }, [useWindowScroll]);
+  }, [useWindowScroll, items.length]);
 
   return (
     <div

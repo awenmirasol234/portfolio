@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useCallback, useMemo, Suspense, lazy } from 'react';
 import CardSwap from '@/components/ui/CardSwap/CardSwap';
 import { Card } from '@/components/ui/CardSwap/CardSwap';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -8,84 +8,25 @@ import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
 import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';
 
-// ============================================================================
-// CardSwap Configuration Parameters
-// ============================================================================
-const CARD_DISTANCE = "50px";
-const VERTICAL_DISTANCE = "45px";
-const DEPTH = "90px";
-const SKEW = "0deg";
-const VISIBLE_CARDS = 8;
-const CARD_RADIUS = "18px";
-const DELAY = 4000;
-const SPEED = 1.35;
-const BOUNCE = 0.22;
-const PARALLAX = 0.28;
-const HOVER_SPREAD = 0.08;
-const DIM = 0.5;
-const AUTOPLAY = true;
-const PAUSE_ON_HOVER = true;
-const DRAGGABLE = true;
+const CertModal = lazy(() => import('@/components/modals/CertModal'));
 
-// Mobile Card Tuning (< 640px)
-const MOBILE_CARD_MAX_WIDTH = 440;
-const MOBILE_CARD_HEIGHT_RATIO = 0.85;
-
-function CertificationsSection({ onSelectCert }) {
+function CertificationsSection() {
   const { theme } = useTheme();
-  const [viewportWidth, setViewportWidth] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth : 1024
-  );
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeIndexRef = useRef(0);
+  const [selectedCert, setSelectedCert] = useState(null);
   const cardSwapRef = useRef(null);
-  const onSelectCertRef = useRef(onSelectCert);
-  onSelectCertRef.current = onSelectCert;
-
-  // Throttle resize handler using requestAnimationFrame (client-event-listeners, rerender-use-ref-transient-values)
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    let rafId = null;
-    const handleResize = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        setViewportWidth(window.innerWidth);
-        rafId = null;
-      });
-    };
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  const isMobile = viewportWidth < 640;
-  const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
-  const cardWidth = isMobile
-    ? Math.min(MOBILE_CARD_MAX_WIDTH, Math.max(280, viewportWidth - 56))
-    : isTablet
-    ? 500
-    : 580;
-  const cardHeight = isMobile
-    ? Math.round(cardWidth * MOBILE_CARD_HEIGHT_RATIO)
-    : isTablet
-    ? 380
-    : 410;
-
-  // Stable card click handler relying on activeIndexRef and onSelectCertRef (advanced-event-handler-refs)
-  const handleCardClick = useCallback((clickedIndex) => {
-    if (clickedIndex === activeIndexRef.current) {
-      const cert = certifications[clickedIndex];
-      if (cert && onSelectCertRef.current) {
-        onSelectCertRef.current(cert);
-      }
-    }
-  }, []);
 
   const handleCardChange = useCallback((newIndex) => {
     setActiveIndex(newIndex);
-    activeIndexRef.current = newIndex;
+  }, []);
+
+  const handleSelectActiveCard = useCallback((index) => {
+    const cert = certifications[index];
+    if (cert) setSelectedCert(cert);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedCert(null);
   }, []);
 
   const cardElements = useMemo(
@@ -149,31 +90,30 @@ function CertificationsSection({ onSelectCert }) {
       </div>
 
       <div className="w-full flex flex-col items-center">
-        {/* 3D Card Stack Stage */}
+        {/* 3D Card Stack Stage - Self-adjusts bounds via CardSwap internal container fitting */}
         <div className="w-full h-[395px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
           <CardSwap
             ref={cardSwapRef}
-            width={cardWidth}
-            height={cardHeight}
-            cardDistance={isMobile ? 16 : CARD_DISTANCE}
-            verticalDistance={isMobile ? 22 : VERTICAL_DISTANCE}
-            depth={DEPTH}
-            skewAmount={SKEW}
-            visibleCards={VISIBLE_CARDS}
-            cardRadius={CARD_RADIUS}
-            delay={DELAY}
-            speed={SPEED}
-            bounce={BOUNCE}
-            parallax={PARALLAX}
-            hoverSpread={HOVER_SPREAD}
-            dim={DIM}
-            autoplay={AUTOPLAY}
-            pauseOnHover={PAUSE_ON_HOVER}
-            draggable={DRAGGABLE}
-            pad={isMobile ? 8 : 32}
+            width={580}
+            height={410}
+            cardDistance={50}
+            verticalDistance={45}
+            depth={90}
+            skewAmount={0}
+            visibleCards={8}
+            cardRadius={18}
+            delay={4000}
+            speed={1.35}
+            bounce={0.22}
+            parallax={0.28}
+            hoverSpread={0.08}
+            dim={0.5}
+            autoplay={true}
+            pauseOnHover={true}
+            draggable={true}
             theme={theme}
             onChange={handleCardChange}
-            onCardClick={handleCardClick}
+            onSelectActiveCard={handleSelectActiveCard}
           >
             {cardElements}
           </CardSwap>
@@ -200,7 +140,7 @@ function CertificationsSection({ onSelectCert }) {
           <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto">
             <button
               type="button"
-              onClick={() => onSelectCertRef.current?.(activeCert)}
+              onClick={() => setSelectedCert(activeCert)}
               className="px-3 py-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-xs font-mono text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               title="Open certificate in full-screen lightbox"
             >
@@ -228,6 +168,16 @@ function CertificationsSection({ onSelectCert }) {
           </div>
         </div>
       </div>
+
+      {/* Co-located Portaled Certificate Lightbox */}
+      {selectedCert ? (
+        <Suspense fallback={null}>
+          <CertModal
+            cert={selectedCert}
+            onClose={handleCloseModal}
+          />
+        </Suspense>
+      ) : null}
     </section>
   );
 }

@@ -148,6 +148,8 @@ const CardSwap = forwardRef(
       intro = true,
       theme = 'dark',
       onCardClick,
+      onSelectActiveCard,
+      onSelect,
       onChange,
       className = '',
       children
@@ -222,6 +224,7 @@ const CardSwap = forwardRef(
       dim: clamp(parsedDim, 0, 1),
       bounds,
       onCardClick,
+      onSelectActiveCard: onSelectActiveCard || onSelect,
       onChange
     };
 
@@ -704,9 +707,13 @@ const CardSwap = forwardRef(
         const target = event.target.closest?.('[data-swap-index]');
         if (!target || !root.contains(target)) return;
         const index = Number(target.getAttribute('data-swap-index'));
-        settingsRef.current.onCardClick?.(index);
         const position = state.order.indexOf(index);
-        if (position > 0) goTo(position);
+        settingsRef.current.onCardClick?.(index);
+        if (position === 0) {
+          settingsRef.current.onSelectActiveCard?.(index);
+        } else if (position > 0) {
+          goTo(position);
+        }
       };
 
       const onVisibility = () => schedule();
