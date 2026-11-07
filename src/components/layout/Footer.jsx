@@ -4,6 +4,8 @@ import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
 
 // Hoist static Date call outside component render cycle (server-hoist-static-io)
 const CURRENT_YEAR = new Date().getFullYear();
+const DEPLOY_TIME_PHT = import.meta.env.VITE_DEPLOY_TIME_PHT || 'Nov 7, 2026, 7:34 PM PHT';
+const DEPLOY_TIME_ISO = import.meta.env.VITE_DEPLOY_TIME_ISO || new Date().toISOString();
 
 function Footer() {
   const xLink = bio.social.x;
@@ -80,6 +82,12 @@ function Footer() {
 
           <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 text-left md:text-right space-y-1">
             <p>© {CURRENT_YEAR} {bio.name}. All rights reserved.</p>
+            <p className="text-[11px] text-neutral-400 dark:text-neutral-500 tracking-tight">
+              Last updated{' '}
+              <time dateTime={DEPLOY_TIME_ISO} title={`Production deployment: ${DEPLOY_TIME_ISO}`}>
+                {DEPLOY_TIME_PHT}
+              </time>
+            </p>
           </div>
         </div>
       </div>
