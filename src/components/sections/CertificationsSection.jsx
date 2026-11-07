@@ -31,7 +31,7 @@ const DRAGGABLE = true;
 const MOBILE_CARD_MAX_WIDTH = 440;
 const MOBILE_CARD_HEIGHT_RATIO = 0.85;
 
-export default function CertificationsSection({ onSelectCert }) {
+function CertificationsSection({ onSelectCert }) {
   const { theme } = useTheme();
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth : 1024
@@ -39,12 +39,25 @@ export default function CertificationsSection({ onSelectCert }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
   const cardSwapRef = useRef(null);
+  const onSelectCertRef = useRef(onSelectCert);
+  onSelectCertRef.current = onSelectCert;
 
+  // Throttle resize handler using requestAnimationFrame (client-event-listeners, rerender-use-ref-transient-values)
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const handleResize = () => setViewportWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    let rafId = null;
+    const handleResize = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        setViewportWidth(window.innerWidth);
+        rafId = null;
+      });
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
 
   const isMobile = viewportWidth < 640;
@@ -60,18 +73,15 @@ export default function CertificationsSection({ onSelectCert }) {
     ? 380
     : 410;
 
-  useEffect(() => {
-    activeIndexRef.current = activeIndex;
-  }, [activeIndex]);
-
+  // Stable card click handler relying on activeIndexRef and onSelectCertRef (advanced-event-handler-refs)
   const handleCardClick = useCallback((clickedIndex) => {
     if (clickedIndex === activeIndexRef.current) {
       const cert = certifications[clickedIndex];
-      if (cert && onSelectCert) {
-        onSelectCert(cert);
+      if (cert && onSelectCertRef.current) {
+        onSelectCertRef.current(cert);
       }
     }
-  }, [onSelectCert]);
+  }, []);
 
   const handleCardChange = useCallback((newIndex) => {
     setActiveIndex(newIndex);
@@ -190,7 +200,7 @@ export default function CertificationsSection({ onSelectCert }) {
           <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto">
             <button
               type="button"
-              onClick={() => onSelectCert?.(activeCert)}
+              onClick={() => onSelectCertRef.current?.(activeCert)}
               className="px-3 py-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-xs font-mono text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               title="Open certificate in full-screen lightbox"
             >
@@ -222,3 +232,4 @@ export default function CertificationsSection({ onSelectCert }) {
   );
 }
 
+export default React.memo(CertificationsSection);

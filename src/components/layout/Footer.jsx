@@ -2,8 +2,10 @@ import React from 'react';
 import { bio } from '@/data/bio';
 import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
+// Hoist static Date call outside component render cycle (server-hoist-static-io)
+const CURRENT_YEAR = new Date().getFullYear();
+
+function Footer() {
   const xLink = bio.social.x;
 
   return (
@@ -77,10 +79,12 @@ export default function Footer() {
           </div>
 
           <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 text-left md:text-right space-y-1">
-            <p>© {currentYear} {bio.name}. All rights reserved.</p>
+            <p>© {CURRENT_YEAR} {bio.name}. All rights reserved.</p>
           </div>
         </div>
       </div>
     </footer>
   );
 }
+
+export default React.memo(Footer);

@@ -5,7 +5,15 @@ import { useTheme } from '@/context/ThemeContext';
 
 const ProfileCard = lazy(() => import('@/components/ui/ProfileCard/ProfileCard'));
 
-export default function AboutSection() {
+// Aspect-ratio placeholder prevents Cumulative Layout Shift (CLS) on initial load (async-suspense-boundaries)
+const ProfileCardFallback = (
+  <div
+    className="w-full aspect-[340/480] rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border animate-pulse"
+    aria-hidden="true"
+  />
+);
+
+function AboutSection() {
   const { theme } = useTheme();
   return (
     <section id="about" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
@@ -22,30 +30,30 @@ export default function AboutSection() {
         {/* Editorial Portrait Card: Interactive Profile Card */}
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
           <div className="w-full max-w-[340px] overflow-hidden rounded-2xl">
-            <Suspense fallback={null}>
-            <ProfileCard
-              name={bio.name}
-              title={bio.role}
-              handle="awenmirasol234"
-              status="Available for roles"
-              statusColor="#22c55e"
-              contactText="Email"
-              avatarUrl={bio.avatar}
-              holo={0.75}
-              glare={0.45}
-              tiltStrength={12}
-              parallax={8}
-              radius={16}
-              enableTilt={true}
-              intro={true}
-              showUserInfo={true}
-              enableMobileTilt={false}
-              theme={theme}
-              className="mx-auto md:mx-0"
-              onContactClick={() => {
-                window.location.href = `mailto:${bio.email}`;
-              }}
-            />
+            <Suspense fallback={ProfileCardFallback}>
+              <ProfileCard
+                name={bio.name}
+                title={bio.role}
+                handle="awenmirasol234"
+                status="Available for roles"
+                statusColor="#22c55e"
+                contactText="Email"
+                avatarUrl={bio.avatar}
+                holo={0.75}
+                glare={0.45}
+                tiltStrength={12}
+                parallax={8}
+                radius={16}
+                enableTilt={true}
+                intro={true}
+                showUserInfo={true}
+                enableMobileTilt={false}
+                theme={theme}
+                className="mx-auto md:mx-0"
+                onContactClick={() => {
+                  window.location.href = `mailto:${bio.email}`;
+                }}
+              />
             </Suspense>
           </div>
         </div>
@@ -97,3 +105,4 @@ export default function AboutSection() {
   );
 }
 
+export default React.memo(AboutSection);

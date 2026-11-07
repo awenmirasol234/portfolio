@@ -31,11 +31,13 @@ function getDecryptedText(progress) {
  * @param {Function} onComplete - Called when the curtain lift completes and the component unmounts.
  */
 export default function SplashScreen({ onReveal, onComplete }) {
-  const [progress, setProgress] = useState(0);
-  const [displayText, setDisplayText] = useState(() => getDecryptedText(0));
   const [isVisible, setIsVisible] = useState(true);
   const containerRef = useRef(null);
   const contentRef = useRef(null);
+  const displayTextRef = useRef(null);
+  const progressNumRef = useRef(null);
+  const progressBarRef = useRef(null);
+  const statusLabelRef = useRef(null);
   const callbacksRef = useRef({ onReveal, onComplete });
   callbacksRef.current = { onReveal, onComplete };
 
@@ -44,8 +46,6 @@ export default function SplashScreen({ onReveal, onComplete }) {
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     if (prefersReducedMotion) {
-      setProgress(100);
-      setDisplayText(TARGET_TEXT);
       setIsVisible(false);
       callbacksRef.current.onReveal?.();
       callbacksRef.current.onComplete?.();
@@ -57,15 +57,26 @@ export default function SplashScreen({ onReveal, onComplete }) {
     const ctx = gsap.context(() => {
       const masterTl = gsap.timeline();
 
-      // Progressive character decryption and progress interpolation
+      // Progressive character decryption and progress interpolation via direct DOM mutation
       masterTl.to(progressObj, {
         value: 100,
         duration: 1.15,
         ease: 'power2.out',
         onUpdate: () => {
           const curVal = Math.floor(progressObj.value);
-          setProgress(curVal);
-          setDisplayText(getDecryptedText(curVal));
+          if (displayTextRef.current) {
+            displayTextRef.current.textContent = getDecryptedText(curVal);
+          }
+          if (progressNumRef.current) {
+            progressNumRef.current.textContent = `[${String(curVal).padStart(3, '0')}%]`;
+          }
+          if (progressBarRef.current) {
+            progressBarRef.current.style.width = `${curVal}%`;
+          }
+          if (statusLabelRef.current && curVal === 100) {
+            statusLabelRef.current.textContent = 'READY';
+            statusLabelRef.current.className = 'text-emerald-500 font-semibold';
+          }
         }
       });
 
@@ -122,27 +133,28 @@ export default function SplashScreen({ onReveal, onComplete }) {
         </div>
 
         {/* Decrypting Main Title */}
-        <h1 className="font-mono text-2xl sm:text-4xl md:text-5xl font-bold tracking-wider sm:tracking-widest text-neutral-900 dark:text-neutral-100 select-none uppercase">
-          {displayText}
+        <h1
+          ref={displayTextRef}
+          className="font-mono text-2xl sm:text-4xl md:text-5xl font-bold tracking-wider sm:tracking-widest text-neutral-900 dark:text-neutral-100 select-none uppercase"
+        >
+          {getDecryptedText(0)}
         </h1>
 
         {/* Terminal Progress Readout */}
         <div className="flex items-center gap-3 text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-2">
-          <span className="tabular-nums">[{String(progress).padStart(3, '0')}%]</span>
+          <span ref={progressNumRef} className="tabular-nums">[000%]</span>
           <div className="w-28 sm:w-40 h-[1.5px] bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
             <div
+              ref={progressBarRef}
               className="h-full bg-neutral-900 dark:bg-neutral-100 transition-all duration-75"
-              style={{ width: `${progress}%` }}
+              style={{ width: '0%' }}
             />
           </div>
           <span
-            className={
-              progress === 100
-                ? 'text-emerald-500 font-semibold'
-                : 'text-neutral-500 dark:text-neutral-400'
-            }
+            ref={statusLabelRef}
+            className="text-neutral-500 dark:text-neutral-400"
           >
-            {progress === 100 ? 'READY' : 'DECRYPTING'}
+            DECRYPTING
           </span>
         </div>
       </div>

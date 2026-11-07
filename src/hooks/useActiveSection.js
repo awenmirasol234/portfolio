@@ -1,23 +1,28 @@
 import { useState, useEffect } from 'react';
 
+// Hoist empty array to prevent new reference creation when default argument is used (rerender-memo-with-default-value)
+const DEFAULT_SECTION_IDS = [];
+
 /**
  * Tracks which section is currently active based on viewport scroll position.
  * @param {string[]} sectionIds - Array of section element IDs to observe.
  * @param {number} topOffset - Extra offset in pixels below the navigation dock.
  * @returns {string} - The ID of the currently active section.
  */
-export function useActiveSection(sectionIds = [], topOffset = 16) {
+export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 16) {
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     if (!sectionIds.length) return;
+
+    const hasContact = sectionIds.includes('contact');
 
     const handleScroll = () => {
       // Check if user has scrolled near the bottom of the page (e.g. Contact / Footer)
       const isAtBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
 
-      if (isAtBottom && sectionIds.includes('contact')) {
+      if (isAtBottom && hasContact) {
         setActiveSection('contact');
         return;
       }
@@ -42,7 +47,7 @@ export function useActiveSection(sectionIds = [], topOffset = 16) {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll();
 
     return () => {

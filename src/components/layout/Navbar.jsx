@@ -6,7 +6,7 @@ import { useScrollLock } from '@/hooks/useScrollLock';
 import { useTheme } from '@/context/ThemeContext';
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon, ArrowUpRightIcon } from '@/components/ui/Icons';
 
-export default function Navbar() {
+function Navbar() {
   const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navDockRef = useRef(null);
@@ -42,18 +42,23 @@ export default function Navbar() {
         setMobileMenuOpen(false);
       }
     };
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  // Prune global keydown listener: only active when menu is open (client-event-listeners)
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
       }
     };
-    window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
     <>
@@ -204,3 +209,5 @@ export default function Navbar() {
     </>
   );
 }
+
+export default React.memo(Navbar);

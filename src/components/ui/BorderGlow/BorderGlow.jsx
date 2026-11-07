@@ -1,7 +1,10 @@
 'use client';
 
-import { useRef, useCallback, useEffect } from 'react';
+import React, { useRef, useCallback, useEffect, useMemo } from 'react';
 import './BorderGlow.css';
+
+// Hoist default colors array to module scope to prevent re-allocating array on every render (rerender-memo-with-default-value)
+const DEFAULT_GLOW_COLORS = ['#c084fc', '#f472b6', '#38bdf8'];
 
 function parseHSL(hslStr) {
   const match = hslStr.match(/([\d.]+)\s*([\d.]+)%?\s*([\d.]+)%?/);
@@ -71,7 +74,7 @@ const BorderGlow = ({
   glowIntensity = 1.0,
   coneSpread = 25,
   animated = false,
-  colors = ['#c084fc', '#f472b6', '#38bdf8'],
+  colors = DEFAULT_GLOW_COLORS,
   fillOpacity = 0.5,
 }) => {
   const cardRef = useRef(null);
@@ -139,8 +142,10 @@ const BorderGlow = ({
     });
   }, [animated]);
 
-  const glowVars = buildGlowVars(glowColor, glowIntensity);
-  const lightSurface = isLightColor(backgroundColor);
+  // Memoize CSS variables generation (rerender-memo)
+  const glowVars = useMemo(() => buildGlowVars(glowColor, glowIntensity), [glowColor, glowIntensity]);
+  const gradientVars = useMemo(() => buildGradientVars(colors), [colors]);
+  const lightSurface = useMemo(() => isLightColor(backgroundColor), [backgroundColor]);
 
   return (
     <div
@@ -155,7 +160,7 @@ const BorderGlow = ({
         '--cone-spread': coneSpread,
         '--fill-opacity': fillOpacity,
         ...glowVars,
-        ...buildGradientVars(colors),
+        ...gradientVars,
       }}
     >
       <span className="edge-light" />
@@ -166,5 +171,4 @@ const BorderGlow = ({
   );
 };
 
-export default BorderGlow;
-
+export default React.memo(BorderGlow);

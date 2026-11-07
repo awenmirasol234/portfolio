@@ -2,20 +2,21 @@ import React from 'react';
 import { skills } from '@/data/skills';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
-export default function SkillsSection() {
-  const grouped = {};
-  for (const category of skills) {
-    grouped[category.category] = category.items || [];
-  }
-  const languages = grouped['Languages'] || [];
-  const frameworks = grouped['Frameworks'] || [];
-  const dataApis = grouped['Data & APIs'] || [];
-  const devops = grouped['DevOps'] || [];
-  const tools = grouped['Tools'] || [];
+// Hoist static category groupings and counts outside component (server-hoist-static-io, js-combine-iterations)
+const SKILLS_GROUPED = skills.reduce((acc, category) => {
+  acc[category.category] = category.items || [];
+  return acc;
+}, {});
 
-  const totalCount =
-    languages.length + frameworks.length + dataApis.length + devops.length + tools.length;
+const LANGUAGES = SKILLS_GROUPED['Languages'] || [];
+const FRAMEWORKS = SKILLS_GROUPED['Frameworks'] || [];
+const DATA_APIS = SKILLS_GROUPED['Data & APIs'] || [];
+const DEVOPS = SKILLS_GROUPED['DevOps'] || [];
+const TOOLS = SKILLS_GROUPED['Tools'] || [];
+const TOTAL_SKILLS_COUNT =
+  LANGUAGES.length + FRAMEWORKS.length + DATA_APIS.length + DEVOPS.length + TOOLS.length;
 
+function SkillsSection() {
   return (
     <section id="skills" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -28,7 +29,7 @@ export default function SkillsSection() {
           </h2>
         </div>
         <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-          {totalCount} TECHNOLOGIES & TOOLS
+          {TOTAL_SKILLS_COUNT} TECHNOLOGIES & TOOLS
         </span>
       </div>
 
@@ -48,7 +49,7 @@ export default function SkillsSection() {
                 01 / APPLICATION & CORE
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper-subtle dark:bg-carbon-subtle text-neutral-600 dark:text-neutral-300 border border-paper-border dark:border-carbon-border">
-                {languages.length + frameworks.length} technologies
+                {LANGUAGES.length + FRAMEWORKS.length} technologies
               </span>
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100 mt-2">
@@ -65,7 +66,7 @@ export default function SkillsSection() {
                 Languages
               </span>
               <div className="flex flex-wrap gap-2 sm:gap-2.5">
-                {languages.map((item) => (
+                {LANGUAGES.map((item) => (
                   <SkillBadge key={item.name} item={item} />
                 ))}
               </div>
@@ -76,7 +77,7 @@ export default function SkillsSection() {
                 Frameworks
               </span>
               <div className="flex flex-wrap gap-2 sm:gap-2.5">
-                {frameworks.map((item) => (
+                {FRAMEWORKS.map((item) => (
                   <SkillBadge key={item.name} item={item} />
                 ))}
               </div>
@@ -92,7 +93,7 @@ export default function SkillsSection() {
                 02 / DATA & APIS
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper-subtle dark:bg-carbon-subtle text-neutral-600 dark:text-neutral-300 border border-paper-border dark:border-carbon-border">
-                {dataApis.length} technologies
+                {DATA_APIS.length} technologies
               </span>
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100 mt-2">
@@ -108,7 +109,7 @@ export default function SkillsSection() {
               Databases & Services
             </span>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
-              {dataApis.map((item) => (
+              {DATA_APIS.map((item) => (
                 <SkillBadge key={item.name} item={item} />
               ))}
             </div>
@@ -123,7 +124,7 @@ export default function SkillsSection() {
                 03 / INFRASTRUCTURE
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper-subtle dark:bg-carbon-subtle text-neutral-600 dark:text-neutral-300 border border-paper-border dark:border-carbon-border">
-                {devops.length} technologies
+                {DEVOPS.length} technologies
               </span>
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100 mt-2">
@@ -139,7 +140,7 @@ export default function SkillsSection() {
               Systems & Platforms
             </span>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
-              {devops.map((item) => (
+              {DEVOPS.map((item) => (
                 <SkillBadge key={item.name} item={item} />
               ))}
             </div>
@@ -154,7 +155,7 @@ export default function SkillsSection() {
                 04 / WORKFLOW
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper-subtle dark:bg-carbon-subtle text-neutral-600 dark:text-neutral-300 border border-paper-border dark:border-carbon-border">
-                {tools.length} tools
+                {TOOLS.length} tools
               </span>
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100 mt-2">
@@ -170,7 +171,7 @@ export default function SkillsSection() {
               Tools & Environment
             </span>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
-              {tools.map((item) => (
+              {TOOLS.map((item) => (
                 <SkillBadge key={item.name} item={item} />
               ))}
             </div>
@@ -181,7 +182,7 @@ export default function SkillsSection() {
   );
 }
 
-function SkillBadge({ item }) {
+const SkillBadge = React.memo(function SkillBadge({ item }) {
   return (
     <div className="group flex items-center space-x-2.5 px-3 py-2 rounded-lg border border-paper-border dark:border-carbon-border bg-paper-subtle/70 dark:bg-carbon-subtle/70 hover:bg-paper-card dark:hover:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-500 hover:-translate-y-0.5 transition-all shadow-sm">
       <div className="w-4 h-4 flex items-center justify-center shrink-0">
@@ -196,4 +197,6 @@ function SkillBadge({ item }) {
       </span>
     </div>
   );
-}
+});
+
+export default React.memo(SkillsSection);

@@ -10,8 +10,13 @@ const ThemeContext = createContext({
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark';
-    const stored = localStorage.getItem('theme');
-    return stored === 'light' || stored === 'dark' ? stored : 'dark';
+    try {
+      const stored = localStorage.getItem('theme');
+      return stored === 'light' || stored === 'dark' ? stored : 'dark';
+    } catch {
+      // Handle private browsing or restricted sandbox environment (client-localstorage-schema)
+      return 'dark';
+    }
   });
 
   useEffect(() => {
@@ -21,7 +26,11 @@ export function ThemeProvider({ children }) {
     } else {
       document.documentElement.classList.remove('dark');
     }
-    localStorage.setItem('theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Ignore quota exceeded or security restriction errors
+    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

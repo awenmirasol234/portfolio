@@ -3,13 +3,15 @@ import ScrollStack from '@/components/ui/ScrollStack/ScrollStack';
 import { ScrollStackItem } from '@/components/ui/ScrollStack/ScrollStack';
 import { projects } from '@/data/projects';
 
-export default function ProjectsSection({ onSelectProject }) {
-  const stackKey = projects.map((p) => p.slug).join(':');
-  // Tuned for up to 8-10 cards: subtle 3% scale step and 18px tab offset to prevent viewport overflow
-  const itemScale = 0.03;
-  const baseScale =
-    projects.length > 1 ? Math.max(0.5, 1 - (projects.length - 1) * itemScale) : 1;
+// Hoist static calculations outside component (server-hoist-static-io, rerender-dependencies)
+const ITEM_SCALE = 0.03;
+const STACK_KEY = (projects || []).map((p) => p.slug).join(':');
+const BASE_SCALE =
+  projects && projects.length > 1
+    ? Math.max(0.5, 1 - (projects.length - 1) * ITEM_SCALE)
+    : 1;
 
+function ProjectsSection({ onSelectProject }) {
   return (
     <section id="projects" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
@@ -28,12 +30,12 @@ export default function ProjectsSection({ onSelectProject }) {
       ) : (
         <div className="relative w-full">
           <ScrollStack
-            key={stackKey}
+            key={STACK_KEY}
             itemDistance={50}
             itemStackDistance={18}
             stackPosition="17%"
-            itemScale={itemScale}
-            baseScale={baseScale}
+            itemScale={ITEM_SCALE}
+            baseScale={BASE_SCALE}
             dimAmount={0.12}
             holdDistance={200}
             smoothScroll={false}
@@ -131,3 +133,4 @@ export default function ProjectsSection({ onSelectProject }) {
   );
 }
 
+export default React.memo(ProjectsSection);

@@ -5,7 +5,11 @@ import { education } from '@/data/education';
 import { faqs } from '@/data/faqs';
 import { useTheme } from '@/context/ThemeContext';
 
-export default function EducationFaqSection() {
+// Hoist static color arrays to module scope to maintain stable object references (rerender-memo-with-default-value)
+const DARK_BORDER_COLORS = ['#71717a', '#a1a1aa', '#e4e4e7'];
+const LIGHT_BORDER_COLORS = ['#d4d4d8', '#a1a1aa', '#71717a'];
+
+function EducationFaqSection() {
   const { isDark } = useTheme();
   return (
     <section id="education" className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16 md:pt-20 border-t border-paper-border dark:border-carbon-border scroll-mt-28 md:scroll-mt-32">
@@ -38,11 +42,7 @@ export default function EducationFaqSection() {
               glowIntensity={isDark ? 1.0 : 0.65}
               coneSpread={28}
               animated={true}
-              colors={
-                isDark
-                  ? ['#71717a', '#a1a1aa', '#e4e4e7']
-                  : ['#d4d4d8', '#a1a1aa', '#71717a']
-              }
+              colors={isDark ? DARK_BORDER_COLORS : LIGHT_BORDER_COLORS}
               className="w-full transition-colors"
             >
               <div className="p-6 space-y-3">
@@ -120,3 +120,4 @@ export default function EducationFaqSection() {
   );
 }
 
+export default React.memo(EducationFaqSection);

@@ -2,7 +2,7 @@ import React from 'react';
 import { experience } from '@/data/experience';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
-export default function ExperienceSection() {
+function ExperienceSection() {
   return (
     <section id="experience" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
@@ -47,8 +47,8 @@ export default function ExperienceSection() {
               </div>
 
               <ul className="space-y-2 text-sm text-neutral-600 dark:text-neutral-400">
-                {exp.responsibilities.map((resp, i) => (
-                  <li key={i} className="flex items-start space-x-2">
+                {exp.responsibilities.map((resp) => (
+                  <li key={resp} className="flex items-start space-x-2">
                     <span className="text-neutral-400 select-none">—</span>
                     <span>{resp}</span>
                   </li>
@@ -73,3 +73,4 @@ export default function ExperienceSection() {
   );
 }
 
+export default React.memo(ExperienceSection);
