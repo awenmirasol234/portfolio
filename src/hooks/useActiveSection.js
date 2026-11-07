@@ -25,7 +25,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       const isAtBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
       if (isAtBottom && lastSectionId) {
-        setActiveSection(lastSectionId);
+        setActiveSection((prev) => (prev === lastSectionId ? prev : lastSectionId));
         return true;
       }
       return false;
@@ -51,7 +51,8 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         if (visibleEntries.length > 0) {
           // Sort by top distance to select the uppermost active section in the activation band
           visibleEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          setActiveSection(visibleEntries[0].target.id);
+          const nextId = visibleEntries[0].target.id;
+          setActiveSection((prev) => (prev === nextId ? prev : nextId));
         }
       },
       {

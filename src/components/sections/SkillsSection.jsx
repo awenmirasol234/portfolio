@@ -18,7 +18,7 @@ const TOTAL_SKILLS_COUNT =
 
 function SkillsSection() {
   return (
-    <section id="skills" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section id="skills" className="space-y-8 scroll-mt-28 md:scroll-mt-32 content-visibility-auto">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">

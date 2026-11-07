@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { bio } from '@/data/bio';
 import { navItems, sectionIds } from '@/data/navigation';
 import { useActiveSection } from '@/hooks/useActiveSection';
@@ -12,7 +12,7 @@ function Navbar() {
   const navDockRef = useRef(null);
   const activeSection = useActiveSection(sectionIds, 16);
 
-  const handleNavigation = (event, href) => {
+  const handleNavigation = useCallback((event, href) => {
     event.preventDefault();
 
     const target = document.getElementById(href.slice(1));
@@ -31,21 +31,22 @@ function Navbar() {
     window.history.pushState(null, '', href);
     window.scrollTo({ top: scrollTop, behavior: 'smooth' });
     setMobileMenuOpen(false);
-  };
+  }, []);
 
   // Lock background scroll when mobile menu is open
   useScrollLock(mobileMenuOpen);
 
+  // Discrete media query change listener replaces continuous unthrottled resize listener (client-event-listeners)
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia('(min-width: 768px)');
+    const handleMediaChange = (e) => {
+      if (e.matches) {
         setMobileMenuOpen(false);
       }
     };
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
+    mql.addEventListener('change', handleMediaChange);
+    return () => mql.removeEventListener('change', handleMediaChange);
   }, []);
 
   // Prune global keydown listener: only active when menu is open (client-event-listeners)

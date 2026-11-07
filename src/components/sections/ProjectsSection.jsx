@@ -3,6 +3,8 @@ import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
 import { projects } from '@/data/projects';
 
 const ProjectModal = lazy(() => import('./ProjectModal'));
+// Preload chunk on user hover/focus before click (bundle-preload)
+const preloadProjectModal = () => import('./ProjectModal');
 
 function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -16,7 +18,7 @@ function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section id="projects" className="space-y-8 scroll-mt-28 md:scroll-mt-32 content-visibility-auto">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
           Catalogue / Index
@@ -47,6 +49,8 @@ function ProjectsSection() {
                 <div
                   className="h-full flex flex-col md:flex-row items-stretch gap-6 md:gap-8 justify-between"
                   onClick={() => handleOpenProject(project)}
+                  onMouseEnter={preloadProjectModal}
+                  onFocus={preloadProjectModal}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {

@@ -8,7 +8,8 @@ import {
   useImperativeHandle,
   useLayoutEffect,
   useMemo,
-  useRef
+  useRef,
+  memo
 } from 'react';
 import './CardSwap.css';
 
@@ -859,4 +860,4 @@ const CardSwap = forwardRef(
 );
 CardSwap.displayName = 'CardSwap';
 
-export default CardSwap;
+export default memo(CardSwap);

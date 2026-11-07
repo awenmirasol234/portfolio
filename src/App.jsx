@@ -1,8 +1,7 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, Suspense, lazy } from 'react';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import BackgroundGradientASCII from '@/components/layout/BackgroundGradientASCII';
 import SplashScreen from '@/components/layout/SplashScreen';
 import HeroSection from '@/components/sections/HeroSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
@@ -11,6 +10,9 @@ import ExperienceSection from '@/components/sections/ExperienceSection';
 import SkillsSection from '@/components/sections/SkillsSection';
 import CertificationsSection from '@/components/sections/CertificationsSection';
 import EducationFaqSection from '@/components/sections/EducationFaqSection';
+
+// Defer heavy WebGL shaders and canvas context until after initial paint (bundle-dynamic-imports, async-suspense-boundaries)
+const BackgroundGradientASCII = lazy(() => import('@/components/layout/BackgroundGradientASCII'));
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false);
@@ -35,7 +37,9 @@ export default function App() {
 
       {/* Ambient Background ASCII Gradient */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <BackgroundGradientASCII />
+        <Suspense fallback={null}>
+          <BackgroundGradientASCII />
+        </Suspense>
       </div>
 
       {/* Top Editorial Header & Masthead */}

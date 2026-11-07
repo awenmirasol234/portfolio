@@ -8,6 +8,52 @@ import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';
 
 const CertModal = lazy(() => import('./CertModal'));
+// Preload lightbox chunk on user hover/focus before click (bundle-preload)
+const preloadCertModal = () => import('./CertModal');
+
+// Hoist static JSX cards outside component render cycle (rendering-hoist-jsx, server-hoist-static-io)
+const STATIC_CERT_CARDS = certifications.map((cert) => (
+  <Card key={cert.id} className="cursor-pointer select-none">
+    <div className="flex flex-col h-full p-4 sm:p-5 justify-between">
+      {/* Header: Issuer badge & Year */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="w-8 h-8 rounded-full bg-[var(--swap-badge)] grid place-items-center flex-shrink-0 text-[var(--swap-ink)]">
+            <HugeiconsIcon icon={Certificate01Icon} size={16} strokeWidth={1.8} />
+          </span>
+          <span className="text-xs sm:text-sm font-mono font-medium truncate opacity-85">
+            {cert.issuer}
+          </span>
+        </div>
+        <span className="text-[11px] sm:text-xs font-mono px-2.5 py-0.5 rounded bg-[var(--swap-badge)] font-semibold opacity-90 flex-shrink-0">
+          {cert.issuedYear}
+        </span>
+      </div>
+
+      {/* Center: Certificate Preview with Rim */}
+      <div className="relative flex-1 my-2.5 sm:my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)] shadow-inner">
+        <img
+          src={cert.thumbnail}
+          alt={cert.title}
+          className="w-full h-full object-cover"
+          draggable={false}
+          loading="lazy"
+        />
+      </div>
+
+      {/* Footer: Credential Title & Inspection Cue */}
+      <div className="flex items-center justify-between gap-3 pt-1">
+        <h3 className="font-serif text-base sm:text-lg font-normal truncate">
+          {cert.title}
+        </h3>
+        <span className="text-xs font-mono opacity-80 hover:opacity-100 flex-shrink-0 flex items-center gap-1 transition-opacity">
+          <span>View</span>
+          <span>↗</span>
+        </span>
+      </div>
+    </div>
+  </Card>
+));
 
 function CertificationsSection() {
   const { theme } = useTheme();
@@ -28,57 +74,18 @@ function CertificationsSection() {
     setSelectedCert(null);
   }, []);
 
-  const cardElements = useMemo(
-    () =>
-      certifications.map((cert) => (
-        <Card key={cert.id} className="cursor-pointer select-none">
-          <div className="flex flex-col h-full p-4 sm:p-5 justify-between">
-            {/* Header: Issuer badge & Year */}
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-8 h-8 rounded-full bg-[var(--swap-badge)] grid place-items-center flex-shrink-0 text-[var(--swap-ink)]">
-                  <HugeiconsIcon icon={Certificate01Icon} size={16} strokeWidth={1.8} />
-                </span>
-                <span className="text-xs sm:text-sm font-mono font-medium truncate opacity-85">
-                  {cert.issuer}
-                </span>
-              </div>
-              <span className="text-[11px] sm:text-xs font-mono px-2.5 py-0.5 rounded bg-[var(--swap-badge)] font-semibold opacity-90 flex-shrink-0">
-                {cert.issuedYear}
-              </span>
-            </div>
+  const handlePrev = useCallback(() => {
+    cardSwapRef.current?.prev();
+  }, []);
 
-            {/* Center: Certificate Preview with Rim */}
-            <div className="relative flex-1 my-2.5 sm:my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)] shadow-inner">
-              <img
-                src={cert.thumbnail}
-                alt={cert.title}
-                className="w-full h-full object-cover"
-                draggable={false}
-                loading="lazy"
-              />
-            </div>
-
-            {/* Footer: Credential Title & Inspection Cue */}
-            <div className="flex items-center justify-between gap-3 pt-1">
-              <h3 className="font-serif text-base sm:text-lg font-normal truncate">
-                {cert.title}
-              </h3>
-              <span className="text-xs font-mono opacity-80 hover:opacity-100 flex-shrink-0 flex items-center gap-1 transition-opacity">
-                <span>View</span>
-                <span>↗</span>
-              </span>
-            </div>
-          </div>
-        </Card>
-      )),
-    []
-  );
+  const handleNext = useCallback(() => {
+    cardSwapRef.current?.next();
+  }, []);
 
   const activeCert = certifications[activeIndex] || certifications[0];
 
   return (
-    <section id="certifications" className="space-y-4 sm:space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section id="certifications" className="space-y-4 sm:space-y-8 scroll-mt-28 md:scroll-mt-32 content-visibility-auto">
       <div className="pb-3 sm:pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
           Validation
@@ -114,7 +121,7 @@ function CertificationsSection() {
             onChange={handleCardChange}
             onSelectActiveCard={handleSelectActiveCard}
           >
-            {cardElements}
+            {STATIC_CERT_CARDS}
           </CardSwap>
         </div>
 
@@ -140,6 +147,8 @@ function CertificationsSection() {
             <button
               type="button"
               onClick={() => setSelectedCert(activeCert)}
+              onMouseEnter={preloadCertModal}
+              onFocus={preloadCertModal}
               className="px-3 py-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-xs font-mono text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               title="Open certificate in full-screen lightbox"
             >
@@ -148,7 +157,7 @@ function CertificationsSection() {
             <div className="h-4 w-px bg-neutral-300 dark:bg-neutral-700 mx-1" />
             <button
               type="button"
-              onClick={() => cardSwapRef.current?.prev()}
+              onClick={handlePrev}
               className="p-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               aria-label="Previous certificate"
               title="Previous (Arrow Left)"
@@ -157,7 +166,7 @@ function CertificationsSection() {
             </button>
             <button
               type="button"
-              onClick={() => cardSwapRef.current?.next()}
+              onClick={handleNext}
               className="p-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               aria-label="Next certificate"
               title="Next (Arrow Right)"

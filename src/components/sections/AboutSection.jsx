@@ -5,6 +5,11 @@ import { useTheme } from '@/context/ThemeContext';
 
 const ProfileCard = lazy(() => import('@/components/ui/ProfileCard'));
 
+// Hoist static contact callback to module scope to preserve ProfileCard memoization (rerender-memo-with-default-value)
+const handleContactClick = () => {
+  window.location.href = `mailto:${bio.email}`;
+};
+
 // Aspect-ratio placeholder prevents Cumulative Layout Shift (CLS) on initial load (async-suspense-boundaries)
 const ProfileCardFallback = (
   <div
@@ -51,9 +56,7 @@ function AboutSection() {
                 enableMobileTilt={false}
                 theme={theme}
                 className="mx-auto md:mx-0"
-                onContactClick={() => {
-                  window.location.href = `mailto:${bio.email}`;
-                }}
+                onContactClick={handleContactClick}
               />
             </Suspense>
           </div>

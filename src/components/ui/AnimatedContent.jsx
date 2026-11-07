@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, memo } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -211,5 +211,5 @@ const AnimatedContent = ({
   );
 };
 
-export default AnimatedContent;
+export default memo(AnimatedContent);
 

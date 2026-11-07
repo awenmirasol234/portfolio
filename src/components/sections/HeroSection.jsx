@@ -3,7 +3,7 @@ import { bio } from '@/data/bio';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
-export default function HeroSection() {
+function HeroSection() {
   return (
     <section className="space-y-8">
       <AnimatedContent
@@ -54,4 +54,6 @@ export default function HeroSection() {
     </section>
   );
 }
+
+export default React.memo(HeroSection);
 

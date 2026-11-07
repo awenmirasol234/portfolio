@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { bio } from '@/data/bio';
 
 const TARGET_TEXT = (bio.name || 'AL DUANE MIRASOL').toUpperCase();
+const TARGET_TEXT_CHARS = TARGET_TEXT.split('');
 const ASCII_GLYPHS = '=+xX0S8#@!/\\{}[]*~:;?%&';
 
 /**
@@ -13,7 +14,7 @@ function getDecryptedText(progress) {
   if (progress >= 100) return TARGET_TEXT;
 
   const resolvedCount = Math.floor((progress / 100) * TARGET_TEXT.length);
-  return TARGET_TEXT.split('')
+  return TARGET_TEXT_CHARS
     .map((char, index) => {
       if (char === ' ') return ' ';
       if (index < resolvedCount) return char;

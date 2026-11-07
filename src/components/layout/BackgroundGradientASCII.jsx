@@ -2,14 +2,14 @@ import React from 'react';
 import GradientASCII from '@/components/ui/GradientASCII';
 import { useTheme } from '@/context/ThemeContext';
 
-export default function BackgroundGradientASCII() {
+// Hoist static theme palettes to module scope (server-hoist-static-io, rerender-memo-with-default-value)
+const DARK_PALETTE = ['#0C0C0D', '#141416', '#27272A', '#52525B', '#A1A1AA', '#E4E4E7'];
+const LIGHT_PALETTE = ['#F8F8F7', '#F0F0EE', '#D4D4D8', '#A1A1AA', '#52525B', '#18181B'];
+
+function BackgroundGradientASCII() {
   const { isDark } = useTheme();
 
-  // Theme palettes and opacities aligned with Tailwind Paper & Carbon tokens
-  const colors = isDark
-    ? ['#0C0C0D', '#141416', '#27272A', '#52525B', '#A1A1AA', '#E4E4E7']
-    : ['#F8F8F7', '#F0F0EE', '#D4D4D8', '#A1A1AA', '#52525B', '#18181B'];
-
+  const colors = isDark ? DARK_PALETTE : LIGHT_PALETTE;
   const glyphOpacity = isDark ? 0.32 : 0.24;
   const gradientOpacity = isDark ? 0.18 : 0.08;
   const glow = isDark ? 0.08 : 0.0;
@@ -39,4 +39,6 @@ export default function BackgroundGradientASCII() {
     </div>
   );
 }
+
+export default React.memo(BackgroundGradientASCII);
 

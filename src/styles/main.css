@@ -44,4 +44,11 @@ body {
   max-width: 100%;
 }
 
+/* Vercel React Best Practices: Offscreen Layout Virtualization (rendering-content-visibility) */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
+}
+
+
 

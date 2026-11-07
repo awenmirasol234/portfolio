@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, Fragment, isValidElement, useLayoutEffect, useRef } from 'react';
+import { Children, Fragment, isValidElement, useLayoutEffect, useRef, memo } from 'react';
 import './ScrollStack.css';
 
 const resolveOffset = (value, size) => {
@@ -400,4 +400,4 @@ const ScrollStack = ({
   );
 };
 
-export default ScrollStack;
+export default memo(ScrollStack);
