@@ -3,24 +3,16 @@ import { useState, useEffect } from 'react';
 /**
  * Tracks which section is currently active based on viewport scroll position.
  * @param {string[]} sectionIds - Array of section element IDs to observe.
- * @param {number} topOffset - Offset in pixels from top of viewport for trigger point.
+ * @param {number} topOffset - Extra offset in pixels below the navigation dock.
  * @returns {string} - The ID of the currently active section.
  */
-export function useActiveSection(sectionIds = [], topOffset = 180) {
+export function useActiveSection(sectionIds = [], topOffset = 16) {
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     if (!sectionIds.length) return;
 
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-
-      // If user is near the very top of the page (in Hero), no specific section link is active
-      if (scrollPosition < 150) {
-        setActiveSection('');
-        return;
-      }
-
       // Check if user has scrolled near the bottom of the page (e.g. Contact / Footer)
       const isAtBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
@@ -30,13 +22,18 @@ export function useActiveSection(sectionIds = [], topOffset = 180) {
         return;
       }
 
-      // Determine active section by checking element offsets from bottom to top
-      const scrollTarget = scrollPosition + topOffset;
+      const navDock = document.querySelector('[data-navigation-dock]');
+      let activationLine = topOffset;
+      if (navDock) {
+        activationLine = navDock.getBoundingClientRect().bottom + topOffset;
+      }
+
+      // Keep the last section whose top has crossed the visible viewport line active.
       let current = '';
 
       for (let i = 0; i < sectionIds.length; i++) {
         const el = document.getElementById(sectionIds[i]);
-        if (el && el.offsetTop <= scrollTarget) {
+        if (el && el.getBoundingClientRect().top <= activationLine) {
           current = sectionIds[i];
         }
       }
@@ -45,10 +42,12 @@ export function useActiveSection(sectionIds = [], topOffset = 180) {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
     handleScroll();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, [sectionIds, topOffset]);
 

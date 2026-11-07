@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { bio, navItems, sectionIds } from '@/data';
 import { useActiveSection, useScrollLock, useTheme } from '@/hooks';
 import {
@@ -12,7 +12,29 @@ import {
 export default function Navbar() {
   const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const activeSection = useActiveSection(sectionIds, 200);
+  const navDockRef = useRef(null);
+  const activeSection = useActiveSection(sectionIds, 16);
+
+  const handleNavigation = (event, href) => {
+    event.preventDefault();
+
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+
+    const navDock = navDockRef.current;
+    let headerOffset = 88;
+    if (navDock) {
+      headerOffset = navDock.getBoundingClientRect().bottom + 16;
+    }
+
+    const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+    const maxScrollTop = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollTop = Math.max(0, Math.min(targetTop, maxScrollTop));
+
+    window.history.pushState(null, '', href);
+    window.scrollTo({ top: scrollTop, behavior: 'smooth' });
+    setMobileMenuOpen(false);
+  };
 
   // Lock background scroll when mobile menu is open
   useScrollLock(mobileMenuOpen);
@@ -40,7 +62,11 @@ export default function Navbar() {
     <>
       {/* Floating Pill Header Dock */}
       <header className="fixed top-3 sm:top-5 inset-x-0 z-40 flex flex-col items-center px-4 pointer-events-none">
-        <div className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-all duration-300">
+        <div
+          ref={navDockRef}
+          data-navigation-dock
+          className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-all duration-300"
+        >
           {/* Brand / Logo */}
           <a
             href="#"
@@ -68,6 +94,8 @@ export default function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
+                  onClick={(event) => handleNavigation(event, item.href)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap ${
                     isActive
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
@@ -131,7 +159,8 @@ export default function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(event) => handleNavigation(event, item.href)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`px-3.5 py-2.5 rounded-2xl flex items-center justify-between transition-colors ${
                     isActive
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
