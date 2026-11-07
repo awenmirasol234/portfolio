@@ -1,5 +1,5 @@
 import React from 'react';
-import GradientASCII from '@/components/ui/GradientASCII/GradientASCII';
+import GradientASCII from '@/components/ui/GradientASCII';
 import { useTheme } from '@/context/ThemeContext';
 
 export default function BackgroundGradientASCII() {

@@ -1,6 +1,5 @@
 import React, { useState, useRef, useCallback, useMemo, Suspense, lazy } from 'react';
-import CardSwap from '@/components/ui/CardSwap/CardSwap';
-import { Card } from '@/components/ui/CardSwap/CardSwap';
+import CardSwap, { Card } from '@/components/ui/CardSwap';
 import { HugeiconsIcon } from '@hugeicons/react';
 import Certificate01Icon from '@hugeicons/core-free-icons/Certificate01Icon';
 import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon';
@@ -8,7 +7,7 @@ import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
 import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';
 
-const CertModal = lazy(() => import('@/components/modals/CertModal'));
+const CertModal = lazy(() => import('./CertModal'));
 
 function CertificationsSection() {
   const { theme } = useTheme();

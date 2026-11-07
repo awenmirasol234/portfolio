@@ -1,8 +1,0 @@
-export { bio } from './bio.js'
-export { certifications } from './certifications.js'
-export { education } from './education.js'
-export { experience } from './experience.js'
-export { projects } from './projects.js'
-export { skills } from './skills.js'
-export { faqs } from './faqs.js'
-export { navItems, sectionIds } from './navigation.js'

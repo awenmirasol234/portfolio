@@ -1,5 +1,5 @@
 import React from 'react';
-import BorderGlow from '@/components/ui/BorderGlow/BorderGlow';
+import BorderGlow from '@/components/ui/BorderGlow';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 import { education } from '@/data/education';
 import { faqs } from '@/data/faqs';

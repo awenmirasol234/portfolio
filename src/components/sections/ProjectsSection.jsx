@@ -1,9 +1,8 @@
 import React, { useState, useCallback, Suspense, lazy } from 'react';
-import ScrollStack from '@/components/ui/ScrollStack/ScrollStack';
-import { ScrollStackItem } from '@/components/ui/ScrollStack/ScrollStack';
+import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
 import { projects } from '@/data/projects';
 
-const ProjectModal = lazy(() => import('@/components/modals/ProjectModal'));
+const ProjectModal = lazy(() => import('./ProjectModal'));
 
 function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState(null);

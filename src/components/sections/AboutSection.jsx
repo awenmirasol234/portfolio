@@ -3,7 +3,7 @@ import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import { bio } from '@/data/bio';
 import { useTheme } from '@/context/ThemeContext';
 
-const ProfileCard = lazy(() => import('@/components/ui/ProfileCard/ProfileCard'));
+const ProfileCard = lazy(() => import('@/components/ui/ProfileCard'));
 
 // Aspect-ratio placeholder prevents Cumulative Layout Shift (CLS) on initial load (async-suspense-boundaries)
 const ProfileCardFallback = (
