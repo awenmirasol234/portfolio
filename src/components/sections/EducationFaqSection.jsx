@@ -1,7 +1,7 @@
 import React from 'react';
 import { BorderGlow, AnimatedContent } from '@/components/ui';
 import { education, faqs } from '@/data';
-import { useTheme } from '@/hooks';
+import { useTheme } from '@/context';
 
 export default function EducationFaqSection() {
   const { isDark } = useTheme();

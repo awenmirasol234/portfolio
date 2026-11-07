@@ -9,7 +9,6 @@ export const education = [
     endYear: null,
     location: 'Ginatilan, Cebu, Philippines',
     logo: '/logos/ctu-logo.svg',
-    institutionUrl: 'https://www.facebook.com/ctuginatilanextensioncampus',
     description: 'Focus on software development, databases, and system architecture.',
   },
 ]

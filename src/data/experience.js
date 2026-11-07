@@ -19,7 +19,6 @@ export const experience = [
   {
     id: 2,
     company: 'DSWD Field Office 7',
-    companyUrl: 'https://fo7.dswd.gov.ph',
     role: 'Mobile Application Developer',
     type: 'volunteer',
     location: 'Cebu, Philippines',
@@ -37,7 +36,6 @@ export const experience = [
   {
     id: 3,
     company: 'Cebu Technological University - Ginatilan Campus',
-    companyUrl: 'https://www.facebook.com/ctuginatilanextensioncampus',
     role: 'Infrastructure & DevOps Engineer',
     type: 'project-based',
     location: 'Ginatilan, Cebu, Philippines',
@@ -56,7 +54,6 @@ export const experience = [
   {
     id: 4,
     company: 'Cebu Technological University - Ginatilan Campus',
-    companyUrl: 'https://www.facebook.com/ctuginatilanextensioncampus',
     role: 'Project Lead & Full-Stack Developer',
     type: 'project-based',
     location: 'Ginatilan, Cebu, Philippines',

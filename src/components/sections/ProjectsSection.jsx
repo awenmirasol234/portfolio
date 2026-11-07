@@ -1,10 +1,8 @@
 import React from 'react';
 import { ScrollStack, ScrollStackItem } from '@/components/ui';
-import { getSortedProjects } from '@/data';
+import { projects } from '@/data';
 
 export default function ProjectsSection({ onSelectProject }) {
-  const projects = getSortedProjects();
-
   const stackKey = projects.map((p) => p.slug).join(':');
   // Tuned for up to 8-10 cards: subtle 3% scale step and 18px tab offset to prevent viewport overflow
   const itemScale = 0.03;

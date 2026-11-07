@@ -1,7 +1,7 @@
 import React from 'react';
 import { ProfileCard, ArrowUpRightIcon } from '@/components/ui';
 import { bio } from '@/data';
-import { useTheme } from '@/hooks';
+import { useTheme } from '@/context';
 
 export default function AboutSection() {
   const { theme } = useTheme();

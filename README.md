@@ -11,7 +11,7 @@ A modern, high-performance developer portfolio built with **React 19**, **Vite 6
 
 - **Single-Root React 19 Architecture**: Modular component hierarchy with zero micro-island overhead and unified state orchestration.
 - **Paper & Carbon Editorial Theme**: Monochromatic light (`Paper: #F8F8F7 / #FFFFFF`) and dark (`Carbon: #0C0C0D / #141416`) theme modes managed via reactive `useTheme()` hook with local storage persistence and system preference detection.
-- **Curated Bento Skills Matrix**: 4 domain panels (Core Stacks & Frameworks, Data & APIs, DevOps & Cloud, Developer Toolchain) featuring 29 technologies with micro-elevation and icon scaling.
+- **Curated Bento Skills Matrix**: 4 domain panels (Core Stacks & Frameworks, Data & APIs, DevOps & Cloud, Developer Toolchain) featuring 27 technologies with micro-elevation and icon scaling.
 - **Outcome-Focused Inquiries**: Free Systems Session contact flow designed to turn client bottlenecks into automated software systems (*No Fluff. No Noise. Just Efficiency.*).
 - **Interactive Visual Primitives**:
   - `ScrollStack`: Layered sticky project cards with deep-dive technical modals.
@@ -41,9 +41,9 @@ A modern, high-performance developer portfolio built with **React 19**, **Vite 6
 
 ```text
 portfolio/
-├── .agents/                    # Agent skills and MCP configurations
+├── .agents/                    # Optional project development tooling
 │   ├── mcp_config.json         # shadcn / React Bits MCP server setup
-│   └── skills/                 # Custom design, architecture, and interview skills
+│   └── skills/                 # Project-local design and discovery skills
 ├── public/                     # Static assets referenced from root (/icons/..., /images/...)
 │   ├── icons/                  # High-resolution technology SVGs
 │   ├── images/                 # Optimized WebP assets (avatar, project mocks)
@@ -68,7 +68,7 @@ portfolio/
 │   ├── hooks/
 │   │   ├── useActiveSection.js # ScrollSpy active section detection
 │   │   ├── useScrollLock.js    # Body scroll lock hook for modal dialogs
-│   │   └── index.js            # Hooks barrel export (re-exports useTheme)
+│   │   └── index.js            # Hooks barrel export
 │   ├── lib/
 │   │   └── utils.js            # Class name merger helper (cn)
 │   ├── components/
@@ -95,7 +95,6 @@ portfolio/
 │   │       ├── AnimatedContent.jsx
 │   │       ├── Icons.jsx       # Monochromatic SVG icons
 │   │       ├── Modal.jsx       # Accessible dialog shell with portal mounting
-│   │       ├── Toast.jsx       # Feedback toast notification
 │   │       ├── BorderGlow/
 │   │       ├── CardSwap/
 │   │       ├── GradientASCII/
@@ -114,7 +113,7 @@ portfolio/
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ installed
+- Node.js 22.4+ installed
 - npm, pnpm, or yarn
 
 ### Installation

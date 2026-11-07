@@ -7,7 +7,7 @@ import {
   ArrowRight01Icon,
 } from '@hugeicons/core-free-icons';
 import { certifications } from '@/data';
-import { useTheme } from '@/hooks';
+import { useTheme } from '@/context';
 
 // ============================================================================
 // CardSwap Configuration Parameters

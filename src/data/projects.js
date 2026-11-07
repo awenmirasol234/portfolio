@@ -121,8 +121,3 @@ export const projects = [
     year: 2026,
   }
 ]
-
-/** Default project display order following id. */
-export function getSortedProjects() {
-  return [...projects].sort((a, b) => a.id - b.id)
-}

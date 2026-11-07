@@ -31,14 +31,57 @@ function findBrowser() {
   return null;
 }
 
+function wait(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
 async function getJson(url) {
   return new Promise((resolve, reject) => {
-    http.get(url, (res) => {
+    const request = http.get(url, (res) => {
+      if (res.statusCode < 200 || res.statusCode >= 300) {
+        res.resume();
+        reject(new Error(`Browser debugging endpoint returned HTTP ${res.statusCode}`));
+        return;
+      }
+
       let data = '';
-      res.on('data', (chunk) => (data += chunk));
-      res.on('end', () => resolve(JSON.parse(data)));
-    }).on('error', reject);
+      res.setEncoding('utf8');
+      res.on('data', (chunk) => {
+        data += chunk;
+      });
+      res.on('end', () => {
+        try {
+          resolve(JSON.parse(data));
+        } catch (error) {
+          reject(error);
+        }
+      });
+    });
+
+    request.setTimeout(1000, () => {
+      request.destroy(new Error('Timed out waiting for browser debugging endpoint'));
+    });
+    request.on('error', reject);
   });
+}
+
+async function getPageTarget(port) {
+  let lastError = null;
+
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    try {
+      const targets = await getJson(`http://127.0.0.1:${port}/json/list`);
+      const pageTarget = targets.find((target) => target.type === 'page');
+      if (pageTarget) return pageTarget;
+    } catch (error) {
+      lastError = error;
+    }
+
+    await wait(250);
+  }
+
+  if (lastError) throw lastError;
+  throw new Error('Could not find active browser page');
 }
 
 async function main() {
@@ -107,10 +150,7 @@ async function main() {
   ]);
 
   try {
-    await new Promise((r) => setTimeout(r, 1500));
-    const targets = await getJson(`http://127.0.0.1:${port}/json/list`);
-    const pageTarget = targets.find((t) => t.type === 'page');
-    if (!pageTarget) throw new Error('Could not find active browser page');
+    const pageTarget = await getPageTarget(port);
 
     const ws = new WebSocket(pageTarget.webSocketDebuggerUrl);
     await new Promise((resolve, reject) => {

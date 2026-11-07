@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { bio, navItems, sectionIds } from '@/data';
-import { useActiveSection, useScrollLock, useTheme } from '@/hooks';
+import { useActiveSection, useScrollLock } from '@/hooks';
+import { useTheme } from '@/context';
 import {
   SunIcon,
   MoonIcon,
