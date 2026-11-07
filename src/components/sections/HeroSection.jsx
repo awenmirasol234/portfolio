@@ -1,8 +1,8 @@
 import React from 'react';
 import { bio } from '@/data';
-import { ArrowUpRightIcon, CopyIcon, CheckIcon, AnimatedContent } from '@/components/ui';
+import { ArrowUpRightIcon, AnimatedContent } from '@/components/ui';
 
-export default function HeroSection({ onCopyEmail, copied }) {
+export default function HeroSection() {
   return (
     <section className="space-y-8">
       <AnimatedContent
@@ -40,12 +40,6 @@ export default function HeroSection({ onCopyEmail, copied }) {
             Explore Work ↓
           </a>
           <a
-            href="#about"
-            className="px-5 py-3 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center"
-          >
-            <span>About Profile</span>
-          </a>
-          <a
             href={bio.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -54,13 +48,6 @@ export default function HeroSection({ onCopyEmail, copied }) {
             <span>Resume (PDF)</span>
             <ArrowUpRightIcon />
           </a>
-          <button
-            onClick={() => onCopyEmail(bio.email)}
-            className="px-5 py-3 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center space-x-2"
-          >
-            {copied ? <CheckIcon className="w-3.5 h-3.5" /> : <CopyIcon className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Copied' : 'Copy Email'}</span>
-          </button>
         </div>
       </AnimatedContent>
     </section>

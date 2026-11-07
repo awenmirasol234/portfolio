@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import { useScrollLock } from '@/hooks';
 import { Navbar, Footer, BackgroundGradientASCII, SplashScreen } from '@/components/layout';
 import {
@@ -11,38 +11,15 @@ import {
   EducationFaqSection,
 } from '@/components/sections';
 import { ProjectModal, CertModal } from '@/components/modals';
-import { Toast } from '@/components/ui';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedCert, setSelectedCert] = useState(null);
-  const [toast, setToast] = useState({ message: '', visible: false });
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
   const [splashComplete, setSplashComplete] = useState(false);
 
   // Lock scroll until splash screen curtain completes
   useScrollLock(!splashComplete);
-
-  const showToast = useCallback((message) => {
-    setToast({ message, visible: true });
-    setTimeout(() => {
-      setToast({ message: '', visible: false });
-    }, 2800);
-  }, []);
-
-  const handleCopyEmail = useCallback(async (email) => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopiedEmail(true);
-      showToast(`Email copied to clipboard: ${email}`);
-      setTimeout(() => setCopiedEmail(false), 2800);
-    } catch (err) {
-      setCopiedEmail(true);
-      showToast(`Email: ${email}`);
-      setTimeout(() => setCopiedEmail(false), 2800);
-    }
-  }, [showToast]);
 
   return (
     <>
@@ -65,11 +42,7 @@ export default function App() {
       {/* Main Content Layout */}
       <div className="relative z-10 w-full min-h-screen overflow-x-clip">
         <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-32 space-y-36 md:space-y-48 lg:space-y-56">
-          <HeroSection
-            key={heroReady ? 'hero-ready' : 'hero-init'}
-            onCopyEmail={handleCopyEmail}
-            copied={copiedEmail}
-          />
+          <HeroSection key={heroReady ? 'hero-ready' : 'hero-init'} />
           <ProjectsSection onSelectProject={setSelectedProject} />
           <AboutSection />
           <ExperienceSection />
@@ -89,7 +62,6 @@ export default function App() {
         cert={selectedCert}
         onClose={() => setSelectedCert(null)}
       />
-      <Toast message={toast.message} visible={toast.visible} />
     </>
   );
 }
