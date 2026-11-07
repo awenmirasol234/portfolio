@@ -41,7 +41,7 @@ function EducationFaqSection() {
               glowRadius={32}
               glowIntensity={isDark ? 1.0 : 0.65}
               coneSpread={28}
-              animated={true}
+              animated={false}
               colors={isDark ? DARK_BORDER_COLORS : LIGHT_BORDER_COLORS}
               className="w-full transition-colors"
             >

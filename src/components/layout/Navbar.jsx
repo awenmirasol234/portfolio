@@ -67,7 +67,7 @@ function Navbar() {
         <div
           ref={navDockRef}
           data-navigation-dock
-          className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-all duration-300"
+          className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-[background-color,border-color,box-shadow] duration-200"
         >
           {/* Brand / Logo */}
           <a
@@ -98,7 +98,7 @@ function Navbar() {
                   href={item.href}
                   onClick={(event) => handleNavigation(event, item.href)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-all duration-200 inline-flex items-center justify-center whitespace-nowrap ${
+                  className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-colors duration-150 inline-flex items-center justify-center whitespace-nowrap ${
                     isActive
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
                       : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
@@ -145,10 +145,10 @@ function Navbar() {
 
         {/* Mobile Floating Dropdown Island */}
         <div
-          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 backdrop-blur-xl shadow-2xl p-4 md:hidden transition-all duration-300 origin-top ${
+          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 backdrop-blur-xl shadow-2xl p-4 md:hidden transition-[opacity,transform] duration-200 ease-out origin-top ${
             mobileMenuOpen
-              ? 'opacity-100 scale-100 translate-y-0 visible'
-              : 'opacity-0 scale-95 -translate-y-2 pointer-events-none invisible h-0 p-0 overflow-hidden border-0'
+              ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+              : 'opacity-0 scale-95 -translate-y-2 pointer-events-none invisible'
           }`}
         >
           <nav

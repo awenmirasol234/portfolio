@@ -184,7 +184,7 @@ function SkillsSection() {
 
 const SkillBadge = React.memo(function SkillBadge({ item }) {
   return (
-    <div className="group flex items-center space-x-2.5 px-3 py-2 rounded-lg border border-paper-border dark:border-carbon-border bg-paper-subtle/70 dark:bg-carbon-subtle/70 hover:bg-paper-card dark:hover:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-500 hover:-translate-y-0.5 transition-all shadow-sm">
+    <div className="group flex items-center space-x-2.5 px-3 py-2 rounded-lg border border-paper-border dark:border-carbon-border bg-paper-subtle/70 dark:bg-carbon-subtle/70 hover:bg-paper-card dark:hover:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-500 hover:-translate-y-0.5 transition-[transform,background-color,border-color] duration-150 shadow-sm">
       <div className="w-4 h-4 flex items-center justify-center shrink-0">
         <img
           src={item.icon}

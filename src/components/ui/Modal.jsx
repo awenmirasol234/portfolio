@@ -47,7 +47,7 @@ export default function Modal({
       {/* Center Container with scroll for larger dialogs */}
       <div className="fixed inset-0 z-10 overflow-y-auto flex items-center justify-center p-4 sm:p-6 md:p-10">
         <div
-          className={`relative w-full ${maxWidth} bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 ${containerClassName}`}
+          className={`relative w-full ${maxWidth} bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl transition-[transform,opacity] duration-200 ease-out ${containerClassName}`}
           onClick={(e) => e.stopPropagation()}
         >
           {showCloseButton ? (

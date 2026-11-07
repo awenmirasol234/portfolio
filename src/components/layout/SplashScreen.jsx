@@ -71,7 +71,7 @@ export default function SplashScreen({ onReveal, onComplete }) {
             progressNumRef.current.textContent = `[${String(curVal).padStart(3, '0')}%]`;
           }
           if (progressBarRef.current) {
-            progressBarRef.current.style.width = `${curVal}%`;
+            progressBarRef.current.style.transform = `scaleX(${curVal / 100})`;
           }
           if (statusLabelRef.current && curVal === 100) {
             statusLabelRef.current.textContent = 'READY';
@@ -146,8 +146,8 @@ export default function SplashScreen({ onReveal, onComplete }) {
           <div className="w-28 sm:w-40 h-[1.5px] bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
             <div
               ref={progressBarRef}
-              className="h-full bg-neutral-900 dark:bg-neutral-100 transition-all duration-75"
-              style={{ width: '0%' }}
+              className="h-full w-full bg-neutral-900 dark:bg-neutral-100 origin-left will-change-transform"
+              style={{ transform: 'scaleX(0)' }}
             />
           </div>
           <span
