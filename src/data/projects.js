@@ -104,11 +104,11 @@ export const projects = [
     featured: true,
     title: 'Volleyball Scoreboard',
     description:
-      'A LAN-only live volleyball scoreboard and match management system providing real-time WebSocket synchronization between an operator console and a spectator TV display.',
+      'Live LAN volleyball scoreboard and match system with real-time WebSocket sync across operator console and spectator TV displays.',
     highlights: [
-      'Real-time WebSocket synchronization with automatic reconnect and HTTP polling fallback',
-      'Dual-surface architecture separating operator console and fullscreen TV feed',
-      'Configurable rally-point scoring engine (best-of-3 / best-of-5) with offline SQLite persistence',
+      'Real-time WebSocket sync with auto-reconnect fallback',
+      'Dual-surface operator console and fullscreen TV feed',
+      'Rally-point scoring engine with offline SQLite storage',
     ],
     role: 'Full-Stack Developer',
     type: 'web',
@@ -120,4 +120,4 @@ export const projects = [
     },
     year: 2026,
   }
-]
+];
