@@ -56,6 +56,11 @@ const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>"
 )}")`;
 
+// Default tileable developer icon pattern data-URI (server-hoist-static-io)
+const DEFAULT_ICON_PATTERN = `data:image/svg+xml,${encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none'><g stroke='#ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 20l-5 5 5 5M22 20l5 5-5 5M20 17l-4 16'/><path d='M52 14v14M45 21h14M47 16l10 10M57 16l-10 10'/><path d='M10 52l5 5-5 5M19 62h7'/><path d='M52 48l8 10-8 10-8-10z'/></g></svg>"
+)}`;
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const isDark = color => {
@@ -69,6 +74,7 @@ const isDark = color => {
 const ProfileCard = ({
   avatarUrl = '',
   iconUrl,
+  iconPattern = false,
   miniAvatarUrl,
   name = 'Javi A. Torres',
   title = 'Software Engineer',
@@ -290,6 +296,8 @@ const ProfileCard = ({
     ? `linear-gradient(180deg, color-mix(in srgb, ${backdropColor}, #ffffff 12%) 0%, color-mix(in srgb, ${backdropColor}, #000000 18%) 100%)`
     : 'var(--pc-tile)';
 
+  const patternSource = iconUrl || (iconPattern ? (typeof iconPattern === 'string' ? iconPattern : DEFAULT_ICON_PATTERN) : null);
+
   return (
     <div
       ref={rootRef}
@@ -304,10 +312,10 @@ const ProfileCard = ({
         '--pc-parallax': `${Math.max(0, parallax)}px`,
         '--pc-status': statusColor,
         '--pc-grain': GRAIN,
-        '--pc-pattern': iconUrl ? `url("${iconUrl}")` : 'linear-gradient(#000, #000)',
-        '--pc-pattern-size': iconUrl ? '180% auto' : '100% 100%',
-        '--pc-holo-gain': iconUrl ? 1.25 : 0.75,
-        '--pc-holo-detail': iconUrl && foil === 'dark' ? 1 : 0
+        '--pc-pattern': patternSource ? `url("${patternSource}")` : 'linear-gradient(#000, #000)',
+        '--pc-pattern-size': patternSource ? '180% auto' : '100% 100%',
+        '--pc-holo-gain': patternSource ? 1.25 : 0.75,
+        '--pc-holo-detail': patternSource && foil === 'dark' ? 1 : 0
       }}
     >
       <div className="profile-card__body">
@@ -366,4 +374,3 @@ const ProfileCard = ({
 };
 
 export default memo(ProfileCard);
-

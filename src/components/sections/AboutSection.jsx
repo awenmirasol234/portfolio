@@ -39,6 +39,7 @@ function AboutSection() {
                 statusColor="#22c55e"
                 contactText="Email"
                 avatarUrl={bio.avatar}
+                iconPattern={true}
                 holo={0.75}
                 glare={0.45}
                 tiltStrength={12}
