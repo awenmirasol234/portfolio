@@ -42,7 +42,7 @@ export default function App() {
       <Navbar />
 
       {/* Main Content Layout */}
-      <div className="relative z-10 w-full min-h-screen overflow-x-clip">
+      <div className="relative z-10 w-full min-h-screen">
         <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-32 space-y-36 md:space-y-48 lg:space-y-56">
           <HeroSection key={heroReady ? 'hero-ready' : 'hero-init'} />
           <ProjectsSection />

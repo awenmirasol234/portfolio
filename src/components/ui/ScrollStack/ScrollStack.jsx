@@ -106,6 +106,8 @@ const ScrollStack = ({
     let last = 0;
     let cachedPoints = [];
     let cachedHeights = [];
+    let cachedCards = [];
+    let cachedShades = [];
     let cachedOffset = 24;
     let reach = 0;
     let lastWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
@@ -129,13 +131,13 @@ const ScrollStack = ({
     const applyScroll = () => {
       scrollFrame = 0;
       const settings = settingsRef.current;
-      const slots = Array.from(inner.children).filter(child => child.hasAttribute('data-stack-slot'));
-      if (!settings || !slots.length || !cachedPoints.length) return;
+      const count = cachedCards.length;
+      if (!settings || !count || !cachedPoints.length) return;
 
       const currentScroll = readScroll();
-      const depths = slots.map(() => 0);
+      const depths = new Array(count).fill(0);
       let lastCover = 0;
-      for (let j = 1; j < slots.length; j++) {
+      for (let j = 1; j < count; j++) {
         const span = Math.max(1, (cachedHeights[j - 1] ?? 400) - cachedOffset);
         const cover = Math.min(1, Math.max(0, (currentScroll - (cachedPoints[j] - span)) / span));
         for (let i = 0; i < j; i++) depths[i] += cover;
@@ -145,9 +147,9 @@ const ScrollStack = ({
       const dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
       const hasTilt = settings.tiltAmount !== 0 || settings.rotationAmount !== 0;
 
-      slots.forEach((slot, i) => {
-        const card = slot.firstElementChild;
-        if (!card) return;
+      for (let i = 0; i < count; i++) {
+        const card = cachedCards[i];
+        if (!card) continue;
         const depth = depths[i];
         const lean = Math.min(depth, 1);
         const scale = Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
@@ -157,11 +159,11 @@ const ScrollStack = ({
         const dim = 1 - Math.pow(1 - dimStep, depth);
         const transform = hasTilt
           ? (depth < 0.0005
-              ? 'scale3d(1, 1, 1) translate3d(0, 0, 0)'
-              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1) translate3d(0, 0, 0)`)
+              ? ''
+              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`)
           : (depth < 0.0005
-              ? 'scale3d(1, 1, 1) translate3d(0, 0, 0)'
-              : `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1) translate3d(0, 0, 0)`);
+              ? ''
+              : `scale(${scale.toFixed(4)})`);
 
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
@@ -170,16 +172,16 @@ const ScrollStack = ({
           card.style.filter = value;
         });
         write(`dim${i}`, dim.toFixed(3), value => {
-          const shade = card.querySelector('.scroll-stack-card__shade');
+          const shade = cachedShades[i];
           if (shade) {
             shade.style.opacity = value;
           } else {
             card.style.setProperty('--scroll-stack-dim', value);
           }
         });
-      });
+      }
 
-      const done = slots.length > 1 && lastCover >= 0.999;
+      const done = count > 1 && lastCover >= 0.999;
       if (done !== complete) {
         complete = done;
         if (done) settings.onStackComplete?.();
@@ -197,10 +199,16 @@ const ScrollStack = ({
       const stackTop = Math.round(resolveOffset(settings.stackPosition, viewHeight));
       const offset = settings.itemStackDistance;
 
-      // Update sticky slot top positions in exact pixels to prevent Safari percentage-sticky bug
+      // Update sticky slot top positions in exact integer pixels to prevent subpixel jitter
       slots.forEach((slot, index) => {
-        slot.style.top = `calc(${stackTop}px + ${index * offset}px)`;
+        const topPx = `${Math.round(stackTop + index * offset)}px`;
+        write(`slotTop${index}`, topPx, value => {
+          slot.style.top = value;
+        });
       });
+
+      cachedCards = slots.map(slot => slot.firstElementChild);
+      cachedShades = cachedCards.map(card => card?.querySelector('.scroll-stack-card__shade') ?? null);
 
       const heights = slots.map(slot => slot.offsetHeight);
       const lastPin = stackTop + (slots.length - 1) * offset;
@@ -393,4 +401,3 @@ const ScrollStack = ({
 };
 
 export default ScrollStack;
-
