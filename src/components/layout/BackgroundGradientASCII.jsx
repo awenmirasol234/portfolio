@@ -1,6 +1,6 @@
 import React from 'react';
-import { GradientASCII } from '@/components/ui';
-import { useTheme } from '@/context';
+import GradientASCII from '@/components/ui/GradientASCII/GradientASCII';
+import { useTheme } from '@/context/ThemeContext';
 
 export default function BackgroundGradientASCII() {
   const { isDark } = useTheme();

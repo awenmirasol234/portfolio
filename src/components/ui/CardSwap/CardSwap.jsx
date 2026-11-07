@@ -96,17 +96,17 @@ Card.displayName = 'Card';
 const ItemCard = ({ item }) => (
   <Card>
     <div className="card-swap-item">
-      {(item.icon || item.title) && (
+      {(item.icon || item.title) ? (
         <div className="card-swap-head">
-          {item.icon && <span className="card-swap-icon">{item.icon}</span>}
-          {item.title && <span className="card-swap-title">{item.title}</span>}
+          {item.icon ? <span className="card-swap-icon">{item.icon}</span> : null}
+          {item.title ? <span className="card-swap-title">{item.title}</span> : null}
         </div>
-      )}
-      {item.image && (
+      ) : null}
+      {item.image ? (
         <div className="card-swap-media">
           <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
         </div>
-      )}
+      ) : null}
     </div>
   </Card>
 );

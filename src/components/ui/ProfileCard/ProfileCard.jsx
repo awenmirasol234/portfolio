@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Mail01Icon } from '@hugeicons/core-free-icons';
+import Mail01Icon from '@hugeicons/core-free-icons/Mail01Icon';
 
 import './ProfileCard.css';
 
@@ -317,33 +317,33 @@ const ProfileCard = ({
             <span className="profile-card__holo-glow" />
             <span className="profile-card__holo-shift" />
           </span>
-          {avatarUrl && (
+          {avatarUrl ? (
             <img className="profile-card__photo" src={avatarUrl} alt={name || ''} loading="lazy" draggable={false} />
-          )}
-          {(name || title) && (
+          ) : null}
+          {(name || title) ? (
             <>
               <span className="profile-card__scrim" />
               <div className="profile-card__info">
-                {name && <h3 className="profile-card__name">{name}</h3>}
-                {title && <p className="profile-card__title">{title}</p>}
+                {name ? <h3 className="profile-card__name">{name}</h3> : null}
+                {title ? <p className="profile-card__title">{title}</p> : null}
               </div>
             </>
-          )}
+          ) : null}
           <span className="profile-card__tile-rim" />
         </div>
 
-        {showUserInfo && (
+        {showUserInfo ? (
           <div className="profile-card__footer">
-            {miniAvatarUrl && (
+            {miniAvatarUrl ? (
               <span className="profile-card__avatar">
                 <img src={miniAvatarUrl} alt="" loading="lazy" draggable={false} />
               </span>
-            )}
+            ) : null}
             <div className="profile-card__meta">
               {handle && <span className="profile-card__handle">@{handle}</span>}
               {status && <span className="profile-card__status">{status}</span>}
             </div>
-            {contactText && (
+            {contactText ? (
               <button
                 type="button"
                 className="profile-card__contact"
@@ -353,9 +353,9 @@ const ProfileCard = ({
                 <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />
                 {contactText}
               </button>
-            )}
+            ) : null}
           </div>
-        )}
+        ) : null}
 
         <span className="profile-card__glare" />
         <span className="profile-card__shade" />

@@ -1,6 +1,7 @@
 import React from 'react';
-import { bio } from '@/data';
-import { ArrowUpRightIcon, AnimatedContent } from '@/components/ui';
+import { bio } from '@/data/bio';
+import { ArrowUpRightIcon } from '@/components/ui/Icons';
+import AnimatedContent from '@/components/ui/AnimatedContent';
 
 export default function HeroSection() {
   return (

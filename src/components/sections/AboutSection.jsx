@@ -1,7 +1,9 @@
-import React from 'react';
-import { ProfileCard, ArrowUpRightIcon } from '@/components/ui';
-import { bio } from '@/data';
-import { useTheme } from '@/context';
+import React, { Suspense, lazy } from 'react';
+import { ArrowUpRightIcon } from '@/components/ui/Icons';
+import { bio } from '@/data/bio';
+import { useTheme } from '@/context/ThemeContext';
+
+const ProfileCard = lazy(() => import('@/components/ui/ProfileCard/ProfileCard'));
 
 export default function AboutSection() {
   const { theme } = useTheme();
@@ -20,6 +22,7 @@ export default function AboutSection() {
         {/* Editorial Portrait Card: Interactive Profile Card */}
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
           <div className="w-full max-w-[340px] overflow-hidden rounded-2xl">
+            <Suspense fallback={null}>
             <ProfileCard
               name={bio.name}
               title={bio.role}
@@ -43,6 +46,7 @@ export default function AboutSection() {
                 window.location.href = `mailto:${bio.email}`;
               }}
             />
+            </Suspense>
           </div>
         </div>
 

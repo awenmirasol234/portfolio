@@ -1,14 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { bio, navItems, sectionIds } from '@/data';
-import { useActiveSection, useScrollLock } from '@/hooks';
-import { useTheme } from '@/context';
-import {
-  SunIcon,
-  MoonIcon,
-  MenuIcon,
-  CloseIcon,
-  ArrowUpRightIcon,
-} from '@/components/ui';
+import { bio } from '@/data/bio';
+import { navItems, sectionIds } from '@/data/navigation';
+import { useActiveSection } from '@/hooks/useActiveSection';
+import { useScrollLock } from '@/hooks/useScrollLock';
+import { useTheme } from '@/context/ThemeContext';
+import { SunIcon, MoonIcon, MenuIcon, CloseIcon, ArrowUpRightIcon } from '@/components/ui/Icons';
 
 export default function Navbar() {
   const { isDark, toggleTheme } = useTheme();
@@ -198,13 +194,13 @@ export default function Navbar() {
       </header>
 
       {/* Mobile Backdrop Overlay to dismiss on outside click */}
-      {mobileMenuOpen && (
+      {mobileMenuOpen ? (
         <div
           className="fixed inset-0 z-30 bg-black/25 dark:bg-black/60 backdrop-blur-sm md:hidden transition-opacity"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
-      )}
+      ) : null}
     </>
   );
 }

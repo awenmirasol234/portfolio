@@ -1,5 +1,6 @@
 import React from 'react';
-import { Modal, ArrowUpRightIcon } from '@/components/ui';
+import Modal from '@/components/ui/Modal';
+import { ArrowUpRightIcon } from '@/components/ui/Icons';
 
 export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
@@ -45,7 +46,7 @@ export default function ProjectModal({ project, onClose }) {
           {project.description}
         </p>
 
-        {project.highlights && project.highlights.length > 0 && (
+        {project.highlights && project.highlights.length > 0 ? (
           <div className="space-y-2.5 pt-4 border-t border-paper-border dark:border-carbon-border">
             <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               Key Accomplishments & Architecture
@@ -59,7 +60,7 @@ export default function ProjectModal({ project, onClose }) {
               ))}
             </ul>
           </div>
-        )}
+        ) : null}
 
         <div className="space-y-2.5 pt-4 border-t border-paper-border dark:border-carbon-border">
           <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
@@ -77,9 +78,9 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        {(project.links?.github || project.links?.demo) && (
+        {(project.links?.github || project.links?.demo) ? (
           <div className="flex items-center space-x-3 pt-6 border-t border-paper-border dark:border-carbon-border">
-            {project.links.github && (
+            {project.links.github ? (
               <a
                 href={project.links.github}
                 target="_blank"
@@ -89,8 +90,8 @@ export default function ProjectModal({ project, onClose }) {
                 <span>View Source</span>
                 <ArrowUpRightIcon />
               </a>
-            )}
-            {project.links.demo && (
+            ) : null}
+            {project.links.demo ? (
               <a
                 href={project.links.demo}
                 target="_blank"
@@ -100,9 +101,9 @@ export default function ProjectModal({ project, onClose }) {
                 <span>Live Demo</span>
                 <ArrowUpRightIcon />
               </a>
-            )}
+            ) : null}
           </div>
-        )}
+        ) : null}
       </div>
     </Modal>
   );

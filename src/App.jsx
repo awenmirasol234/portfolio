@@ -1,16 +1,19 @@
-import React, { useState } from 'react';
-import { useScrollLock } from '@/hooks';
-import { Navbar, Footer, BackgroundGradientASCII, SplashScreen } from '@/components/layout';
-import {
-  HeroSection,
-  ProjectsSection,
-  AboutSection,
-  ExperienceSection,
-  SkillsSection,
-  CertificationsSection,
-  EducationFaqSection,
-} from '@/components/sections';
-import { ProjectModal, CertModal } from '@/components/modals';
+import React, { useState, Suspense, lazy } from 'react';
+import { useScrollLock } from '@/hooks/useScrollLock';
+import Navbar from '@/components/layout/Navbar';
+import Footer from '@/components/layout/Footer';
+import BackgroundGradientASCII from '@/components/layout/BackgroundGradientASCII';
+import SplashScreen from '@/components/layout/SplashScreen';
+import HeroSection from '@/components/sections/HeroSection';
+import ProjectsSection from '@/components/sections/ProjectsSection';
+import AboutSection from '@/components/sections/AboutSection';
+import ExperienceSection from '@/components/sections/ExperienceSection';
+import SkillsSection from '@/components/sections/SkillsSection';
+import CertificationsSection from '@/components/sections/CertificationsSection';
+import EducationFaqSection from '@/components/sections/EducationFaqSection';
+
+const ProjectModal = lazy(() => import('@/components/modals/ProjectModal'));
+const CertModal = lazy(() => import('@/components/modals/CertModal'));
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -24,7 +27,7 @@ export default function App() {
   return (
     <>
       {/* Editorial Splash Screen */}
-      {!splashComplete && (
+      {splashComplete ? null : (
         <SplashScreen
           onReveal={() => setHeroReady(true)}
           onComplete={() => setSplashComplete(true)}
@@ -54,14 +57,22 @@ export default function App() {
       </div>
 
       {/* Modals & Overlays */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
-      <CertModal
-        cert={selectedCert}
-        onClose={() => setSelectedCert(null)}
-      />
+      {selectedProject ? (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        </Suspense>
+      ) : null}
+      {selectedCert ? (
+        <Suspense fallback={null}>
+          <CertModal
+            cert={selectedCert}
+            onClose={() => setSelectedCert(null)}
+          />
+        </Suspense>
+      ) : null}
     </>
   );
 }

@@ -1,6 +1,6 @@
 import React from 'react';
-import { experience } from '@/data';
-import { AnimatedContent } from '@/components/ui';
+import { experience } from '@/data/experience';
+import AnimatedContent from '@/components/ui/AnimatedContent';
 
 export default function ExperienceSection() {
   return (

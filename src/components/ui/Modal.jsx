@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { CloseIcon } from './Icons';
-import { useScrollLock } from '@/hooks';
+import { useScrollLock } from '@/hooks/useScrollLock';
 
 /**
  * Reusable accessible modal dialog shell with backdrop, keyboard dismiss,
@@ -50,7 +50,7 @@ export default function Modal({
           className={`relative w-full ${maxWidth} bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 ${containerClassName}`}
           onClick={(e) => e.stopPropagation()}
         >
-          {showCloseButton && (
+          {showCloseButton ? (
             <button
               onClick={onClose}
               className={closeButtonClassName}
@@ -58,7 +58,7 @@ export default function Modal({
             >
               <CloseIcon className="w-5 h-5" />
             </button>
-          )}
+          ) : null}
           {children}
         </div>
       </div>

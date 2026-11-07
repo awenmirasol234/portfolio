@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { gsap } from 'gsap';
-import { bio } from '@/data';
+import { bio } from '@/data/bio';
 
 const TARGET_TEXT = (bio.name || 'AL DUANE MIRASOL').toUpperCase();
 const ASCII_GLYPHS = '=+xX0S8#@!/\\{}[]*~:;?%&';

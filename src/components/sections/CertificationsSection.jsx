@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { CardSwap, Card } from '@/components/ui';
+import CardSwap from '@/components/ui/CardSwap/CardSwap';
+import { Card } from '@/components/ui/CardSwap/CardSwap';
 import { HugeiconsIcon } from '@hugeicons/react';
-import {
-  Certificate01Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-} from '@hugeicons/core-free-icons';
-import { certifications } from '@/data';
-import { useTheme } from '@/context';
+import Certificate01Icon from '@hugeicons/core-free-icons/Certificate01Icon';
+import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon';
+import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
+import { certifications } from '@/data/certifications';
+import { useTheme } from '@/context/ThemeContext';
 
 // ============================================================================
 // CardSwap Configuration Parameters

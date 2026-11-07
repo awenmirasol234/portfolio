@@ -368,9 +368,9 @@ const ScrollStack = ({
           const gap = itemDistance - (items.length - index) * itemStackDistance;
           return (
             <Fragment key={isValidElement(child) ? (child.key ?? index) : index}>
-              {index > 0 && (
+              {index > 0 ? (
                 <div aria-hidden="true" style={{ height: Math.max(0, gap), marginTop: Math.min(0, gap) }} />
-              )}
+              ) : null}
               <div
                 data-stack-slot=""
                 className="scroll-stack__slot"

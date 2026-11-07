@@ -1,13 +1,17 @@
 import React from 'react';
-import { skills } from '@/data';
-import { AnimatedContent } from '@/components/ui';
+import { skills } from '@/data/skills';
+import AnimatedContent from '@/components/ui/AnimatedContent';
 
 export default function SkillsSection() {
-  const languages = skills.find((c) => c.category === 'Languages')?.items || [];
-  const frameworks = skills.find((c) => c.category === 'Frameworks')?.items || [];
-  const dataApis = skills.find((c) => c.category === 'Data & APIs')?.items || [];
-  const devops = skills.find((c) => c.category === 'DevOps')?.items || [];
-  const tools = skills.find((c) => c.category === 'Tools')?.items || [];
+  const grouped = {};
+  for (const category of skills) {
+    grouped[category.category] = category.items || [];
+  }
+  const languages = grouped['Languages'] || [];
+  const frameworks = grouped['Frameworks'] || [];
+  const dataApis = grouped['Data & APIs'] || [];
+  const devops = grouped['DevOps'] || [];
+  const tools = grouped['Tools'] || [];
 
   const totalCount =
     languages.length + frameworks.length + dataApis.length + devops.length + tools.length;
