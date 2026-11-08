@@ -2,7 +2,7 @@ import React from 'react';
 import { bio } from '@/data/bio';
 import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
 
-// Hoist static Date call outside component render cycle (server-hoist-static-io)
+// Static build and year timestamps computed once at module load
 const CURRENT_YEAR = new Date().getFullYear();
 const DEPLOY_TIME_PHT = import.meta.env.VITE_DEPLOY_TIME_PHT || 'Nov 7, 2026, 7:34 PM PHT';
 const DEPLOY_TIME_ISO = import.meta.env.VITE_DEPLOY_TIME_ISO || new Date().toISOString();

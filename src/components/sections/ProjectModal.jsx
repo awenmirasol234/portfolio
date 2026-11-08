@@ -13,7 +13,6 @@ export default function ProjectModal({ project, onClose }) {
       ariaLabel={project.title}
       closeButtonClassName="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white transition-colors"
     >
-      {/* Header Image */}
       <div className="relative">
         <div className="aspect-[16/9] w-full bg-neutral-900 border-b border-paper-border dark:border-carbon-border overflow-hidden">
           <img
@@ -25,7 +24,6 @@ export default function ProjectModal({ project, onClose }) {
         </div>
       </div>
 
-      {/* Modal Body */}
       <div className="p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
           <div className="flex items-center space-x-2 text-xs font-mono text-neutral-500">

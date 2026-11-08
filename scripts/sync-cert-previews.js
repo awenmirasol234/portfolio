@@ -1,3 +1,9 @@
+/**
+ * Automatically syncs 0.5x WebP thumbnail previews for certificates.
+ * Uses headless Chrome/Edge via Chrome DevTools Protocol (CDP) and HTML5 Canvas
+ * to perform high-quality image downscaling without external native dependencies.
+ */
+
 import { spawn } from 'child_process';
 import fs from 'fs';
 import path from 'path';

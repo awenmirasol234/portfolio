@@ -3,7 +3,7 @@
 import React, { useRef, useCallback, useEffect, useMemo } from 'react';
 import './BorderGlow.css';
 
-// Hoist default colors array to module scope to prevent re-allocating array on every render (rerender-memo-with-default-value)
+// Default fallback glow colors
 const DEFAULT_GLOW_COLORS = ['#c084fc', '#f472b6', '#38bdf8'];
 
 function parseHSL(hslStr) {
@@ -38,6 +38,9 @@ function buildGradientVars(colors) {
   return vars;
 }
 
+/**
+ * Calculates perceived relative luminance to adapt contrast on light surfaces.
+ */
 function isLightColor(color) {
   const value = color.trim().replace('#', '');
   if (!/^[\da-f]{3}([\da-f]{3})?$/i.test(value)) return false;
@@ -84,6 +87,9 @@ const BorderGlow = ({
     return [width / 2, height / 2];
   }, []);
 
+  /**
+   * Computes normalized proximity (0 to 1) from element center to nearest edge.
+   */
   const getEdgeProximity = useCallback((el, x, y) => {
     const [cx, cy] = getCenterOfElement(el);
     const dx = x - cx;
@@ -95,6 +101,9 @@ const BorderGlow = ({
     return Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
   }, [getCenterOfElement]);
 
+  /**
+   * Computes angle in degrees from element center to cursor position.
+   */
   const getCursorAngle = useCallback((el, x, y) => {
     const [cx, cy] = getCenterOfElement(el);
     const dx = x - cx;
@@ -142,7 +151,6 @@ const BorderGlow = ({
     });
   }, [animated]);
 
-  // Memoize CSS variables generation (rerender-memo)
   const glowVars = useMemo(() => buildGlowVars(glowColor, glowIntensity), [glowColor, glowIntensity]);
   const gradientVars = useMemo(() => buildGradientVars(colors), [colors]);
   const lightSurface = useMemo(() => isLightColor(backgroundColor), [backgroundColor]);

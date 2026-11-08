@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-// Hoist empty array to prevent new reference creation when default argument is used (rerender-memo-with-default-value)
+// Stable empty array reference for default parameter
 const DEFAULT_SECTION_IDS = [];
 
 /**

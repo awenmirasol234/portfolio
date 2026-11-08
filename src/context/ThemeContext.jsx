@@ -7,6 +7,9 @@ const ThemeContext = createContext({
   setTheme: () => {},
 });
 
+/**
+ * Provides reactive theme state ('dark' | 'light') with localStorage persistence.
+ */
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark';
@@ -14,7 +17,7 @@ export function ThemeProvider({ children }) {
       const stored = localStorage.getItem('theme');
       return stored === 'light' || stored === 'dark' ? stored : 'dark';
     } catch {
-      // Handle private browsing or restricted sandbox environment (client-localstorage-schema)
+      // Fallback to dark mode if localStorage is unavailable (e.g. private mode)
       return 'dark';
     }
   });
@@ -47,6 +50,9 @@ export function ThemeProvider({ children }) {
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
+/**
+ * Hook to access current theme mode and theme switcher action.
+ */
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {

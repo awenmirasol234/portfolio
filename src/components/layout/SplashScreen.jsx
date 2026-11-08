@@ -127,13 +127,11 @@ export default function SplashScreen({ onReveal, onComplete }) {
         ref={contentRef}
         className="flex flex-col items-center text-center space-y-4 max-w-xl w-full"
       >
-        {/* Terminal Header Prompt */}
         <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 dark:text-neutral-400">
           <span className="text-emerald-500 font-bold">&gt;</span>
           <span>adm.dev --init</span>
         </div>
 
-        {/* Decrypting Main Title */}
         <h1
           ref={displayTextRef}
           className="font-mono text-2xl sm:text-4xl md:text-5xl font-bold tracking-wider sm:tracking-widest text-neutral-900 dark:text-neutral-100 select-none uppercase"
@@ -141,7 +139,6 @@ export default function SplashScreen({ onReveal, onComplete }) {
           {getDecryptedText(0)}
         </h1>
 
-        {/* Terminal Progress Readout */}
         <div className="flex items-center gap-3 text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-2">
           <span ref={progressNumRef} className="tabular-nums">[000%]</span>
           <div className="w-28 sm:w-40 h-[1.5px] bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">

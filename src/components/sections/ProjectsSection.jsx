@@ -3,7 +3,7 @@ import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
 import { projects } from '@/data/projects';
 
 const ProjectModal = lazy(() => import('./ProjectModal'));
-// Preload chunk on user hover/focus before click (bundle-preload)
+// Preload project modal chunk on hover/focus to improve perceived speed
 const preloadProjectModal = () => import('./ProjectModal');
 
 function ProjectsSection() {
@@ -61,10 +61,8 @@ function ProjectsSection() {
                   }}
                   aria-label={`View details for ${project.title}`}
                 >
-                  {/* Left Column: Narrative & Meta */}
                   <div className="flex-1 flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
-                      {/* Badges Row */}
                       <div className="flex items-center space-x-2 text-xs font-mono">
                         {project.featured ? (
                           <>
@@ -79,19 +77,16 @@ function ProjectsSection() {
                         <span className="text-neutral-500 dark:text-neutral-400">{project.year}</span>
                       </div>
 
-                      {/* Title */}
                       <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 group-hover:underline underline-offset-4 decoration-1">
                         {project.title}
                       </h3>
 
-                      {/* Description */}
                       <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 leading-relaxed">
                         {project.description}
                       </p>
                     </div>
 
                     <div className="space-y-3 pt-2">
-                      {/* Technology Badges */}
                       <div className="flex flex-wrap gap-1.5">
                         {project.technologies.slice(0, 5).map((tech) => (
                           <span
@@ -108,7 +103,6 @@ function ProjectsSection() {
                         ) : null}
                       </div>
 
-                      {/* CTA link hint */}
                       <div className="flex items-center text-xs font-mono text-neutral-800 dark:text-neutral-200 group-hover:text-neutral-950 dark:group-hover:text-white transition-colors pt-1">
                         <span>View project details</span>
                         <span className="ml-1.5 transition-transform group-hover:translate-x-1">→</span>
@@ -116,7 +110,6 @@ function ProjectsSection() {
                     </div>
                   </div>
 
-                  {/* Right Column: Visual Thumbnail */}
                   <div className="w-full md:w-5/12 h-44 sm:h-52 md:h-full rounded-xl overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
                     <img
                       src={project.thumbnail}
@@ -133,7 +126,6 @@ function ProjectsSection() {
         </div>
       )}
 
-      {/* Co-located Portaled Project Details Modal */}
       {selectedProject ? (
         <Suspense fallback={null}>
           <ProjectModal

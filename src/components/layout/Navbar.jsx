@@ -50,7 +50,7 @@ function Navbar() {
   // Lock background scroll when mobile menu is open
   useScrollLock(mobileMenuOpen);
 
-  // Discrete media query change listener replaces continuous unthrottled resize listener (client-event-listeners)
+  // Close mobile menu when expanding to desktop viewport
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mql = window.matchMedia('(min-width: 768px)');
@@ -63,7 +63,7 @@ function Navbar() {
     return () => mql.removeEventListener('change', handleMediaChange);
   }, []);
 
-  // Prune global keydown listener: only active when menu is open (client-event-listeners)
+  // Dismiss mobile menu on Escape key press
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const handleKeyDown = (e) => {
@@ -77,14 +77,12 @@ function Navbar() {
 
   return (
     <>
-      {/* Floating Pill Header Dock */}
       <header className="fixed top-3 sm:top-5 inset-x-0 z-40 flex flex-col items-center px-4 pointer-events-none">
         <div
           ref={navDockRef}
           data-navigation-dock
           className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-[background-color,border-color,box-shadow] duration-200"
         >
-          {/* Brand / Logo */}
           <a
             href="#"
             onClick={(event) => handleNavigation(event, '#')}
@@ -95,13 +93,11 @@ function Navbar() {
             </span>
           </a>
 
-          {/* Vertical Divider */}
           <div
             className="hidden md:block h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1"
             aria-hidden="true"
           />
 
-          {/* Desktop & Tablet Navigation Links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-0.5 lg:gap-1 text-[11px] lg:text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400"
@@ -126,15 +122,12 @@ function Navbar() {
             })}
           </nav>
 
-          {/* Vertical Divider */}
           <div
             className="hidden md:block h-4 w-px bg-neutral-200 dark:bg-neutral-800 mx-1"
             aria-hidden="true"
           />
 
-          {/* Utility Action Buttons */}
           <div className="flex items-center gap-1 sm:gap-1.5">
-            {/* Theme Toggle Button */}
             <button
               onClick={toggleTheme}
               aria-label="Toggle Color Theme"
@@ -143,7 +136,6 @@ function Navbar() {
               {isDark ? <SunIcon /> : <MoonIcon />}
             </button>
 
-            {/* Mobile Menu Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle Navigation Menu"
@@ -159,7 +151,7 @@ function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Floating Dropdown Island */}
+        {/* Mobile Dropdown Panel */}
         <div
           className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 backdrop-blur-xl shadow-2xl p-4 md:hidden transition-[opacity,transform] duration-200 ease-out origin-top ${
             mobileMenuOpen

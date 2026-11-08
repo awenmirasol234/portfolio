@@ -1,5 +1,11 @@
 'use client';
 
+/**
+ * Physics-based 3D card swapping deck with spring-mass-damping Euler integration,
+ * perspective projection, gesture dragging, and autoplay rotation.
+ * Exposes imperative next() and prev() methods via forwarded ref.
+ */
+
 import {
   Children,
   forwardRef,
@@ -57,6 +63,10 @@ const DOWN = { x: 0, y: 1 };
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+/**
+ * Calculates 3D bounding box accounting for perspective projection,
+ * card elevation offsets, skew angle, and hover spread padding.
+ */
 const stackBounds = ({ width, height, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread, pad }) => {
   const slope = Math.tan((skewAmount * Math.PI) / 180);
   const spread = 1 + Math.max(0, hoverSpread);

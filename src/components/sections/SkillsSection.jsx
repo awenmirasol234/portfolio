@@ -2,7 +2,7 @@ import React from 'react';
 import { skills } from '@/data/skills';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
-// Hoist static category groupings and counts outside component (server-hoist-static-io, js-combine-iterations)
+// Pre-group skills by category at module load to avoid re-evaluating on each render
 const SKILLS_GROUPED = skills.reduce((acc, category) => {
   acc[category.category] = category.items || [];
   return acc;

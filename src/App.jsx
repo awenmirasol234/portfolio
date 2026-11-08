@@ -11,23 +11,21 @@ import SkillsSection from '@/components/sections/SkillsSection';
 import CertificationsSection from '@/components/sections/CertificationsSection';
 import EducationFaqSection from '@/components/sections/EducationFaqSection';
 
-// Defer heavy WebGL shaders and canvas context until after initial paint (bundle-dynamic-imports, async-suspense-boundaries)
+// Lazy load WebGL background shader to prioritize initial page render
 const BackgroundGradientASCII = lazy(() => import('@/components/layout/BackgroundGradientASCII'));
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false);
   const [splashComplete, setSplashComplete] = useState(false);
 
-  // Stable event handlers to prevent cascading child re-renders (rerender-functional-setstate)
   const handleRevealHero = useCallback(() => setHeroReady(true), []);
   const handleSplashComplete = useCallback(() => setSplashComplete(true), []);
 
-  // Lock scroll until splash screen curtain completes
+  // Prevent page scroll while splash screen animation runs
   useScrollLock(!splashComplete);
 
   return (
     <>
-      {/* Editorial Splash Screen */}
       {splashComplete ? null : (
         <SplashScreen
           onReveal={handleRevealHero}
@@ -35,17 +33,14 @@ export default function App() {
         />
       )}
 
-      {/* Ambient Background ASCII Gradient */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <Suspense fallback={null}>
           <BackgroundGradientASCII />
         </Suspense>
       </div>
 
-      {/* Top Editorial Header & Masthead */}
       <Navbar />
 
-      {/* Main Content Layout */}
       <div className="relative z-10 w-full min-h-screen">
         <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-32 space-y-36 md:space-y-48 lg:space-y-56">
           <HeroSection key={heroReady ? 'hero-ready' : 'hero-init'} />

@@ -9,14 +9,13 @@ import { useTheme } from '@/context/ThemeContext';
 import { preloadImage } from '@/lib/imageCache';
 
 const CertModal = lazy(() => import('./CertModal'));
-// Preload lightbox chunk on user hover/focus before click (bundle-preload)
+// Preload lightbox chunk on user hover or focus
 const preloadCertModal = () => import('./CertModal');
 
-// Hoist static JSX cards outside component render cycle (rendering-hoist-jsx, server-hoist-static-io)
+// Hoist static card components to avoid re-creating JSX on re-renders
 const STATIC_CERT_CARDS = certifications.map((cert) => (
   <Card key={cert.id} className="cursor-pointer select-none">
     <div className="flex flex-col h-full p-4 sm:p-5 justify-between">
-      {/* Header: Issuer badge & Year */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-8 h-8 rounded-full bg-[var(--swap-badge)] grid place-items-center flex-shrink-0 text-[var(--swap-ink)]">
@@ -31,7 +30,6 @@ const STATIC_CERT_CARDS = certifications.map((cert) => (
         </span>
       </div>
 
-      {/* Center: Certificate Preview with Rim */}
       <div className="relative flex-1 my-2.5 sm:my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)] shadow-inner">
         <img
           src={cert.thumbnail}
@@ -43,7 +41,6 @@ const STATIC_CERT_CARDS = certifications.map((cert) => (
         />
       </div>
 
-      {/* Footer: Credential Title & Inspection Cue */}
       <div className="flex items-center justify-between gap-3 pt-1">
         <h3 className="font-serif text-base sm:text-lg font-normal truncate">
           {cert.title}
@@ -138,9 +135,7 @@ function CertificationsSection() {
           </CardSwap>
         </div>
 
-        {/* Stack Navigation & Meta Toolbar */}
         <div className="w-full max-w-[700px] mt-2 sm:mt-4 px-3 py-3 rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
-          {/* Left: Active Certificate Index & Details */}
           <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
             <span className="px-2 py-1 text-xs font-mono font-semibold uppercase rounded bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex-shrink-0">
               {String(activeIndex + 1).padStart(2, '0')} / {String(certifications.length).padStart(2, '0')}
@@ -155,7 +150,6 @@ function CertificationsSection() {
             </div>
           </div>
 
-          {/* Right: Hint + Manual Controls */}
           <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto">
             <button
               type="button"
@@ -190,7 +184,6 @@ function CertificationsSection() {
         </div>
       </div>
 
-      {/* Co-located Portaled Certificate Lightbox */}
       {selectedCert ? (
         <Suspense fallback={null}>
           <CertModal

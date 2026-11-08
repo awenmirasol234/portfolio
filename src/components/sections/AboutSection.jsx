@@ -5,12 +5,12 @@ import { useTheme } from '@/context/ThemeContext';
 
 const ProfileCard = lazy(() => import('@/components/ui/ProfileCard'));
 
-// Hoist static contact callback to module scope to preserve ProfileCard memoization (rerender-memo-with-default-value)
+// Stable contact handler to avoid ProfileCard re-renders
 const handleContactClick = () => {
   window.location.href = `mailto:${bio.email}`;
 };
 
-// Aspect-ratio placeholder prevents Cumulative Layout Shift (CLS) on initial load (async-suspense-boundaries)
+// Aspect-ratio placeholder prevents Cumulative Layout Shift (CLS) while ProfileCard loads
 const ProfileCardFallback = (
   <div
     className="w-full aspect-[340/480] rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border animate-pulse"
@@ -32,7 +32,6 @@ function AboutSection() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start">
-        {/* Editorial Portrait Card: Interactive Profile Card */}
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
           <div className="w-full max-w-[340px] overflow-hidden rounded-2xl">
             <Suspense fallback={ProfileCardFallback}>
@@ -62,7 +61,6 @@ function AboutSection() {
           </div>
         </div>
 
-        {/* Editorial Background & Philosophy */}
         <div className="md:col-span-7 lg:col-span-7 space-y-6">
           <div className="space-y-3">
             <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500">

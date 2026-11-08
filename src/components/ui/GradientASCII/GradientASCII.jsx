@@ -1,5 +1,11 @@
 'use client';
 
+/**
+ * WebGL-powered ASCII gradient shader canvas.
+ * Generates continuous simplex gradient noise on the GPU, maps normalized pixel
+ * luminance to character indices, and samples glyphs from a dynamic texture atlas.
+ */
+
 import { useEffect, useRef } from 'react';
 import './GradientASCII.css';
 
