@@ -572,7 +572,8 @@ const CardSwap = forwardRef(
         const dx = (event.clientX - drag.startX) / state.scale;
         const dy = (event.clientY - drag.startY) / state.scale;
         if (!drag.active) {
-          if (Math.hypot(dx, dy) < 5) return;
+          const dragThreshold = event.pointerType === 'touch' ? 12 : 5;
+        if (Math.hypot(dx, dy) < dragThreshold) return;
           drag.active = true;
           state.dragged = true;
           const card = deck[drag.index];
