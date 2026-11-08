@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, memo } from 'react';
 import { createPortal } from 'react-dom';
 import { CloseIcon } from './Icons';
 import { useScrollLock } from '@/hooks/useScrollLock';
@@ -8,7 +8,7 @@ import { useScrollLock } from '@/hooks/useScrollLock';
  * and body scroll locking. Mounts through a portal to document.body to ensure
  * clean stacking context isolation from parent transforms.
  */
-export default function Modal({
+function Modal({
   isOpen,
   onClose,
   maxWidth = 'max-w-2xl',
@@ -66,3 +66,5 @@ export default function Modal({
     document.body
   );
 }
+
+export default memo(Modal);

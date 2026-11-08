@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import Modal from '@/components/ui/Modal';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 
-export default function ProjectModal({ project, onClose }) {
+function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   return (
@@ -107,3 +107,5 @@ export default function ProjectModal({ project, onClose }) {
     </Modal>
   );
 }
+
+export default memo(ProjectModal);

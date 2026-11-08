@@ -103,10 +103,10 @@ function Navbar() {
             className="hidden md:flex items-center gap-0.5 lg:gap-1 text-[11px] lg:text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400"
           >
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace('#', '');
+              const isActive = activeSection === item.id;
               return (
                 <a
-                  key={item.href}
+                  key={item.id}
                   href={item.href}
                   onClick={(event) => handleNavigation(event, item.href)}
                   aria-current={isActive ? 'page' : undefined}
@@ -164,10 +164,10 @@ function Navbar() {
             className="flex flex-col space-y-1 text-xs font-mono uppercase tracking-widest text-neutral-700 dark:text-neutral-300"
           >
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace('#', '');
+              const isActive = activeSection === item.id;
               return (
                 <a
-                  key={item.href}
+                  key={item.id}
                   href={item.href}
                   onClick={(event) => handleNavigation(event, item.href)}
                   aria-current={isActive ? 'page' : undefined}

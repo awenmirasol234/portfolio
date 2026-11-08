@@ -776,11 +776,11 @@ const CardSwap = forwardRef(
         schedule();
       });
       intersectionObserver.observe(root);
-      root.addEventListener('pointermove', onMove);
-      root.addEventListener('pointerleave', onLeave);
-      root.addEventListener('pointerdown', onDown);
-      root.addEventListener('pointerup', onUp);
-      root.addEventListener('pointercancel', onUp);
+      root.addEventListener('pointermove', onMove, { passive: true });
+      root.addEventListener('pointerleave', onLeave, { passive: true });
+      root.addEventListener('pointerdown', onDown, { passive: true });
+      root.addEventListener('pointerup', onUp, { passive: true });
+      root.addEventListener('pointercancel', onUp, { passive: true });
       root.addEventListener('click', onClick);
       document.addEventListener('visibilitychange', onVisibility);
       schedule();

@@ -216,12 +216,12 @@ const ProfileCard = ({
       release();
     };
 
-    root.addEventListener('pointerenter', onEnter);
-    root.addEventListener('pointermove', onMove);
-    root.addEventListener('pointerleave', onLeave);
-    root.addEventListener('pointerdown', onDown);
-    root.addEventListener('pointerup', onUp);
-    root.addEventListener('pointercancel', onUp);
+    root.addEventListener('pointerenter', onEnter, { passive: true });
+    root.addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave, { passive: true });
+    root.addEventListener('pointerdown', onDown, { passive: true });
+    root.addEventListener('pointerup', onUp, { passive: true });
+    root.addEventListener('pointercancel', onUp, { passive: true });
 
     const observer = new ResizeObserver(() => {
       size.width = root.offsetWidth;
@@ -353,8 +353,8 @@ const ProfileCard = ({
               </span>
             ) : null}
             <div className="profile-card__meta">
-              {handle && <span className="profile-card__handle">@{handle}</span>}
-              {status && <span className="profile-card__status">{status}</span>}
+              {handle ? <span className="profile-card__handle">@{handle}</span> : null}
+              {status ? <span className="profile-card__status">{status}</span> : null}
             </div>
             {contactText ? (
               <button

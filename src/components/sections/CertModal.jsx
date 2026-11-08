@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { memo } from 'react';
 import Modal from '@/components/ui/Modal';
 
-export default function CertModal({ cert, onClose }) {
+function CertModal({ cert, onClose }) {
   if (!cert) return null;
 
   return (
@@ -32,3 +32,5 @@ export default function CertModal({ cert, onClose }) {
     </Modal>
   );
 }
+
+export default memo(CertModal);

@@ -1,10 +1,18 @@
 import React, { useState, useCallback, Suspense, lazy } from 'react';
 import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
 import { projects } from '@/data/projects';
+import { preloadImage } from '@/lib/imageCache';
 
 const ProjectModal = lazy(() => import('./ProjectModal'));
 // Preload project modal chunk on hover/focus to improve perceived speed
 const preloadProjectModal = () => import('./ProjectModal');
+
+function handleWarmProject(project) {
+  preloadProjectModal();
+  if (project?.thumbnail) {
+    preloadImage(project.thumbnail);
+  }
+}
 
 function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -49,8 +57,8 @@ function ProjectsSection() {
                 <div
                   className="h-full flex flex-col md:flex-row items-stretch gap-6 md:gap-8 justify-between"
                   onClick={() => handleOpenProject(project)}
-                  onMouseEnter={preloadProjectModal}
-                  onFocus={preloadProjectModal}
+                  onMouseEnter={() => handleWarmProject(project)}
+                  onFocus={() => handleWarmProject(project)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {

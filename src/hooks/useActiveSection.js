@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, startTransition } from 'react';
 
 // Stable empty array reference for default parameter
 const DEFAULT_SECTION_IDS = [];
@@ -67,7 +67,9 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       if (lock) {
         if (lock.targetScrollY !== null && Math.abs(scrollY - lock.targetScrollY) <= 4) {
           lock.inFlight = false;
-          setActiveSection((prev) => (prev === lock.id ? prev : lock.id));
+          startTransition(() => {
+            setActiveSection((prev) => (prev === lock.id ? prev : lock.id));
+          });
           return;
         }
         if (lock.inFlight) {
@@ -84,7 +86,9 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
 
       // Activate trailing section (e.g. Contact / Footer) when scrolled to bottom of page
       if (maxScroll > 0 && scrollY >= maxScroll - 24 && lastSectionId) {
-        setActiveSection((prev) => (prev === lastSectionId ? prev : lastSectionId));
+        startTransition(() => {
+          setActiveSection((prev) => (prev === lastSectionId ? prev : lastSectionId));
+        });
         return;
       }
 
@@ -108,7 +112,9 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         }
       }
 
-      setActiveSection((prev) => (prev === current ? prev : current));
+      startTransition(() => {
+        setActiveSection((prev) => (prev === current ? prev : current));
+      });
     };
 
     const scheduleEvaluate = () => {
