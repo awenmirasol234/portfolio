@@ -17,6 +17,7 @@ export default function CertModal({ cert, onClose }) {
           alt={cert.title}
           className="w-full h-auto max-h-[70vh] object-contain rounded shadow-2xl"
           loading="eager"
+          decoding="async"
         />
       </div>
       <div className="p-5 border-t border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card">

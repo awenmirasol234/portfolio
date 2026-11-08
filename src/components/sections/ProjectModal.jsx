@@ -20,6 +20,7 @@ export default function ProjectModal({ project, onClose }) {
             src={project.thumbnail}
             alt={project.title}
             className="w-full h-full object-cover"
+            decoding="async"
           />
         </div>
       </div>

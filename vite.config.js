@@ -41,6 +41,12 @@ export default defineConfig({
     port: 5173,
     open: false,
   },
+  preview: {
+    port: 4173,
+    headers: {
+      'Cache-Control': 'public, max-age=86400, stale-while-revalidate=2592000',
+    },
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,

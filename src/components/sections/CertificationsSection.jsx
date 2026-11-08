@@ -6,6 +6,7 @@ import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon';
 import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
 import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';
+import { preloadImage } from '@/lib/imageCache';
 
 const CertModal = lazy(() => import('./CertModal'));
 // Preload lightbox chunk on user hover/focus before click (bundle-preload)
@@ -38,6 +39,7 @@ const STATIC_CERT_CARDS = certifications.map((cert) => (
           className="w-full h-full object-cover"
           draggable={false}
           loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -63,6 +65,10 @@ function CertificationsSection() {
 
   const handleCardChange = useCallback((newIndex) => {
     setActiveIndex(newIndex);
+    const cert = certifications[newIndex];
+    if (cert?.fullImage) {
+      preloadImage(cert.fullImage);
+    }
   }, []);
 
   const handleSelectActiveCard = useCallback((index) => {
@@ -83,6 +89,13 @@ function CertificationsSection() {
   }, []);
 
   const activeCert = certifications[activeIndex] || certifications[0];
+
+  const handlePreloadActiveCert = useCallback(() => {
+    preloadCertModal();
+    if (activeCert?.fullImage) {
+      preloadImage(activeCert.fullImage);
+    }
+  }, [activeCert]);
 
   return (
     <section id="certifications" className="space-y-4 sm:space-y-8 scroll-mt-28 md:scroll-mt-32">
@@ -147,8 +160,8 @@ function CertificationsSection() {
             <button
               type="button"
               onClick={() => setSelectedCert(activeCert)}
-              onMouseEnter={preloadCertModal}
-              onFocus={preloadCertModal}
+              onMouseEnter={handlePreloadActiveCert}
+              onFocus={handlePreloadActiveCert}
               className="px-3 py-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-xs font-mono text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
               title="Open certificate in full-screen lightbox"
             >

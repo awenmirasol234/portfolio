@@ -14,3 +14,12 @@ if (container) {
     </React.StrictMode>
   );
 }
+
+// Register service worker for image & asset caching in production
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch((err) => {
+      console.warn('ServiceWorker registration failed:', err);
+    });
+  });
+}

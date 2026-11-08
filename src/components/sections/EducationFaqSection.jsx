@@ -51,6 +51,8 @@ function EducationFaqSection() {
                     src={edu.logo}
                     alt={edu.institution}
                     className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-1.5 border border-neutral-300 dark:border-neutral-700 shadow-sm flex-shrink-0 object-contain"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="min-w-0">
                     <h3 className="font-serif text-lg font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
