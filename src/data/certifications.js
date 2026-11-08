@@ -47,4 +47,12 @@ export const certifications = [
     thumbnail: '/images/certificates/previews/introduction-to-cybersecurity-course.webp',
     fullImage: '/images/certificates/introduction-to-cybersecurity-course.webp',
   },
-]
+  {
+    id: 7,
+    title: 'E.M.P.O.W.E.R. Certificate of Appreciation',
+    issuer: 'DSWD Field Office 7',
+    issuedYear: 2026,
+    thumbnail: '/images/certificates/previews/dswd-slp-08-07-26.webp',
+    fullImage: '/images/certificates/dswd-slp-08-07-26.webp',
+  },
+];
