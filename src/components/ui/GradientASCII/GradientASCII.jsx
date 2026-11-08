@@ -1,5 +1,3 @@
-'use client';
-
 /**
  * WebGL-powered ASCII gradient shader canvas.
  * Generates continuous simplex gradient noise on the GPU, maps normalized pixel

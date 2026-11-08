@@ -136,8 +136,8 @@ When editing or extending code in this repository, **strictly adhere to these pr
 
 ### Rule 4: Monochromatic Editorial Design System
 - The UI follows a **Modern Editorial Monochromatic (Paper & Carbon)** design aesthetic:
-  - **Paper (Light)**: Canvas `#F8F8F7`, Card `#FFFFFF`, Subtle `#F0F0EE`, Border `#E4E4E7`.
-  - **Carbon (Dark)**: Canvas `#0C0C0D`, Card `#141416`, Subtle `#1C1C1F`, Border `#27272A`.
+  - **Paper (Light)**: Canvas `#F8F8F7`, Card `#FFFFFF`, Subtle `#F0F0EE`, Border `#E6E6E4`.
+  - **Carbon (Dark)**: Canvas `#0C0C0D`, Card `#141416`, Subtle `#1A1A1D`, Border `#232326`.
 - **Dark Mode is Default**: Configured via class `dark` on `<html>`. The theme is reactively managed by [`useTheme()`](file:///c:/Dev/portfolio/src/context/ThemeContext.jsx).
 - **DO NOT** introduce saturated rainbow accents, neon gradients, or generic templated UI styles.
 - **Typography hierarchy**:
@@ -201,10 +201,10 @@ When editing or extending code in this repository, **strictly adhere to these pr
 3. Open [`src/data/certifications.js`](file:///c:/Dev/portfolio/src/data/certifications.js) and append the credential:
    ```javascript
    {
-     id: 'new-credential',
+     id: 8,
      title: 'Certificate Name',
      issuer: 'Issuer Organization',
-     issuedYear: '2026',
+     issuedYear: 2026,
      thumbnail: '/images/certificates/previews/<slug>.webp',
      fullImage: '/images/certificates/<slug>.webp',
    }

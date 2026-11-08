@@ -3,7 +3,7 @@ import GradientASCII from '@/components/ui/GradientASCII';
 import { useTheme } from '@/context/ThemeContext';
 
 // Static monochromatic color ramps for ASCII canvas shading
-const DARK_PALETTE = ['#0C0C0D', '#141416', '#27272A', '#52525B', '#A1A1AA', '#E4E4E7'];
+const DARK_PALETTE = ['#0C0C0D', '#141416', '#232326', '#52525B', '#A1A1AA', '#E6E6E4'];
 const LIGHT_PALETTE = ['#F8F8F7', '#F0F0EE', '#D4D4D8', '#A1A1AA', '#52525B', '#18181B'];
 
 function BackgroundGradientASCII() {

@@ -1,5 +1,3 @@
-'use client';
-
 /**
  * Holographic 3D profile portrait card with pointer-reactive tilt physics,
  * ambient glare reflection, and noise grain shader overlays.
@@ -17,7 +15,7 @@ const THEMES = {
     '--pc-frame-edge': 'rgba(255, 255, 255, 0.08)',
     '--pc-frame-highlight': 'rgba(255, 255, 255, 0.07)',
     '--pc-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--pc-tile': 'linear-gradient(180deg, #1c1c1f 0%, #141416 100%)',
+    '--pc-tile': 'linear-gradient(180deg, #1a1a1d 0%, #141416 100%)',
     '--pc-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--pc-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--pc-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',

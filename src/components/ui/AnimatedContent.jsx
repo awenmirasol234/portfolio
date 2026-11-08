@@ -1,5 +1,3 @@
-'use client';
-
 /**
  * GSAP-powered entrance stagger and scroll trigger wrapper.
  * Coordinates entrance distance, direction, opacity, blur, and wipe animations

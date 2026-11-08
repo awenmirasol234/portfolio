@@ -19,6 +19,7 @@ function ProjectModal({ project, onClose }) {
             src={project.thumbnail}
             alt={project.title}
             className="w-full h-full object-cover"
+            loading="lazy"
             decoding="async"
           />
         </div>
