@@ -44,16 +44,6 @@ const THEMES = {
   }
 };
 
-export const PRESETS = {
-  stack: { cardDistance: 60, verticalDistance: 70, depth: 90, skewAmount: 6 },
-  flat: { cardDistance: 50, verticalDistance: 46, depth: 80, skewAmount: 0 },
-  tower: { cardDistance: 0, verticalDistance: 56, depth: 100, skewAmount: 0 },
-  fan: { cardDistance: 96, verticalDistance: 26, depth: 70, skewAmount: 10 },
-  calm: { speed: 0.6, bounce: 0, delay: 6000, hoverSpread: 0 }
-};
-
-const DEFAULT_ITEMS = [];
-
 const PERSPECTIVE = 900;
 const TAU = Math.PI * 2;
 const STEP = 1 / 240;
@@ -104,24 +94,6 @@ export const Card = forwardRef(({ customClass, className, children, ...rest }, r
 ));
 Card.displayName = 'Card';
 
-const ItemCard = ({ item }) => (
-  <Card>
-    <div className="card-swap-item">
-      {(item.icon || item.title) ? (
-        <div className="card-swap-head">
-          {item.icon ? <span className="card-swap-icon">{item.icon}</span> : null}
-          {item.title ? <span className="card-swap-title">{item.title}</span> : null}
-        </div>
-      ) : null}
-      {item.image ? (
-        <div className="card-swap-media">
-          <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} loading="lazy" decoding="async" />
-        </div>
-      ) : null}
-    </div>
-  </Card>
-);
-
 const toNumeric = (val, fallback = 0) => {
   if (typeof val === 'number') return isNaN(val) ? fallback : val;
   if (typeof val === 'string') {
@@ -134,8 +106,6 @@ const toNumeric = (val, fallback = 0) => {
 const CardSwap = forwardRef(
   (
     {
-      items,
-      preset,
       width = 460,
       height = 340,
       cardDistance: propCardDistance,
@@ -155,27 +125,23 @@ const CardSwap = forwardRef(
       dim = 0.5,
       cardRadius = 18,
       pad: propPad,
-      cardBg,
       intro = true,
       theme = 'dark',
-      onCardClick,
       onSelectActiveCard,
-      onSelect,
       onChange,
       className = '',
       children
     },
     ref
   ) => {
-    const presetConfig = (preset && PRESETS[preset]) || {};
-    const cardDistance = toNumeric(propCardDistance ?? presetConfig.cardDistance, 60);
-    const verticalDistance = toNumeric(propVerticalDistance ?? presetConfig.verticalDistance, 70);
-    const depth = toNumeric(propDepth ?? presetConfig.depth, 90);
-    const skewAmount = toNumeric(propSkewAmount ?? propSkew ?? presetConfig.skewAmount, 6);
-    const delay = toNumeric(propDelay ?? presetConfig.delay, 4000);
-    const speed = toNumeric(propSpeed ?? presetConfig.speed, 1);
-    const bounce = toNumeric(propBounce ?? presetConfig.bounce, 0.35);
-    const hoverSpread = toNumeric(propHoverSpread ?? presetConfig.hoverSpread, 0.12);
+    const cardDistance = toNumeric(propCardDistance, 60);
+    const verticalDistance = toNumeric(propVerticalDistance, 70);
+    const depth = toNumeric(propDepth, 90);
+    const skewAmount = toNumeric(propSkewAmount ?? propSkew, 6);
+    const delay = toNumeric(propDelay, 4000);
+    const speed = toNumeric(propSpeed, 1);
+    const bounce = toNumeric(propBounce, 0.35);
+    const hoverSpread = toNumeric(propHoverSpread, 0.12);
     const parsedVisibleCards = toNumeric(visibleCards, 4);
     const parsedParallax = toNumeric(parallax, 0.5);
     const parsedDim = toNumeric(dim, 0.5);
@@ -188,13 +154,7 @@ const CardSwap = forwardRef(
     const apiRef = useRef(null);
     const settingsRef = useRef(null);
 
-    const cards = useMemo(() => {
-      const custom = Children.toArray(children).filter(isValidElement);
-      if (custom.length) return custom;
-      return (items?.length ? items : DEFAULT_ITEMS).map((item, index) => (
-        <ItemCard key={`${item.title ?? 'card'}-${index}`} item={item} />
-      ));
-    }, [children, items]);
+    const cards = useMemo(() => Children.toArray(children).filter(isValidElement), [children]);
     const count = cards.length;
     const cardWidth = Math.max(40, Number(width) || 460);
     const cardHeight = Math.max(40, Number(height) || 340);
@@ -234,8 +194,7 @@ const CardSwap = forwardRef(
       hoverSpread: Math.max(0, hoverSpread),
       dim: clamp(parsedDim, 0, 1),
       bounds,
-      onCardClick,
-      onSelectActiveCard: onSelectActiveCard || onSelect,
+      onSelectActiveCard,
       onChange
     };
 
@@ -487,6 +446,7 @@ const CardSwap = forwardRef(
         const s = settingsRef.current;
         return (
           !s.autoplay ||
+          reduce ||
           count < 2 ||
           (s.pauseOnHover && state.overCard) ||
           state.drag ||
@@ -719,7 +679,6 @@ const CardSwap = forwardRef(
         if (!target || !root.contains(target)) return;
         const index = Number(target.getAttribute('data-swap-index'));
         const position = state.order.indexOf(index);
-        settingsRef.current.onCardClick?.(index);
         if (position === 0) {
           settingsRef.current.onSelectActiveCard?.(index);
         } else if (position > 0) {
@@ -818,7 +777,6 @@ const CardSwap = forwardRef(
 
     const rootStyle = {
       ...(THEMES[theme] ?? THEMES.dark),
-      ...(cardBg ? { '--swap-tile': cardBg } : {}),
       '--swap-w': `${cardWidth}px`,
       '--swap-h': `${cardHeight}px`,
       '--swap-ox': `${bounds.originX}px`,

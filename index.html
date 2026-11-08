@@ -6,6 +6,11 @@
   <title>Al Duane Mirasol — Full-Stack Developer</title>
   <meta name="description" content="Full-Stack Developer building practical web and mobile tools that simply get work done. Based in Cebu, Philippines." />
   <meta name="author" content="Al Duane Mirasol" />
+  <!-- Open Graph values mirror src/data/bio.js -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Al Duane Mirasol — Full-Stack Developer" />
+  <meta property="og:description" content="Full-Stack Developer building practical web and mobile tools that simply get work done. Based in Cebu, Philippines." />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <!-- Google Fonts: Fraunces, Instrument Sans, JetBrains Mono -->
@@ -18,7 +23,12 @@
   <!-- Theme check script to prevent FOUC (Default: Dark Mode) -->
   <script>
     (function() {
-      const stored = localStorage.getItem('theme');
+      var stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch (error) {
+        stored = null;
+      }
       if (stored === 'light') {
         document.documentElement.classList.remove('dark');
       } else {

@@ -1,3 +1,5 @@
+import { bio } from './bio';
+
 export const faqs = [
   {
     id: 'free-session',
@@ -15,6 +17,6 @@ export const faqs = [
     id: 'contact',
     question: 'How can I book a session or get in touch?',
     answer:
-      'Email me directly at alduanecuevasmirasol@gmail.com with a short summary of what you are dealing with, or connect via socials. The goal isn’t to work harder; it’s to build systems that work for you.',
+      `Email me directly at ${bio.email} with a short summary of what you are dealing with, or connect via socials. The goal isn’t to work harder; it’s to build systems that work for you.`,
   },
 ];

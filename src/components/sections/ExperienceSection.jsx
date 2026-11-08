@@ -6,7 +6,7 @@ function ExperienceSection() {
   return (
     <section id="experience" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+        <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
           Track Record
         </span>
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
@@ -25,13 +25,13 @@ function ExperienceSection() {
         {experience.map((exp) => (
           <div key={exp.id} className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
             <div className="md:col-span-4 space-y-1">
-              <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+              <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">
                 {exp.startDate} — {exp.current ? 'Present' : exp.endDate}
               </span>
               <h3 className="font-serif text-xl font-normal text-neutral-900 dark:text-neutral-100">
                 {exp.company}
               </h3>
-              <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs font-mono text-neutral-600 dark:text-neutral-400">
                 {exp.location} • <span className="capitalize">{exp.locationType}</span>
               </p>
             </div>

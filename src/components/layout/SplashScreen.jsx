@@ -127,7 +127,7 @@ export default function SplashScreen({ onReveal, onComplete }) {
         ref={contentRef}
         className="flex flex-col items-center text-center space-y-4 max-w-xl w-full"
       >
-        <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 dark:text-neutral-400">
+        <div className="flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400">
           <span className="text-emerald-500 font-bold">&gt;</span>
           <span>adm.dev --init</span>
         </div>
@@ -139,7 +139,7 @@ export default function SplashScreen({ onReveal, onComplete }) {
           {getDecryptedText(0)}
         </h1>
 
-        <div className="flex items-center gap-3 text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-2">
+        <div className="flex items-center gap-3 text-xs font-mono text-neutral-600 dark:text-neutral-400 mt-2">
           <span ref={progressNumRef} className="tabular-nums">[000%]</span>
           <div className="w-28 sm:w-40 h-[1.5px] bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
             <div
@@ -150,7 +150,7 @@ export default function SplashScreen({ onReveal, onComplete }) {
           </div>
           <span
             ref={statusLabelRef}
-            className="text-neutral-500 dark:text-neutral-400"
+            className="text-neutral-600 dark:text-neutral-400"
           >
             DECRYPTING
           </span>

@@ -6,11 +6,11 @@ export const projects = [
     featured: true,
     title: 'Stockwise',
     description:
-      'Offline-first Flutter POS inventory system barcode scanning, multi-unit pricing, sales returns, credit tracking, expense logging, thermal receipt printing.',
+      'Offline-first Flutter POS and inventory system with barcode scanning, multi-unit pricing, sales returns, credit tracking, expense logging, and thermal receipt printing.',
     highlights: [
-      'Works fully offline SQLite; sync-ready via Firebase',
-      'Barcode scanning, multi-unit pricing, stock rollback',
-      'Credit instalments, cash sessions, ESC/POS printing',
+      'Works fully offline on SQLite; sync-ready via Firebase',
+      'Barcode scanning, multi-unit pricing, and stock rollback',
+      'Credit instalments, cash sessions, and ESC/POS printing',
     ],
     role: 'Full-Stack Developer',
     type: 'mobile',
@@ -26,10 +26,10 @@ export const projects = [
     featured: true,
     title: 'E.M.P.O.W.E.R',
     description:
-      'Mobile bookkeeping app DSWD-SLP beneficiaries: sales, expenses, inventory, payables, automated PDF reports on local SQLite database.',
+      'Mobile bookkeeping app for DSWD-SLP beneficiaries, covering sales, expenses, inventory, payables, and automated PDF reports on a local SQLite database.',
     highlights: [
-      'Shipped DSWD Field Office 7 beneficiaries',
-      'Offline-first architecture low-connectivity areas',
+      'Shipped to DSWD Field Office 7 beneficiaries',
+      'Offline-first architecture for low-connectivity areas',
       'Trained staff and users on adoption',
     ],
     role: 'Project Manager & Full-Stack Developer',
@@ -66,10 +66,10 @@ export const projects = [
     featured: false,
     title: 'IoT Climate Dashboard',
     description:
-      'Environmental monitoring dashboard IoT sensor data animated gauges, trends, comfort analytics.',
+      'Environmental monitoring dashboard with IoT sensor data, animated gauges, trend detection, and comfort analytics.',
     highlights: [
-      'Live Firebase RTDB updates ESP32 sensors',
-      'Trend detection comfort analytics',
+      'Live Firebase RTDB updates from ESP32 sensors',
+      'Trend detection with comfort analytics',
     ],
     role: 'Full-Stack Developer',
     type: 'iot',
@@ -85,10 +85,10 @@ export const projects = [
     featured: false,
     title: 'CryptoCompare',
     description:
-      'Cryptocurrency monitor AI-assisted forecasts historical trend analysis major coins.',
+      'Cryptocurrency monitor with AI-assisted forecasts and historical trend analysis for major coins.',
     highlights: [
       'ARIMA-based price predictions',
-      'Live data 7 major cryptocurrencies',
+      'Live data for 7 major cryptocurrencies',
     ],
     role: 'Developer',
     type: 'ml',

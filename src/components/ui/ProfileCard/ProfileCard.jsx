@@ -97,22 +97,20 @@ const ProfileCard = ({
   enableTilt = true,
   tiltStrength = 12,
   parallax = 8,
-  enableMobileTilt = false,
-  mobileTiltSensitivity = 5,
   intro = true,
   className = ''
 }) => {
   const rootRef = useRef(null);
   const engineRef = useRef(null);
-  const settings = { enableTilt, tiltStrength, parallax, mobileTiltSensitivity, intro };
+  const settings = { enableTilt, tiltStrength, parallax, intro };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root) return undefined;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const size = { width: root.offsetWidth, height: root.offsetHeight };
     const x = { p: 0, v: 0, target: 0 };
     const y = { p: 0, v: 0, target: 0 };
@@ -259,41 +257,6 @@ const ProfileCard = ({
   useEffect(() => {
     engineRef.current?.write();
   }, [enableTilt, tiltStrength, parallax]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || !enableMobileTilt) return;
-
-    let listening = false;
-    const onOrientation = event => {
-      if (event.beta == null || event.gamma == null) return;
-      const sensitivity = settingsRef.current.mobileTiltSensitivity;
-      engineRef.current?.aim((event.gamma * sensitivity) / 150, ((event.beta - 20) * sensitivity) / 150);
-    };
-    const listen = () => {
-      if (listening) return;
-      listening = true;
-      window.addEventListener('deviceorientation', onOrientation);
-    };
-    const onClick = () => {
-      const Motion = window.DeviceOrientationEvent;
-      if (Motion && typeof Motion.requestPermission === 'function') {
-        Motion.requestPermission()
-          .then(state => {
-            if (state === 'granted') listen();
-          })
-          .catch(() => {});
-      } else {
-        listen();
-      }
-    };
-
-    root.addEventListener('click', onClick);
-    return () => {
-      root.removeEventListener('click', onClick);
-      window.removeEventListener('deviceorientation', onOrientation);
-    };
-  }, [enableMobileTilt]);
 
   const palette = theme === 'light' ? 'light' : 'dark';
   const foil = backdropColor ? ((isDark(backdropColor) ?? palette === 'dark') ? 'dark' : 'light') : palette;

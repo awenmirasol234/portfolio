@@ -550,6 +550,7 @@ const GradientASCII = ({
     let grainClock = 0;
     let raf = 0;
     let last = 0;
+    let lastDraw = 0;
     let visible = true;
     let disposed = false;
 
@@ -748,7 +749,11 @@ const GradientASCII = ({
         frameSeed = (frameSeed + 1) % 97;
       }
       updateInput(dt);
-      draw();
+      // 30 fps is plenty for an ambient backdrop and halves GPU time
+      if (now - lastDraw >= 33) {
+        lastDraw = now;
+        draw();
+      }
       const busy = !reduce || introClock < 1 || clicks.length > 0 || trail.length > 0;
       if (busy) raf = requestAnimationFrame(frame);
       else last = 0;

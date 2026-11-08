@@ -21,7 +21,7 @@ function EducationFaqSection() {
         className="lg:col-span-5 space-y-6"
       >
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+          <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             Academic
           </span>
           <h2 className="font-serif text-2xl md:text-3xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
@@ -57,7 +57,7 @@ function EducationFaqSection() {
                     <h3 className="font-serif text-lg font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
                       {edu.institution}
                     </h3>
-                    <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-0.5">
+                    <p className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mt-0.5">
                       {edu.location}
                     </p>
                   </div>
@@ -89,7 +89,7 @@ function EducationFaqSection() {
         className="lg:col-span-7 space-y-6"
       >
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+          <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             Queries
           </span>
           <h2 className="font-serif text-2xl md:text-3xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">

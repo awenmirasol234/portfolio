@@ -21,14 +21,14 @@ function SkillsSection() {
     <section id="skills" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+          <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             Skills
           </span>
           <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
             Tech Stack & Tools
           </h2>
         </div>
-        <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+        <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">
           {TOTAL_SKILLS_COUNT} TECHNOLOGIES & TOOLS
         </span>
       </div>
@@ -45,7 +45,7 @@ function SkillsSection() {
         <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 01 / APPLICATION & CORE
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper-subtle dark:bg-carbon-subtle text-neutral-600 dark:text-neutral-300 border border-paper-border dark:border-carbon-border">
@@ -55,14 +55,14 @@ function SkillsSection() {
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100 mt-2">
               Core Stacks & Frameworks
             </h3>
-            <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1">
+            <p className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mt-1">
               Frontend architecture, mobile runtimes, and system languages.
             </p>
           </div>
 
           <div className="mt-6 space-y-5">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block mb-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-500 block mb-2">
                 Languages
               </span>
               <div className="flex flex-wrap gap-2 sm:gap-2.5">
@@ -73,7 +73,7 @@ function SkillsSection() {
             </div>
 
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block mb-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-500 block mb-2">
                 Frameworks
               </span>
               <div className="flex flex-wrap gap-2 sm:gap-2.5">
@@ -89,7 +89,7 @@ function SkillsSection() {
         <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 02 / DATA & APIS
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper-subtle dark:bg-carbon-subtle text-neutral-600 dark:text-neutral-300 border border-paper-border dark:border-carbon-border">
@@ -99,13 +99,13 @@ function SkillsSection() {
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100 mt-2">
               Data & APIs
             </h3>
-            <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1">
+            <p className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mt-1">
               Relational databases, real-time sync, and REST interfaces.
             </p>
           </div>
 
           <div className="mt-6">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block mb-2">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-500 block mb-2">
               Databases & Services
             </span>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
@@ -120,7 +120,7 @@ function SkillsSection() {
         <div className="lg:col-span-6 p-6 sm:p-8 rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 03 / INFRASTRUCTURE
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper-subtle dark:bg-carbon-subtle text-neutral-600 dark:text-neutral-300 border border-paper-border dark:border-carbon-border">
@@ -130,13 +130,13 @@ function SkillsSection() {
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100 mt-2">
               DevOps & Cloud
             </h3>
-            <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1">
+            <p className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mt-1">
               Containerization, Linux systems, and automated CI/CD pipelines.
             </p>
           </div>
 
           <div className="mt-6">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block mb-2">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-500 block mb-2">
               Systems & Platforms
             </span>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
@@ -151,7 +151,7 @@ function SkillsSection() {
         <div className="lg:col-span-6 p-6 sm:p-8 rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors shadow-sm">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                 04 / WORKFLOW
               </span>
               <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-paper-subtle dark:bg-carbon-subtle text-neutral-600 dark:text-neutral-300 border border-paper-border dark:border-carbon-border">
@@ -161,13 +161,13 @@ function SkillsSection() {
             <h3 className="font-serif text-xl sm:text-2xl font-normal text-neutral-900 dark:text-neutral-100 mt-2">
               Developer Toolchain
             </h3>
-            <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400 mt-1">
+            <p className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mt-1">
               Version control, API debugging, visual prototyping, and modern IDEs.
             </p>
           </div>
 
           <div className="mt-6">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block mb-2">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-500 block mb-2">
               Tools & Environment
             </span>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">

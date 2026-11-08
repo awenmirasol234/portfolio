@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "certs:sync": "node scripts/sync-cert-previews.js"
+    "certs:sync": "node scripts/sync-cert-previews.js",
+    "test": "node --test scripts/cert-preview-policy.test.js"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",

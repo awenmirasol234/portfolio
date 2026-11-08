@@ -10,7 +10,7 @@ A modern, high-performance developer portfolio built with **React 19**, **Vite 6
 ## Key Highlights
 
 - **Single-Root React 19 Architecture**: Modular component hierarchy with zero micro-island overhead and unified state orchestration.
-- **Paper & Carbon Editorial Theme**: Monochromatic light (`Paper: #F8F8F7 / #FFFFFF`) and dark (`Carbon: #0C0C0D / #141416`) theme modes managed via reactive `useTheme()` hook with local storage persistence and system preference detection.
+- **Paper & Carbon Editorial Theme**: Monochromatic light (`Paper: #F8F8F7 / #FFFFFF`) and dark (`Carbon: #0C0C0D / #141416`) theme modes managed via reactive `useTheme()` hook with local storage persistence and dark mode as default.
 - **Curated Bento Skills Matrix**: 4 domain panels (Core Stacks & Frameworks, Data & APIs, DevOps & Cloud, Developer Toolchain) featuring 27 technologies with micro-elevation and icon scaling.
 - **Outcome-Focused Inquiries**: Free Systems Session contact flow designed to turn client bottlenecks into automated software systems (*No Fluff. No Noise. Just Efficiency.*).
 - **Interactive Visual Primitives**:
@@ -53,8 +53,7 @@ portfolio/
 │   ├── main.jsx                # Single React root entry point with ThemeProvider
 │   ├── App.jsx                 # Top-level orchestrator & section spacing
 │   ├── context/
-│   │   ├── ThemeContext.jsx    # Unified reactive theme context & useTheme hook
-│   │   └── index.js            # Context barrel export
+│   │   └── ThemeContext.jsx    # Unified reactive theme context & useTheme hook
 │   ├── data/                   # Content definitions as pure ES modules
 │   │   ├── bio.js              # Personal profile, slogan, social links
 │   │   ├── certifications.js   # Credentials, issuers, and preview assets
@@ -63,34 +62,28 @@ portfolio/
 │   │   ├── faqs.js             # Free Systems Session and consulting FAQs
 │   │   ├── navigation.js       # Synced sectionIds, nav items, anchor links
 │   │   ├── projects.js         # Showcase project cards, tags, and metrics
-│   │   ├── skills.js           # 27 categorized technologies and SVG paths
-│   │   └── index.js            # Central data barrel export
+│   │   └── skills.js           # 27 categorized technologies and SVG paths
 │   ├── hooks/
 │   │   ├── useActiveSection.js # ScrollSpy active section detection
-│   │   ├── useScrollLock.js    # Body scroll lock hook for modal dialogs
-│   │   └── index.js            # Hooks barrel export
+│   │   └── useScrollLock.js    # Body scroll lock hook for modal dialogs
 │   ├── lib/
-│   │   └── utils.js            # Class name merger helper (cn)
+│   │   └── imageCache.js       # Preloads high-res images for modals
 │   ├── components/
 │   │   ├── layout/             # Application shell & ambient layers
 │   │   │   ├── BackgroundGradientASCII.jsx # Ambient WebGL ASCII canvas background
 │   │   │   ├── Footer.jsx
 │   │   │   ├── Navbar.jsx      # Floating pill header dock
-│   │   │   ├── SplashScreen.jsx # Editorial terminal boot & curtain reveal
-│   │   │   └── index.js        # Layout components barrel export
-│   │   ├── modals/             # Portal overlays & domain dialogs
-│   │   │   ├── CertModal.jsx   # Domain certificate lightbox modal
-│   │   │   ├── ProjectModal.jsx # Domain technical project modal
-│   │   │   └── index.js        # Modals barrel export
+│   │   │   └── SplashScreen.jsx # Editorial terminal boot & curtain reveal
 │   │   ├── sections/           # Semantic page flow content sections
 │   │   │   ├── AboutSection.jsx
 │   │   │   ├── CertificationsSection.jsx
+│   │   │   ├── CertModal.jsx   # Domain certificate lightbox modal
 │   │   │   ├── EducationFaqSection.jsx
 │   │   │   ├── ExperienceSection.jsx
 │   │   │   ├── HeroSection.jsx
+│   │   │   ├── ProjectModal.jsx # Domain technical project modal
 │   │   │   ├── ProjectsSection.jsx
-│   │   │   ├── SkillsSection.jsx
-│   │   │   └── index.js        # Sections barrel export
+│   │   │   └── SkillsSection.jsx
 │   │   └── ui/                 # Reusable UI primitives (aligned with components.json)
 │   │       ├── AnimatedContent.jsx
 │   │       ├── Icons.jsx       # Monochromatic SVG icons
@@ -99,8 +92,7 @@ portfolio/
 │   │       ├── CardSwap/
 │   │       ├── GradientASCII/
 │   │       ├── ProfileCard/
-│   │       ├── ScrollStack/
-│   │       └── index.js        # UI primitives barrel export
+│   │       └── ScrollStack/
 │   └── styles/
 │       └── main.css            # Tailwind directives and utility classes
 ├── components.json             # React Bits registry configuration

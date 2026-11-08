@@ -122,7 +122,7 @@ Preview Asset: `public/images/certificates/previews/<cert-name>.webp`
 
 ### Steps:
 1. Save the full-resolution certificate image (e.g. `1600x1200` WebP) into `public/images/certificates/`.
-2. Generate a compressed thumbnail (e.g. `400x300` WebP, ~20–40 KB) and save it to `public/images/certificates/previews/`.
+2. Run `npm run certs:sync` to generate the 0.5x preview in `public/images/certificates/previews/`.
 3. Add the object to `src/data/certifications.js`.
 4. The grid automatically renders the preview, and clicking it triggers the smooth lightbox modal with the high-resolution image.
 
@@ -148,7 +148,7 @@ Icon Path: `public/icons/<tech-name>.svg`
 1. Download a clean monochrome/brand SVG icon (from [Simple Icons](https://simpleicons.org) or official docs).
 2. Place it into `public/icons/<tech-name>.svg`.
 3. Add the `{ name, icon }` object to the matching category array in `src/data/skills.js`.
-4. **New Category**: You can also add a completely new category block—the UI dynamically maps over all categories!
+4. **New Category**: `SkillsSection` renders four fixed cards: `Languages`, `Frameworks`, `Data & APIs`, `DevOps`, and `Tools`. A new category needs its own card in `src/components/sections/SkillsSection.jsx`.
 
 ---
 

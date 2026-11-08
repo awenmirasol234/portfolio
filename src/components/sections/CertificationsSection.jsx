@@ -62,10 +62,6 @@ function CertificationsSection() {
 
   const handleCardChange = useCallback((newIndex) => {
     setActiveIndex(newIndex);
-    const cert = certifications[newIndex];
-    if (cert?.fullImage) {
-      preloadImage(cert.fullImage);
-    }
   }, []);
 
   const handleSelectActiveCard = useCallback((index) => {
@@ -97,7 +93,7 @@ function CertificationsSection() {
   return (
     <section id="certifications" className="space-y-4 sm:space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-3 sm:pb-4 border-b border-paper-border dark:border-carbon-border">
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+        <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
           Validation
         </span>
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
@@ -144,7 +140,7 @@ function CertificationsSection() {
               <p className="font-serif text-sm font-normal text-neutral-900 dark:text-neutral-100 truncate">
                 {activeCert?.title}
               </p>
-              <p className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400 truncate">
+              <p className="text-[11px] font-mono text-neutral-600 dark:text-neutral-400 truncate">
                 {activeCert?.issuer} ({activeCert?.issuedYear})
               </p>
             </div>

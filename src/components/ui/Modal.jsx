@@ -1,4 +1,4 @@
-import React, { useEffect, memo } from 'react';
+import React, { useEffect, useRef, memo } from 'react';
 import { createPortal } from 'react-dom';
 import { CloseIcon } from './Icons';
 import { useScrollLock } from '@/hooks/useScrollLock';
@@ -19,18 +19,55 @@ function Modal({
   containerClassName = '',
 }) {
   useScrollLock(isOpen);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return undefined;
+
+    const previousFocus = document.activeElement;
+    const appRoot = document.getElementById('app');
+    appRoot?.setAttribute('inert', '');
+
+    const getFocusable = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      );
+
+    (getFocusable()[0] ?? dialogRef.current)?.focus();
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onClose?.();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        e.preventDefault();
+        dialogRef.current?.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      appRoot?.removeAttribute('inert');
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -41,12 +78,17 @@ function Modal({
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300"
-        onClick={onClose}
+        aria-hidden="true"
       />
 
       {/* Center Container with scroll for larger dialogs */}
-      <div className="fixed inset-0 z-10 overflow-y-auto flex items-center justify-center p-4 sm:p-6 md:p-10">
+      <div
+        className="fixed inset-0 z-10 overflow-y-auto flex items-center justify-center p-4 sm:p-6 md:p-10"
+        onClick={onClose}
+      >
         <div
+          ref={dialogRef}
+          tabIndex={-1}
           className={`relative w-full ${maxWidth} bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl transition-[transform,opacity] duration-200 ease-out ${containerClassName}`}
           onClick={(e) => e.stopPropagation()}
         >

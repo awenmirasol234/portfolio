@@ -21,6 +21,9 @@ npm run preview
 # Automatically sync 0.5x WebP thumbnail previews for new or updated certificates
 # (Runs headless Chrome/Edge CDP canvas downscaling script in scripts/sync-cert-previews.js)
 npm run certs:sync
+
+# Run the node test for certificate preview rules
+npm test
 ```
 
 ### Git Commit Convention
@@ -74,8 +77,7 @@ portfolio/
 │   │   ├── useActiveSection.js # ScrollSpy tracking active section based on reading offset
 │   │   └── useScrollLock.js    # Reference-counted body scroll lock for overlays/modals
 │   ├── lib/
-│   │   ├── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
-│   │   └── utils.js            # Class name merger (cn)
+│   │   └── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
 │   ├── components/
 │   │   ├── layout/             # Shell components (Navbar, Footer, SplashScreen, BackgroundGradientASCII)
 │   │   ├── sections/           # Semantic page flow content sections
@@ -100,7 +102,9 @@ portfolio/
 │   └── styles/
 │       └── main.css            # Tailwind directives, theme resets, scrollbar styling
 └── scripts/
-    └── sync-cert-previews.js   # Headless Chrome/Edge CDP canvas downscaling script
+    ├── cert-preview-policy.js       # Preview freshness and orphan cleanup rules
+    ├── cert-preview-policy.test.js  # Node test for the preview rules
+    └── sync-cert-previews.js        # Headless Chrome/Edge CDP canvas downscaling script
 ```
 
 ---

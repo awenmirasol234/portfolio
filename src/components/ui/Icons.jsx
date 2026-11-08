@@ -26,14 +26,6 @@ export function ArrowUpRightIcon({ className = 'w-3.5 h-3.5 inline-block ml-1 tr
   );
 }
 
-export function CheckIcon({ className = 'w-3.5 h-3.5' }) {
-  return (
-    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-    </svg>
-  );
-}
-
 export function CloseIcon({ className = 'w-5 h-5' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -4,8 +4,8 @@ import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
 
 // Static build and year timestamps computed once at module load
 const CURRENT_YEAR = new Date().getFullYear();
-const DEPLOY_TIME_PHT = import.meta.env.VITE_DEPLOY_TIME_PHT || 'Nov 7, 2026, 7:34 PM PHT';
-const DEPLOY_TIME_ISO = import.meta.env.VITE_DEPLOY_TIME_ISO || new Date().toISOString();
+const DEPLOY_TIME_PHT = import.meta.env.VITE_DEPLOY_TIME_PHT || '';
+const DEPLOY_TIME_ISO = import.meta.env.VITE_DEPLOY_TIME_ISO || '';
 
 function Footer() {
   const xLink = bio.social.x;
@@ -14,7 +14,7 @@ function Footer() {
     <footer id="contact" className="pt-20 md:pt-28 pb-16 md:pb-24 border-t border-paper-border dark:border-carbon-border space-y-12 scroll-mt-28 md:scroll-mt-32">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-7 lg:col-span-8 space-y-5">
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+          <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             Inquiries · Free Systems Session
           </span>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-neutral-900 dark:text-neutral-50 tracking-tight">
@@ -22,7 +22,7 @@ function Footer() {
           </h2>
 
           <div className="space-y-3 pt-1 max-w-xl">
-            <p className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400 font-semibold">
+            <p className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400 font-semibold">
               No Fluff. No Noise. Just Efficiency.
             </p>
             <blockquote className="font-serif text-lg sm:text-xl italic text-neutral-800 dark:text-neutral-200 border-l-2 border-neutral-400 dark:border-neutral-600 pl-4 py-0.5 leading-snug">
@@ -80,14 +80,16 @@ function Footer() {
             </a>
           </div>
 
-          <div className="text-xs font-mono text-neutral-500 dark:text-neutral-400 text-left md:text-right space-y-1">
+          <div className="text-xs font-mono text-neutral-600 dark:text-neutral-400 text-left md:text-right space-y-1">
             <p>© {CURRENT_YEAR} {bio.name}. All rights reserved.</p>
-            <p className="text-[11px] text-neutral-400 dark:text-neutral-500 tracking-tight">
-              Last updated{' '}
-              <time dateTime={DEPLOY_TIME_ISO} title={`Production deployment: ${DEPLOY_TIME_ISO}`}>
-                {DEPLOY_TIME_PHT}
-              </time>
-            </p>
+            {DEPLOY_TIME_PHT ? (
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-500 tracking-tight">
+                Last updated{' '}
+                <time dateTime={DEPLOY_TIME_ISO} title={`Production deployment: ${DEPLOY_TIME_ISO}`}>
+                  {DEPLOY_TIME_PHT}
+                </time>
+              </p>
+            ) : null}
           </div>
         </div>
       </div>

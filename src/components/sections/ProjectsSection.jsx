@@ -28,7 +28,7 @@ function ProjectsSection() {
   return (
     <section id="projects" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+        <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
           Catalogue / Index
         </span>
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
@@ -80,9 +80,9 @@ function ProjectsSection() {
                             <span className="text-neutral-400 select-none">•</span>
                           </>
                         ) : null}
-                        <span className="text-neutral-500 dark:text-neutral-400 uppercase">{project.type}</span>
+                        <span className="text-neutral-600 dark:text-neutral-400 uppercase">{project.type}</span>
                         <span className="text-neutral-400 select-none">•</span>
-                        <span className="text-neutral-500 dark:text-neutral-400">{project.year}</span>
+                        <span className="text-neutral-600 dark:text-neutral-400">{project.year}</span>
                       </div>
 
                       <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 group-hover:underline underline-offset-4 decoration-1">

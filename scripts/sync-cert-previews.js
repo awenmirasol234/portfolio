@@ -9,10 +9,10 @@ import fs from 'fs';
 import path from 'path';
 import http from 'http';
 import os from 'os';
+import { SUPPORTED_EXTS, previewFileName, needsPreview, removeOrphanPreviews } from './cert-preview-policy.js';
 
 const CERT_DIR = path.resolve('public/images/certificates');
 const PREVIEWS_DIR = path.resolve('public/images/certificates/previews');
-const SUPPORTED_EXTS = ['.webp', '.png', '.jpg', '.jpeg'];
 
 function findBrowser() {
   if (process.env.CHROME_BIN && fs.existsSync(process.env.CHROME_BIN)) {
@@ -106,6 +106,11 @@ async function main() {
     .filter((entry) => entry.isFile() && SUPPORTED_EXTS.includes(path.extname(entry.name).toLowerCase()))
     .map((entry) => entry.name);
 
+  const removedPreviews = removeOrphanPreviews(PREVIEWS_DIR, certFiles);
+  if (removedPreviews.length > 0) {
+    console.log(`Removed ${removedPreviews.length} orphan preview(s): ${removedPreviews.join(', ')}`);
+  }
+
   if (certFiles.length === 0) {
     console.log('No certificate images found in public/images/certificates/');
     return;
@@ -113,19 +118,16 @@ async function main() {
 
   // Identify files that need preview generation
   const toProcess = [];
-  const upToDate = [];
 
   for (const file of certFiles) {
     const srcPath = path.join(CERT_DIR, file);
-    // Target preview filename is always .webp
-    const outFileName = path.extname(file).toLowerCase() === '.webp' ? file : `${path.parse(file).name}.webp`;
+    const outFileName = previewFileName(file);
     const destPath = path.join(PREVIEWS_DIR, outFileName);
 
     if (fs.existsSync(destPath)) {
       const srcStat = fs.statSync(srcPath);
       const destStat = fs.statSync(destPath);
-      if (destStat.mtimeMs >= srcStat.mtimeMs) {
-        upToDate.push(file);
+      if (!needsPreview(srcStat.mtimeMs, destStat.mtimeMs)) {
         continue;
       }
     }

@@ -23,7 +23,7 @@ function AboutSection() {
   return (
     <section id="about" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+        <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
           Profile
         </span>
         <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
@@ -52,7 +52,6 @@ function AboutSection() {
                 enableTilt={true}
                 intro={true}
                 showUserInfo={true}
-                enableMobileTilt={false}
                 theme={theme}
                 className="mx-auto md:mx-0"
                 onContactClick={handleContactClick}
@@ -63,7 +62,7 @@ function AboutSection() {
 
         <div className="md:col-span-7 lg:col-span-7 space-y-6">
           <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-500">
               Background & Approach
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
@@ -77,13 +76,13 @@ function AboutSection() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-paper-border dark:border-carbon-border text-xs font-mono">
             <div className="p-4 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border space-y-1">
-              <span className="text-neutral-400 uppercase">Focus Areas</span>
+              <span className="text-neutral-600 uppercase">Focus Areas</span>
               <p className="font-medium text-neutral-800 dark:text-neutral-200">
                 Mobile Apps, Full-Stack APIs & DevOps
               </p>
             </div>
             <div className="p-4 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border space-y-1">
-              <span className="text-neutral-400 uppercase">Education</span>
+              <span className="text-neutral-600 uppercase">Education</span>
               <p className="font-medium text-neutral-800 dark:text-neutral-200">
                 BS in Information Technology (CTU)
               </p>
