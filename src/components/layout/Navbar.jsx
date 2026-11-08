@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { bio } from '@/data/bio';
 import { navItems, sectionIds } from '@/data/navigation';
-import { useActiveSection } from '@/hooks/useActiveSection';
+import { useActiveSection, getSectionHeadingTop } from '@/hooks/useActiveSection';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { useTheme } from '@/context/ThemeContext';
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon, ArrowUpRightIcon } from '@/components/ui/Icons';
@@ -10,28 +10,42 @@ function Navbar() {
   const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navDockRef = useRef(null);
-  const activeSection = useActiveSection(sectionIds, 16);
+  const { activeSection, setProgrammaticTarget } = useActiveSection(sectionIds, 16);
 
-  const handleNavigation = useCallback((event, href) => {
-    event.preventDefault();
+  const handleNavigation = useCallback(
+    (event, href) => {
+      event.preventDefault();
 
-    const target = document.getElementById(href.slice(1));
-    if (!target) return;
+      if (!href || href === '#') {
+        setProgrammaticTarget('', 0);
+        window.history.pushState(null, '', window.location.pathname + window.location.search);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setMobileMenuOpen(false);
+        return;
+      }
 
-    const navDock = navDockRef.current;
-    let headerOffset = 88;
-    if (navDock) {
-      headerOffset = navDock.getBoundingClientRect().bottom + 16;
-    }
+      const targetId = href.slice(1);
+      const target = document.getElementById(targetId);
+      if (!target) return;
 
-    const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset;
-    const maxScrollTop = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollTop = Math.max(0, Math.min(targetTop, maxScrollTop));
+      const navDock = navDockRef.current;
+      let headerOffset = 88;
+      if (navDock) {
+        headerOffset = navDock.getBoundingClientRect().bottom + 16;
+      }
 
-    window.history.pushState(null, '', href);
-    window.scrollTo({ top: scrollTop, behavior: 'smooth' });
-    setMobileMenuOpen(false);
-  }, []);
+      const headingTop = getSectionHeadingTop(target);
+      const targetTop = headingTop + window.scrollY - headerOffset;
+      const maxScrollTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollTop = Math.round(Math.max(0, Math.min(targetTop, maxScrollTop)));
+
+      setProgrammaticTarget(targetId, scrollTop);
+      window.history.pushState(null, '', href);
+      window.scrollTo({ top: scrollTop, behavior: 'smooth' });
+      setMobileMenuOpen(false);
+    },
+    [setProgrammaticTarget]
+  );
 
   // Lock background scroll when mobile menu is open
   useScrollLock(mobileMenuOpen);
@@ -73,6 +87,7 @@ function Navbar() {
           {/* Brand / Logo */}
           <a
             href="#"
+            onClick={(event) => handleNavigation(event, '#')}
             className="flex items-center gap-2 pl-2 sm:pl-3 pr-2 py-1 rounded-full hover:bg-neutral-200/40 dark:hover:bg-neutral-800/40 transition-colors group"
           >
             <span className="font-serif text-sm sm:text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:opacity-80 transition-opacity whitespace-nowrap">

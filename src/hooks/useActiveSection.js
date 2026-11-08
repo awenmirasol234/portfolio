@@ -1,18 +1,49 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 // Hoist empty array to prevent new reference creation when default argument is used (rerender-memo-with-default-value)
 const DEFAULT_SECTION_IDS = [];
 
 /**
- * Tracks which section is currently active based on viewport scroll position.
- * Uses native IntersectionObserver off the main thread to eliminate per-tick synchronous layout reflows.
+ * Returns the viewport Y coordinate of a section's visible heading content,
+ * accounting for any top padding (such as top border spacing on #education and #contact).
  *
- * @param {string[]} sectionIds - Array of section element IDs to observe.
- * @param {number} topOffset - Extra offset in pixels below the navigation dock.
- * @returns {string} - The ID of the currently active section.
+ * @param {HTMLElement} el
+ * @returns {number}
+ */
+export function getSectionHeadingTop(el) {
+  const rect = el.getBoundingClientRect();
+  const paddingTop = parseFloat(window.getComputedStyle(el).paddingTop) || 0;
+  return rect.top + paddingTop;
+}
+
+/**
+ * Tracks which section is currently active based on viewport scroll position
+ * and keeps the navigation header synchronized with visible section titles.
+ *
+ * @param {string[]} sectionIds - Array of section element IDs in DOM order.
+ * @param {number} topOffset - Minimum offset in pixels below the navigation dock.
+ * @returns {{ activeSection: string, setProgrammaticTarget: (id: string, targetScrollY?: number) => void }}
  */
 export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 16) {
   const [activeSection, setActiveSection] = useState('');
+  const lockRef = useRef(null);
+  const lockTimerRef = useRef(null);
+
+  const setProgrammaticTarget = useCallback((id, targetScrollY = null) => {
+    lockRef.current = {
+      id,
+      targetScrollY,
+      inFlight: true,
+    };
+    setActiveSection((prev) => (prev === id ? prev : id));
+
+    if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+    lockTimerRef.current = setTimeout(() => {
+      if (lockRef.current) {
+        lockRef.current.inFlight = false;
+      }
+    }, 850);
+  }, []);
 
   useEffect(() => {
     if (!sectionIds.length || typeof window === 'undefined') return;
@@ -20,61 +51,94 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
     const lastSectionId = sectionIds[sectionIds.length - 1];
     let rafId = null;
 
-    // Check if scrolled near the absolute bottom of page to activate the trailing section (e.g. Contact / Footer)
-    const checkBottom = () => {
-      const isAtBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
-      if (isAtBottom && lastSectionId) {
-        setActiveSection((prev) => (prev === lastSectionId ? prev : lastSectionId));
-        return true;
+    const clearLockOnManualInput = () => {
+      if (lockTimerRef.current) {
+        clearTimeout(lockTimerRef.current);
+        lockTimerRef.current = null;
       }
-      return false;
+      lockRef.current = null;
     };
 
-    const handleScroll = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        checkBottom();
-        rafId = null;
-      });
-    };
+    const evaluateActiveSection = () => {
+      rafId = null;
+      const scrollY = window.scrollY;
+      const lock = lockRef.current;
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-
-    // IntersectionObserver with upper viewport rootMargin to track section activation lines
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (checkBottom()) return;
-
-        const visibleEntries = entries.filter((entry) => entry.isIntersecting);
-        if (visibleEntries.length > 0) {
-          // Sort by top distance to select the uppermost active section in the activation band
-          visibleEntries.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          const nextId = visibleEntries[0].target.id;
-          setActiveSection((prev) => (prev === nextId ? prev : nextId));
+      if (lock) {
+        if (lock.targetScrollY !== null && Math.abs(scrollY - lock.targetScrollY) <= 4) {
+          lock.inFlight = false;
+          setActiveSection((prev) => (prev === lock.id ? prev : lock.id));
+          return;
         }
-      },
-      {
-        rootMargin: `-${70 + topOffset}px 0px -50% 0px`,
-        threshold: [0, 0.05, 0.15],
+        if (lock.inFlight) {
+          return;
+        }
+        // User scrolled away from the programmatic landing position
+        lockRef.current = null;
       }
-    );
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
 
-    checkBottom();
+      // Activate trailing section (e.g. Contact / Footer) when scrolled to bottom of page
+      if (maxScroll > 0 && scrollY >= maxScroll - 24 && lastSectionId) {
+        setActiveSection((prev) => (prev === lastSectionId ? prev : lastSectionId));
+        return;
+      }
+
+      const navDock = document.querySelector('[data-navigation-dock]');
+      const navBottom = navDock ? navDock.getBoundingClientRect().bottom : 72;
+      const readingOffset = Math.max(
+        topOffset + 16,
+        Math.min(160, Math.round(window.innerHeight * 0.2))
+      );
+      const activationLine = navBottom + readingOffset;
+
+      let current = '';
+      for (let i = 0; i < sectionIds.length; i++) {
+        const el = document.getElementById(sectionIds[i]);
+        if (!el) continue;
+
+        if (getSectionHeadingTop(el) <= activationLine) {
+          current = sectionIds[i];
+        } else {
+          break;
+        }
+      }
+
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const scheduleEvaluate = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(evaluateActiveSection);
+    };
+
+    window.addEventListener('scroll', scheduleEvaluate, { passive: true });
+    window.addEventListener('resize', scheduleEvaluate, { passive: true });
+    window.addEventListener('wheel', clearLockOnManualInput, { passive: true });
+    window.addEventListener('touchmove', clearLockOnManualInput, { passive: true });
+
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined' && document.body) {
+      resizeObserver = new ResizeObserver(scheduleEvaluate);
+      resizeObserver.observe(document.body);
+    }
+
+    evaluateActiveSection();
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-      observer.disconnect();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+      window.removeEventListener('scroll', scheduleEvaluate);
+      window.removeEventListener('resize', scheduleEvaluate);
+      window.removeEventListener('wheel', clearLockOnManualInput);
+      window.removeEventListener('touchmove', clearLockOnManualInput);
+      resizeObserver?.disconnect();
     };
   }, [sectionIds, topOffset]);
 
-  return activeSection;
+  return { activeSection, setProgrammaticTarget };
 }

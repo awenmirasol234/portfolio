@@ -12,7 +12,7 @@ const LIGHT_BORDER_COLORS = ['#d4d4d8', '#a1a1aa', '#71717a'];
 function EducationFaqSection() {
   const { isDark } = useTheme();
   return (
-    <section id="education" className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16 md:pt-20 border-t border-paper-border dark:border-carbon-border scroll-mt-28 md:scroll-mt-32 content-visibility-auto">
+    <section id="education" className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16 md:pt-20 border-t border-paper-border dark:border-carbon-border scroll-mt-28 md:scroll-mt-32">
       {/* Education Column */}
       <AnimatedContent
         trigger="scroll"

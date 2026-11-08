@@ -18,7 +18,7 @@ function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projects" className="space-y-8 scroll-mt-28 md:scroll-mt-32 content-visibility-auto">
+    <section id="projects" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
           Catalogue / Index
