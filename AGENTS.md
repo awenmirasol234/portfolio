@@ -157,6 +157,11 @@ When editing or extending code in this repository, **strictly adhere to these pr
 - **DO NOT** pollute source code with external guideline tags (e.g. `(bundle-preload)`, `(server-hoist-static-io)`).
 - Use concise JSDoc comments on non-trivial mathematical formulas, physics integration loops, or WebGL pipeline components.
 
+### Rule 7: UI Primitive & Component Conventions
+- **Single-File Primitives**: Zero-dependency UI primitives (such as `AnimatedContent.jsx`, `Modal.jsx`, `Icons.jsx`) live as flat files directly under `src/components/ui/`.
+- **Multi-File Interactive Widgets**: Interactive components requiring companion CSS stylesheets (e.g. `BorderGlow`, `CardSwap`, `GradientASCII`, `ProfileCard`, `ScrollStack`) reside in a dedicated folder containing `[Component].jsx`, `[Component].css`, and an `index.js` barrel export.
+- **Icon Unification**: All utility and domain UI icons are centralized in `src/components/ui/Icons.jsx` as monochromatic inline SVGs matching the Paper & Carbon aesthetic. Static technology badges live in `public/icons/`. Do not introduce external icon package dependencies.
+
 ---
 
 ## 4. Step-by-Step Task Recipes

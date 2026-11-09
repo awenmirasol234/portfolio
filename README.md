@@ -32,7 +32,7 @@ A modern, high-performance developer portfolio built with **React 19**, **Vite 6
 | **Styling & System** | Tailwind CSS 3.4 (Custom Paper & Carbon design tokens) |
 | **Motion & Animation** | GSAP 3.15 (ScrollTrigger), React Bits |
 | **Typography** | Fraunces (Serif), Instrument Sans (Sans-serif), JetBrains Mono (Monospace) |
-| **Icons** | `@hugeicons/react`, `@hugeicons/core-free-icons`, Custom SVGs |
+| **Icons** | Monochromatic SVGs (`src/components/ui/Icons.jsx`) & static tech badges (`public/icons/`) |
 | **Component Registry** | `@react-bits` via `components.json` and shadcn MCP server |
 
 ---

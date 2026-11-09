@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useRef, useCallback, useEffect, useMemo } from 'react';
 import './BorderGlow.css';
 

@@ -1,9 +1,6 @@
 import React, { useState, useRef, useCallback, useMemo, Suspense, lazy } from 'react';
 import CardSwap, { Card } from '@/components/ui/CardSwap';
-import { HugeiconsIcon } from '@hugeicons/react';
-import Certificate01Icon from '@hugeicons/core-free-icons/Certificate01Icon';
-import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon';
-import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
+import { CertificateIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
 import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';
 import { preloadImage } from '@/lib/imageCache';
@@ -19,7 +16,7 @@ const STATIC_CERT_CARDS = certifications.map((cert) => (
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="w-8 h-8 rounded-full bg-[var(--swap-badge)] grid place-items-center flex-shrink-0 text-[var(--swap-ink)]">
-            <HugeiconsIcon icon={Certificate01Icon} size={16} strokeWidth={1.8} />
+            <CertificateIcon className="w-4 h-4" />
           </span>
           <span className="text-xs sm:text-sm font-mono font-medium truncate opacity-85">
             {cert.issuer}
@@ -165,7 +162,7 @@ function CertificationsSection() {
               aria-label="Previous certificate"
               title="Previous (Arrow Left)"
             >
-              <HugeiconsIcon icon={ArrowLeft01Icon} size={16} strokeWidth={2} />
+              <ChevronLeftIcon className="w-4 h-4" />
             </button>
             <button
               type="button"
@@ -174,7 +171,7 @@ function CertificationsSection() {
               aria-label="Next certificate"
               title="Next (Arrow Right)"
             >
-              <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={2} />
+              <ChevronRightIcon className="w-4 h-4" />
             </button>
           </div>
         </div>

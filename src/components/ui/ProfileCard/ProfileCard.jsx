@@ -4,8 +4,7 @@
  */
 
 import { memo, useEffect, useRef } from 'react';
-import { HugeiconsIcon } from '@hugeicons/react';
-import Mail01Icon from '@hugeicons/core-free-icons/Mail01Icon';
+import { MailIcon } from '@/components/ui/Icons';
 
 import './ProfileCard.css';
 
@@ -324,7 +323,7 @@ const ProfileCard = ({
                 onClick={onContactClick}
                 aria-label={name ? `${contactText} ${name}` : contactText}
               >
-                <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />
+                <MailIcon className="w-4 h-4" />
                 {contactText}
               </button>
             ) : null}

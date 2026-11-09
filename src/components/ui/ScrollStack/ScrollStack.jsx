@@ -1,5 +1,3 @@
-'use client';
-
 /**
  * Sticky stacked card scroller with perspective scaling, progressive shade dimming,
  * and defensive mobile Safari address bar collapse filtering.
