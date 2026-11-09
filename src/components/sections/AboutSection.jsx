@@ -65,7 +65,7 @@ function AboutSection() {
             <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-500">
               Background & Approach
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-normal italic text-neutral-900 dark:text-neutral-100 leading-snug">
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
               “I turn technical requirements into well-structured software, focusing on clean architecture, seamless integration, and long-term maintainability.”
             </h3>
           </div>
