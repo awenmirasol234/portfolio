@@ -66,13 +66,9 @@ function AboutSection() {
               Background & Approach
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
-              Building practical software designed to solve real-world problems.
+              I turn technical requirements into well-structured software, focusing on clean architecture, seamless integration, and long-term maintainability.
             </h3>
           </div>
-
-          <p className="text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            {bio.bio}
-          </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-paper-border dark:border-carbon-border text-xs font-mono">
             <div className="p-4 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border space-y-1">
