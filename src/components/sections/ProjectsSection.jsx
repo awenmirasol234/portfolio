@@ -3,9 +3,9 @@ import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
 import { projects } from '@/data/projects';
 import { preloadImage } from '@/lib/imageCache';
 
-const ProjectModal = lazy(() => import('./ProjectModal'));
+const ProjectModal = lazy(() => import('@/components/modals/ProjectModal'));
 // Preload project modal chunk on hover/focus to improve perceived speed
-const preloadProjectModal = () => import('./ProjectModal');
+const preloadProjectModal = () => import('@/components/modals/ProjectModal');
 
 function handleWarmProject(project) {
   preloadProjectModal();

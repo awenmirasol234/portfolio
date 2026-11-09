@@ -67,23 +67,25 @@ portfolio/
 │   │   ├── useActiveSection.js # ScrollSpy active section detection
 │   │   └── useScrollLock.js    # Body scroll lock hook for modal dialogs
 │   ├── lib/
-│   │   └── imageCache.js       # Preloads high-res images for modals
+│   │   ├── imageCache.js       # Preloads high-res images for modals
+│   │   └── utils.js            # Class name merging and utility helper (cn)
 │   ├── components/
 │   │   ├── layout/             # Application shell & ambient layers
 │   │   │   ├── BackgroundGradientASCII.jsx # Ambient WebGL ASCII canvas background
 │   │   │   ├── Footer.jsx
 │   │   │   ├── Navbar.jsx      # Floating pill header dock
 │   │   │   └── SplashScreen.jsx # Editorial terminal boot & curtain reveal
-│   │   ├── sections/           # Semantic page flow content sections
+│   │   ├── sections/           # Semantic page flow content sections (1:1 with nav)
 │   │   │   ├── AboutSection.jsx
 │   │   │   ├── CertificationsSection.jsx
-│   │   │   ├── CertModal.jsx   # Domain certificate lightbox modal
 │   │   │   ├── EducationFaqSection.jsx
 │   │   │   ├── ExperienceSection.jsx
 │   │   │   ├── HeroSection.jsx
-│   │   │   ├── ProjectModal.jsx # Domain technical project modal
 │   │   │   ├── ProjectsSection.jsx
 │   │   │   └── SkillsSection.jsx
+│   │   ├── modals/             # Portal-based dialog overlays
+│   │   │   ├── CertModal.jsx   # Domain certificate lightbox modal
+│   │   │   └── ProjectModal.jsx # Domain technical project modal
 │   │   └── ui/                 # Reusable UI primitives (aligned with components.json)
 │   │       ├── AnimatedContent.jsx
 │   │       ├── Icons.jsx       # Monochromatic SVG icons

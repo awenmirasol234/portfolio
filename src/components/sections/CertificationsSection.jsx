@@ -8,9 +8,9 @@ import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';
 import { preloadImage } from '@/lib/imageCache';
 
-const CertModal = lazy(() => import('./CertModal'));
+const CertModal = lazy(() => import('@/components/modals/CertModal'));
 // Preload lightbox chunk on user hover or focus
-const preloadCertModal = () => import('./CertModal');
+const preloadCertModal = () => import('@/components/modals/CertModal');
 
 // Hoist static card components to avoid re-creating JSX on re-renders
 const STATIC_CERT_CARDS = certifications.map((cert) => (

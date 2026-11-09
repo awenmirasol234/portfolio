@@ -77,19 +77,21 @@ portfolio/
 │   │   ├── useActiveSection.js # ScrollSpy tracking active section based on reading offset
 │   │   └── useScrollLock.js    # Reference-counted body scroll lock for overlays/modals
 │   ├── lib/
-│   │   └── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
+│   │   ├── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
+│   │   └── utils.js            # Class name merging and utility helper (cn)
 │   ├── components/
 │   │   ├── layout/             # Shell components (Navbar, Footer, SplashScreen, BackgroundGradientASCII)
-│   │   ├── sections/           # Semantic page flow content sections
+│   │   ├── sections/           # Semantic page flow content sections (1:1 with navigation anchors)
 │   │   │   ├── HeroSection.jsx
 │   │   │   ├── ProjectsSection.jsx
-│   │   │   ├── ProjectModal.jsx # Co-located modal dialog for project deep dives
 │   │   │   ├── AboutSection.jsx
 │   │   │   ├── ExperienceSection.jsx
 │   │   │   ├── SkillsSection.jsx
 │   │   │   ├── CertificationsSection.jsx
-│   │   │   ├── CertModal.jsx    # Co-located modal dialog for high-res certificates
 │   │   │   └── EducationFaqSection.jsx
+│   │   ├── modals/             # Portal-based dialog overlays
+│   │   │   ├── ProjectModal.jsx # Modal dialog for project deep dives
+│   │   │   └── CertModal.jsx    # Lightbox modal for high-res certificates
 │   │   └── ui/                 # Reusable UI primitives
 │   │       ├── AnimatedContent.jsx  # GSAP scroll/mount stagger wrapper
 │   │       ├── Modal.jsx            # Portal-based dialog container
