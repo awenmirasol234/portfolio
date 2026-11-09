@@ -56,7 +56,7 @@ function ProjectsSection() {
               return (
                 <ScrollStackItem
                   key={project.slug}
-                  itemClassName="group cursor-pointer p-5 sm:p-6 md:p-7 h-[500px] sm:h-[460px] md:h-[416px]"
+                  itemClassName="group cursor-pointer p-5 sm:p-6 md:p-7 h-[460px] sm:h-[420px] md:h-[380px]"
                 >
                   <div
                     className="h-full flex flex-col justify-between"
@@ -95,28 +95,12 @@ function ProjectsSection() {
                             {project.title}
                           </h3>
 
-                          <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed">
+                          <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 leading-relaxed">
                             {project.description}
                           </p>
                         </div>
 
-                        <div className="space-y-2.5 pt-1">
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.technologies.slice(0, 5).map((tech) => (
-                              <span
-                                key={tech}
-                                className="px-2 py-0.5 text-[11px] font-mono text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-900 rounded border border-paper-border dark:border-carbon-border"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                            {project.technologies.length > 5 ? (
-                              <span className="px-1.5 py-0.5 text-[11px] font-mono text-neutral-400">
-                                +{project.technologies.length - 5}
-                              </span>
-                            ) : null}
-                          </div>
-
+                        <div className="pt-2">
                           <div className="flex items-center text-xs font-mono text-neutral-800 dark:text-neutral-200 group-hover:text-neutral-950 dark:group-hover:text-white transition-colors">
                             <span>View project details</span>
                             <span className="ml-1.5 transition-transform group-hover:translate-x-1">→</span>
