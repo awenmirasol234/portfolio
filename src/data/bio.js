@@ -2,7 +2,7 @@ export const bio = {
   name: 'Al Duane Mirasol',
   role: 'Full-Stack Developer',
   email: 'alduanecuevasmirasol@gmail.com',
-  bio: 'From idea to the hands of users. I build practical web and mobile tools that simply get work done.',
+  bio: 'Turning complex requirements into simple, dependable software.',
   avatar: '/images/avatar/avatar.webp',
   resumeUrl: '/resume.pdf',
   location: 'Cebu, Philippines',
