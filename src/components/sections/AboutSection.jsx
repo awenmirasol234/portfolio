@@ -31,7 +31,7 @@ function AboutSection() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start md:items-center">
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
           <div className="w-full max-w-[340px] overflow-hidden rounded-2xl">
             <Suspense fallback={ProfileCardFallback}>
@@ -65,24 +65,9 @@ function AboutSection() {
             <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-500">
               Background & Approach
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
-              I turn technical requirements into well-structured software, focusing on clean architecture, seamless integration, and long-term maintainability.
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal italic text-neutral-900 dark:text-neutral-100 leading-snug">
+              “I turn technical requirements into well-structured software, focusing on clean architecture, seamless integration, and long-term maintainability.”
             </h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-paper-border dark:border-carbon-border text-xs font-mono">
-            <div className="p-4 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border space-y-1">
-              <span className="text-neutral-600 uppercase">Focus Areas</span>
-              <p className="font-medium text-neutral-800 dark:text-neutral-200">
-                Mobile Apps, Full-Stack APIs & DevOps
-              </p>
-            </div>
-            <div className="p-4 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border space-y-1">
-              <span className="text-neutral-600 uppercase">Education</span>
-              <p className="font-medium text-neutral-800 dark:text-neutral-200">
-                BS in Information Technology (CTU)
-              </p>
-            </div>
           </div>
 
           <div className="pt-2 flex flex-wrap items-center gap-3">
