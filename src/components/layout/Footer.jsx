@@ -26,7 +26,7 @@ function Footer() {
               No Clutter. No Complexity. Just Results.
             </p>
             <blockquote className="font-serif text-lg sm:text-xl italic text-neutral-800 dark:text-neutral-200 border-l-2 border-neutral-400 dark:border-neutral-600 pl-4 py-0.5 leading-snug">
-              “The goal isn't to work harder. The goal is to build systems that work for you.”
+              "Efficiency Comes from Better Systems, Not More Effort."
             </blockquote>
             <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans pt-1">
               Book a free session to diagnose your bottlenecks and map out reliable, automated web and mobile software that simply gets work done.
