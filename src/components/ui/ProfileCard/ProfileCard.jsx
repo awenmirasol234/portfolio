@@ -292,7 +292,7 @@ const ProfileCard = ({
             <span className="profile-card__holo-shift" />
           </span>
           {avatarUrl ? (
-            <img className="profile-card__photo" src={avatarUrl} alt={name || ''} loading="lazy" decoding="async" draggable={false} />
+            <img className="profile-card__photo" src={avatarUrl} alt={name || ''} loading="eager" decoding="async" draggable={false} />
           ) : null}
           {(name || title) ? (
             <>
@@ -310,7 +310,7 @@ const ProfileCard = ({
           <div className="profile-card__footer">
             {miniAvatarUrl ? (
               <span className="profile-card__avatar">
-                <img src={miniAvatarUrl} alt="" loading="lazy" decoding="async" draggable={false} />
+                <img src={miniAvatarUrl} alt="" loading="eager" decoding="async" draggable={false} />
               </span>
             ) : null}
             <div className="profile-card__meta">

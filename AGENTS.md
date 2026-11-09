@@ -129,8 +129,7 @@ When editing or extending code in this repository, **strictly adhere to these pr
 - **Format**: All photos and UI mocks must be **WebP** (`.webp`). All technology badges and logos must be **SVG** (`.svg`).
 - **Attributes**:
   - **ALWAYS** specify `decoding="async"` on `<img>` tags to keep raster decompression off the main thread.
-  - **ALWAYS** specify `loading="lazy"` on below-the-fold images (`SkillsSection`, `EducationFaqSection`, `ProjectsSection`).
-  - Keep `loading="eager"` on critical initial viewport images and modal lightboxes.
+  - **DO NOT** use `loading="lazy"` on display images (project thumbnails, certificate previews, avatars, modal previews, logos/badges). Keep them `loading="eager"` so they render instantly with zero scroll/modal pop-in.
 - **Service Worker**: Static assets (`/images/`, `/icons/`, `/logos/`, `favicon.svg`) are intercepted by [`public/sw.js`](file:///c:/Dev/portfolio/public/sw.js) using a Stale-While-Revalidate strategy cached under `portfolio-images-v1`.
 - **Preloading**: When introducing modals with high-res media (e.g. `CertModal`), call `preloadImage(cert.fullImage)` on card hover/focus via [`src/lib/imageCache.js`](file:///c:/Dev/portfolio/src/lib/imageCache.js) to guarantee 0ms pop-in.
 
@@ -229,7 +228,7 @@ Before finishing any task, completing a prompt, or creating a git commit, execut
 
 - [ ] **Run Build**: Execute `npm run build` to confirm zero compilation, packaging, or syntax errors.
 - [ ] **Verify Asset Paths**: Confirm all static asset paths start with `/images/`, `/icons/`, or `/logos/` (never `public/`).
-- [ ] **Image Tags Check**: Ensure every new `<img>` has `decoding="async"`, descriptive `alt`, and `loading="lazy"` if below the fold.
+- [ ] **Image Tags Check**: Ensure every new `<img>` has `decoding="async"`, descriptive `alt`, and `loading="eager"` on display images (never `loading="lazy"`).
 - [ ] **Content Separation Check**: Ensure no hardcoded strings or data structures are embedded directly inside JSX.
 - [ ] **Code Cleanliness Check**: Ensure no leftover `console.log` statements, temporary debug code, or redundant comments were added.
 - [ ] **Conventional Commit**: Format commit messages cleanly following Section 1 conventions.

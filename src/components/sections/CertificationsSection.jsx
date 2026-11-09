@@ -36,7 +36,7 @@ const STATIC_CERT_CARDS = certifications.map((cert) => (
           alt={cert.title}
           className="w-full h-full object-cover"
           draggable={false}
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
       </div>
