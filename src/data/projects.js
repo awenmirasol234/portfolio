@@ -1,3 +1,26 @@
+export const defaultServiceHighlights = [
+  {
+    icon: 'layers',
+    title: 'Architecture',
+    description: 'Clean & modular design',
+  },
+  {
+    icon: 'database',
+    title: 'Offline-First',
+    description: 'Local sync persistence',
+  },
+  {
+    icon: 'cloud',
+    title: 'Cloud & API',
+    description: 'Real-time telemetry',
+  },
+  {
+    icon: 'shield',
+    title: 'Production',
+    description: 'Hardened & reliable',
+  },
+];
+
 export const projects = [
   {
     id: 1,
@@ -11,6 +34,28 @@ export const projects = [
       'Works fully offline on SQLite; sync-ready via Firebase',
       'Barcode scanning, multi-unit pricing, and stock rollback',
       'Credit instalments, cash sessions, and ESC/POS printing',
+    ],
+    serviceHighlights: [
+      {
+        icon: 'database',
+        title: 'Offline Engine',
+        description: 'SQLite local storage',
+      },
+      {
+        icon: 'cpu',
+        title: 'Hardware Link',
+        description: 'ESC/POS & barcode scan',
+      },
+      {
+        icon: 'cloud',
+        title: 'Cloud Sync',
+        description: 'Firebase real-time sync',
+      },
+      {
+        icon: 'shield',
+        title: 'Audit Controls',
+        description: 'Ledger & rollbacks',
+      },
     ],
     role: 'Full-Stack Developer',
     type: 'mobile',
@@ -32,6 +77,28 @@ export const projects = [
       'Offline-first architecture for low-connectivity areas',
       'Trained staff and users on adoption',
     ],
+    serviceHighlights: [
+      {
+        icon: 'smartphone',
+        title: 'Field-Ready',
+        description: 'Zero-connectivity ops',
+      },
+      {
+        icon: 'file',
+        title: 'Report Engine',
+        description: 'Automated PDF export',
+      },
+      {
+        icon: 'users',
+        title: 'Staff Onboarding',
+        description: 'Trained DSWD workers',
+      },
+      {
+        icon: 'shield',
+        title: 'Data Integrity',
+        description: 'Local ledger safety',
+      },
+    ],
     role: 'Project Manager & Full-Stack Developer',
     type: 'mobile',
     technologies: ['Flutter', 'Dart', 'SQLite', 'Riverpod', 'PDF'],
@@ -52,6 +119,28 @@ export const projects = [
       'JWT-secured receipts and payment history',
       'Led architecture, delivery, and server deployment',
     ],
+    serviceHighlights: [
+      {
+        icon: 'server',
+        title: 'REST Architecture',
+        description: 'Django backend + MAUI',
+      },
+      {
+        icon: 'lock',
+        title: 'Secure Auth',
+        description: 'JWT token security',
+      },
+      {
+        icon: 'database',
+        title: 'Relational DB',
+        description: 'MySQL fee accounts',
+      },
+      {
+        icon: 'file',
+        title: 'Receipt Engine',
+        description: 'Instant digital verification',
+      },
+    ],
     role: 'Project Lead & Full-Stack Developer',
     type: 'mobile',
     technologies: ['.NET MAUI', 'C#', 'Django', 'MySQL', 'JWT'],
@@ -70,6 +159,28 @@ export const projects = [
     highlights: [
       'Live Firebase RTDB updates from ESP32 sensors',
       'Trend detection with comfort analytics',
+    ],
+    serviceHighlights: [
+      {
+        icon: 'cpu',
+        title: 'Sensor Pipeline',
+        description: 'ESP32 microcontrollers',
+      },
+      {
+        icon: 'zap',
+        title: 'Live Telemetry',
+        description: 'Firebase RTDB stream',
+      },
+      {
+        icon: 'activity',
+        title: 'Trend Detection',
+        description: 'Comfort index models',
+      },
+      {
+        icon: 'monitor',
+        title: 'Responsive UI',
+        description: 'Dynamic gauges & alerts',
+      },
     ],
     role: 'Full-Stack Developer',
     type: 'iot',
@@ -90,6 +201,28 @@ export const projects = [
       'ARIMA-based price predictions',
       'Live data for 7 major cryptocurrencies',
     ],
+    serviceHighlights: [
+      {
+        icon: 'trending',
+        title: 'Predictive AI',
+        description: 'ARIMA price forecasts',
+      },
+      {
+        icon: 'database',
+        title: 'Time Series DB',
+        description: '7-coin historic trends',
+      },
+      {
+        icon: 'cpu',
+        title: 'Data Pipeline',
+        description: 'Pandas & scikit-learn',
+      },
+      {
+        icon: 'activity',
+        title: 'Visual Analytics',
+        description: 'Interactive analytics',
+      },
+    ],
     role: 'Developer',
     type: 'ml',
     technologies: ['Python', 'ARIMA', 'pandas', 'scikit-learn'],
@@ -109,6 +242,28 @@ export const projects = [
       'Real-time WebSocket sync with auto-reconnect fallback',
       'Dual-surface operator console and fullscreen TV feed',
       'Rally-point scoring engine with offline SQLite storage',
+    ],
+    serviceHighlights: [
+      {
+        icon: 'zap',
+        title: 'WebSocket Sync',
+        description: 'Sub-5ms broadcast',
+      },
+      {
+        icon: 'monitor',
+        title: 'Dual Surface',
+        description: 'Console & TV feeds',
+      },
+      {
+        icon: 'database',
+        title: 'LAN Storage',
+        description: 'Offline SQLite matches',
+      },
+      {
+        icon: 'box',
+        title: 'Turnkey Deploy',
+        description: 'Docker containerized',
+      },
     ],
     role: 'Full-Stack Developer',
     type: 'web',
