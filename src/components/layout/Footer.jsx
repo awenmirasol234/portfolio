@@ -23,7 +23,7 @@ function Footer() {
 
           <div className="space-y-3 pt-1 max-w-xl">
             <p className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400 font-semibold">
-              No Fluff. No Noise. Just Efficiency.
+              No Clutter. No Complexity. Just Results.
             </p>
             <blockquote className="font-serif text-lg sm:text-xl italic text-neutral-800 dark:text-neutral-200 border-l-2 border-neutral-400 dark:border-neutral-600 pl-4 py-0.5 leading-snug">
               “The goal isn't to work harder. The goal is to build systems that work for you.”
