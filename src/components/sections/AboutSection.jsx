@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import { bio } from '@/data/bio';
+import { SECTION_IDS } from '@/data/navigation';
 import { useTheme } from '@/context/ThemeContext';
 
 const ProfileCard = lazy(() => import('@/components/ui/ProfileCard'));
@@ -21,7 +22,7 @@ const ProfileCardFallback = (
 function AboutSection() {
   const { theme } = useTheme();
   return (
-    <section id="about" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section id={SECTION_IDS.ABOUT} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
           Profile

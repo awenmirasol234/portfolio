@@ -1,10 +1,11 @@
 import React from 'react';
 import { experience } from '@/data/experience';
+import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
 function ExperienceSection() {
   return (
-    <section id="experience" className="space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section id={SECTION_IDS.EXPERIENCE} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
           Track Record

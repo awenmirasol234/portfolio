@@ -77,8 +77,7 @@ portfolio/
 │   │   ├── useActiveSection.js # ScrollSpy tracking active section based on reading offset
 │   │   └── useScrollLock.js    # Reference-counted body scroll lock for overlays/modals
 │   ├── lib/
-│   │   ├── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
-│   │   └── utils.js            # Class name merging and utility helper (cn)
+│   │   └── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
 │   ├── components/
 │   │   ├── layout/             # Shell components (Navbar, Footer, SplashScreen, BackgroundGradientASCII)
 │   │   ├── sections/           # Semantic page flow content sections (1:1 with navigation anchors)

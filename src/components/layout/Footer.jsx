@@ -1,5 +1,6 @@
 import React from 'react';
 import { bio } from '@/data/bio';
+import { SECTION_IDS } from '@/data/navigation';
 import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
 
 // Static build and year timestamps computed once at module load
@@ -11,7 +12,7 @@ function Footer() {
   const xLink = bio.social.x;
 
   return (
-    <footer id="contact" className="pt-20 md:pt-28 pb-16 md:pb-24 border-t border-paper-border dark:border-carbon-border space-y-12 scroll-mt-28 md:scroll-mt-32">
+    <footer id={SECTION_IDS.CONTACT} className="pt-20 md:pt-28 pb-16 md:pb-24 border-t border-paper-border dark:border-carbon-border space-y-12 scroll-mt-28 md:scroll-mt-32">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-7 lg:col-span-8 space-y-5">
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">

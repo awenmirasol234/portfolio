@@ -66,7 +66,7 @@ export function XIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function DatabaseLineIcon({ className = 'w-4 h-4' }) {
+function DatabaseLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <ellipse cx="12" cy="5" rx="9" ry="3" strokeWidth="1.8" />
@@ -75,7 +75,7 @@ export function DatabaseLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function CpuLineIcon({ className = 'w-4 h-4' }) {
+function CpuLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="4" y="4" width="16" height="16" rx="2" strokeWidth="1.8" />
@@ -85,7 +85,7 @@ export function CpuLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function CloudLineIcon({ className = 'w-4 h-4' }) {
+function CloudLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M17.5 19H9a7 7 0 116.71-9h1.79a4.5 4.5 0 110 9z" />
@@ -93,7 +93,7 @@ export function CloudLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function ShieldLineIcon({ className = 'w-4 h-4' }) {
+function ShieldLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -102,7 +102,7 @@ export function ShieldLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function SmartphoneLineIcon({ className = 'w-4 h-4' }) {
+function SmartphoneLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="6" y="2" width="12" height="20" rx="3" strokeWidth="1.8" />
@@ -111,7 +111,7 @@ export function SmartphoneLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function FileTextLineIcon({ className = 'w-4 h-4' }) {
+function FileTextLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" />
@@ -120,7 +120,7 @@ export function FileTextLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function UsersLineIcon({ className = 'w-4 h-4' }) {
+function UsersLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
@@ -130,7 +130,7 @@ export function UsersLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function ServerLineIcon({ className = 'w-4 h-4' }) {
+function ServerLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="2" y="3" width="20" height="7" rx="2" strokeWidth="1.8" />
@@ -140,7 +140,7 @@ export function ServerLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function LockLineIcon({ className = 'w-4 h-4' }) {
+function LockLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="11" width="18" height="11" rx="2" strokeWidth="1.8" />
@@ -149,7 +149,7 @@ export function LockLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function ZapLineIcon({ className = 'w-4 h-4' }) {
+function ZapLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
@@ -157,7 +157,7 @@ export function ZapLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function ActivityLineIcon({ className = 'w-4 h-4' }) {
+function ActivityLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M22 12h-4l-3 9L9 3l-3 9H2" />
@@ -165,7 +165,7 @@ export function ActivityLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function MonitorLineIcon({ className = 'w-4 h-4' }) {
+function MonitorLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="2" y="3" width="20" height="14" rx="2" strokeWidth="1.8" />
@@ -174,7 +174,7 @@ export function MonitorLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function TrendingUpLineIcon({ className = 'w-4 h-4' }) {
+function TrendingUpLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M23 6l-9.5 9.5-5-5L1 18" />
@@ -183,7 +183,7 @@ export function TrendingUpLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function BoxLineIcon({ className = 'w-4 h-4' }) {
+function BoxLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
@@ -192,7 +192,7 @@ export function BoxLineIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-export function LayersLineIcon({ className = 'w-4 h-4' }) {
+function LayersLineIcon({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />

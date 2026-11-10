@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback, useMemo, Suspense, lazy } from 'r
 import CardSwap, { Card } from '@/components/ui/CardSwap';
 import { CertificateIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
 import { certifications } from '@/data/certifications';
+import { SECTION_IDS } from '@/data/navigation';
 import { useTheme } from '@/context/ThemeContext';
 import { preloadImage } from '@/lib/imageCache';
 
@@ -88,7 +89,7 @@ function CertificationsSection() {
   }, [activeCert]);
 
   return (
-    <section id="certifications" className="space-y-4 sm:space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section id={SECTION_IDS.CERTIFICATIONS} className="space-y-4 sm:space-y-8 scroll-mt-28 md:scroll-mt-32">
       <div className="pb-3 sm:pb-4 border-b border-paper-border dark:border-carbon-border">
         <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
           Validation

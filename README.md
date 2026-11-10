@@ -67,8 +67,7 @@ portfolio/
 │   │   ├── useActiveSection.js # ScrollSpy active section detection
 │   │   └── useScrollLock.js    # Body scroll lock hook for modal dialogs
 │   ├── lib/
-│   │   ├── imageCache.js       # Preloads high-res images for modals
-│   │   └── utils.js            # Class name merging and utility helper (cn)
+│   │   └── imageCache.js       # Preloads high-res images for modals
 │   ├── components/
 │   │   ├── layout/             # Application shell & ambient layers
 │   │   │   ├── BackgroundGradientASCII.jsx # Ambient WebGL ASCII canvas background
