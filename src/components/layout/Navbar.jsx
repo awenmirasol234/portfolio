@@ -6,6 +6,40 @@ import { useScrollLock } from '@/hooks/useScrollLock';
 import { useTheme } from '@/context/ThemeContext';
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon, ArrowUpRightIcon } from '@/components/ui/Icons';
 
+const DesktopNavItem = React.memo(function DesktopNavItem({ item, isActive, onNavigate }) {
+  return (
+    <a
+      href={item.href}
+      onClick={(event) => onNavigate(event, item.href)}
+      aria-current={isActive ? 'page' : undefined}
+      className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-colors duration-150 inline-flex items-center justify-center whitespace-nowrap ${
+        isActive
+          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
+          : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
+      }`}
+    >
+      {item.label}
+    </a>
+  );
+});
+
+const MobileNavItem = React.memo(function MobileNavItem({ item, isActive, onNavigate }) {
+  return (
+    <a
+      href={item.href}
+      onClick={(event) => onNavigate(event, item.href)}
+      aria-current={isActive ? 'page' : undefined}
+      className={`px-3.5 py-2.5 rounded-2xl flex items-center transition-colors ${
+        isActive
+          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
+          : 'hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
+      }`}
+    >
+      <span>{item.label}</span>
+    </a>
+  );
+});
+
 function Navbar() {
   const { isDark, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -102,24 +136,14 @@ function Navbar() {
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-0.5 lg:gap-1 text-[11px] lg:text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400"
           >
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={(event) => handleNavigation(event, item.href)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-colors duration-150 inline-flex items-center justify-center whitespace-nowrap ${
-                    isActive
-                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+            {navItems.map((item) => (
+              <DesktopNavItem
+                key={item.id}
+                item={item}
+                isActive={activeSection === item.id}
+                onNavigate={handleNavigation}
+              />
+            ))}
           </nav>
 
           <div
@@ -163,24 +187,14 @@ function Navbar() {
             aria-label="Mobile Navigation"
             className="flex flex-col space-y-1 text-xs font-mono uppercase tracking-widest text-neutral-700 dark:text-neutral-300"
           >
-            {navItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  onClick={(event) => handleNavigation(event, item.href)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`px-3.5 py-2.5 rounded-2xl flex items-center transition-colors ${
-                    isActive
-                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
-                      : 'hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                </a>
-              );
-            })}
+            {navItems.map((item) => (
+              <MobileNavItem
+                key={item.id}
+                item={item}
+                isActive={activeSection === item.id}
+                onNavigate={handleNavigation}
+              />
+            ))}
 
             <div className="pt-3 mt-2 border-t border-paper-border dark:border-carbon-border flex flex-col sm:flex-row gap-2">
               <a

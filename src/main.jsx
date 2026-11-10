@@ -15,11 +15,18 @@ if (container) {
   );
 }
 
-// Register service worker for image & asset caching in production
+// Register service worker for image & asset caching in production during idle time
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((err) => {
-      console.warn('ServiceWorker registration failed:', err);
-    });
+    const register = () => {
+      navigator.serviceWorker.register('/sw.js').catch((err) => {
+        console.warn('ServiceWorker registration failed:', err);
+      });
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(register);
+    } else {
+      setTimeout(register, 1);
+    }
   });
 }

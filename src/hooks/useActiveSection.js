@@ -3,16 +3,24 @@ import { useState, useEffect, useCallback, useRef, startTransition } from 'react
 // Stable empty array reference for default parameter
 const DEFAULT_SECTION_IDS = [];
 
+// WeakMap cache for section top padding to eliminate style recalculation thrashing during scroll
+const paddingTopCache = new WeakMap();
+
 /**
  * Returns the viewport Y coordinate of a section's visible heading content,
  * accounting for any top padding (such as top border spacing on #education and #contact).
+ * Uses a WeakMap cache to eliminate repetitive window.getComputedStyle calls during scroll.
  *
  * @param {HTMLElement} el
  * @returns {number}
  */
 export function getSectionHeadingTop(el) {
   const rect = el.getBoundingClientRect();
-  const paddingTop = parseFloat(window.getComputedStyle(el).paddingTop) || 0;
+  let paddingTop = paddingTopCache.get(el);
+  if (paddingTop === undefined) {
+    paddingTop = parseFloat(window.getComputedStyle(el).paddingTop) || 0;
+    paddingTopCache.set(el, paddingTop);
+  }
   return rect.top + paddingTop;
 }
 
@@ -50,6 +58,15 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
 
     const lastSectionId = sectionIds[sectionIds.length - 1];
     let rafId = null;
+    let navDock = null;
+    let sectionElements = null;
+
+    const queryElements = () => {
+      navDock = document.querySelector('[data-navigation-dock]');
+      sectionElements = sectionIds.map((id) => document.getElementById(id));
+    };
+
+    queryElements();
 
     const clearLockOnManualInput = () => {
       if (lockTimerRef.current) {
@@ -92,7 +109,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         return;
       }
 
-      const navDock = document.querySelector('[data-navigation-dock]');
+      if (!navDock || !sectionElements) queryElements();
       const navBottom = navDock ? navDock.getBoundingClientRect().bottom : 72;
       const readingOffset = Math.max(
         topOffset + 16,
@@ -101,8 +118,13 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       const activationLine = navBottom + readingOffset;
 
       let current = '';
-      for (let i = 0; i < sectionIds.length; i++) {
-        const el = document.getElementById(sectionIds[i]);
+      const len = sectionElements.length;
+      for (let i = 0; i < len; i++) {
+        let el = sectionElements[i];
+        if (!el) {
+          el = document.getElementById(sectionIds[i]);
+          sectionElements[i] = el;
+        }
         if (!el) continue;
 
         if (getSectionHeadingTop(el) <= activationLine) {
@@ -117,19 +139,24 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       });
     };
 
+    const handleResize = () => {
+      queryElements();
+      scheduleEvaluate();
+    };
+
     const scheduleEvaluate = () => {
       if (rafId !== null) return;
       rafId = requestAnimationFrame(evaluateActiveSection);
     };
 
     window.addEventListener('scroll', scheduleEvaluate, { passive: true });
-    window.addEventListener('resize', scheduleEvaluate, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('wheel', clearLockOnManualInput, { passive: true });
     window.addEventListener('touchmove', clearLockOnManualInput, { passive: true });
 
     let resizeObserver = null;
     if (typeof ResizeObserver !== 'undefined' && document.body) {
-      resizeObserver = new ResizeObserver(scheduleEvaluate);
+      resizeObserver = new ResizeObserver(handleResize);
       resizeObserver.observe(document.body);
     }
 

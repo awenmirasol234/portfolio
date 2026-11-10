@@ -20,6 +20,11 @@ function Modal({
 }) {
   useScrollLock(isOpen);
   const dialogRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -39,7 +44,7 @@ function Modal({
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        onClose?.();
+        onCloseRef.current?.();
         return;
       }
       if (e.key !== 'Tab') return;
@@ -68,7 +73,7 @@ function Modal({
       appRoot?.removeAttribute('inert');
       if (previousFocus instanceof HTMLElement) previousFocus.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
   if (typeof document === 'undefined') return null;
