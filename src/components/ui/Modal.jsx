@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, memo } from 'react';
+import React, { useEffect, useRef, useState, memo } from 'react';
 import { createPortal } from 'react-dom';
 import { CloseIcon } from './Icons';
 import { useScrollLock } from '@/hooks/useScrollLock';
@@ -19,6 +19,7 @@ function Modal({
   containerClassName = '',
 }) {
   useScrollLock(isOpen);
+  const [isEntered, setIsEntered] = useState(false);
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
 
@@ -27,7 +28,14 @@ function Modal({
   });
 
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isOpen) {
+      setIsEntered(false);
+      return undefined;
+    }
+
+    const rafId = requestAnimationFrame(() => {
+      setIsEntered(true);
+    });
 
     const previousFocus = document.activeElement;
     const appRoot = document.getElementById('app');
@@ -69,6 +77,7 @@ function Modal({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('keydown', handleKeyDown);
       appRoot?.removeAttribute('inert');
       if (previousFocus instanceof HTMLElement) previousFocus.focus();
@@ -82,7 +91,9 @@ function Modal({
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={ariaLabel}>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300"
+        className={`fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-200 ease-out ${
+          isEntered ? 'opacity-100' : 'opacity-0'
+        }`}
         aria-hidden="true"
       />
 
@@ -94,7 +105,9 @@ function Modal({
         <div
           ref={dialogRef}
           tabIndex={-1}
-          className={`relative w-full ${maxWidth} bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl transition-[transform,opacity] duration-200 ease-out ${containerClassName}`}
+          className={`relative w-full ${maxWidth} bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl transition-[transform,opacity] duration-200 ease-out ${
+            isEntered ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-1'
+          } ${containerClassName}`}
           onClick={(e) => e.stopPropagation()}
         >
           {showCloseButton ? (

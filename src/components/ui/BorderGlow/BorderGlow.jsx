@@ -79,17 +79,16 @@ const BorderGlow = ({
   fillOpacity = 0.5,
 }) => {
   const cardRef = useRef(null);
-
-  const getCenterOfElement = useCallback((el) => {
-    const { width, height } = el.getBoundingClientRect();
-    return [width / 2, height / 2];
-  }, []);
+  const rectRef = useRef(null);
+  const rafIdRef = useRef(0);
+  const pendingEventRef = useRef(null);
 
   /**
    * Computes normalized proximity (0 to 1) from element center to nearest edge.
    */
-  const getEdgeProximity = useCallback((el, x, y) => {
-    const [cx, cy] = getCenterOfElement(el);
+  const getEdgeProximity = useCallback((width, height, x, y) => {
+    const cx = width / 2;
+    const cy = height / 2;
     const dx = x - cx;
     const dy = y - cy;
     let kx = Infinity;
@@ -97,13 +96,14 @@ const BorderGlow = ({
     if (dx !== 0) kx = cx / Math.abs(dx);
     if (dy !== 0) ky = cy / Math.abs(dy);
     return Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
-  }, [getCenterOfElement]);
+  }, []);
 
   /**
    * Computes angle in degrees from element center to cursor position.
    */
-  const getCursorAngle = useCallback((el, x, y) => {
-    const [cx, cy] = getCenterOfElement(el);
+  const getCursorAngle = useCallback((width, height, x, y) => {
+    const cx = width / 2;
+    const cy = height / 2;
     const dx = x - cx;
     const dy = y - cy;
     if (dx === 0 && dy === 0) return 0;
@@ -111,22 +111,75 @@ const BorderGlow = ({
     let degrees = radians * (180 / Math.PI) + 90;
     if (degrees < 0) degrees += 360;
     return degrees;
-  }, [getCenterOfElement]);
+  }, []);
+
+  const measureRect = useCallback(() => {
+    if (cardRef.current) {
+      rectRef.current = cardRef.current.getBoundingClientRect();
+    }
+  }, []);
+
+  const updateGlow = useCallback(() => {
+    rafIdRef.current = 0;
+    const card = cardRef.current;
+    const event = pendingEventRef.current;
+    if (!card || !event) return;
+
+    if (!rectRef.current) {
+      rectRef.current = card.getBoundingClientRect();
+    }
+    const rect = rectRef.current;
+    if (!rect.width || !rect.height) return;
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    const edge = getEdgeProximity(rect.width, rect.height, x, y);
+    const angle = getCursorAngle(rect.width, rect.height, x, y);
+
+    card.style.setProperty('--edge-proximity', `${(edge * 100).toFixed(2)}`);
+    card.style.setProperty('--cursor-angle', `${angle.toFixed(2)}deg`);
+  }, [getEdgeProximity, getCursorAngle]);
+
+  const handlePointerEnter = useCallback(() => {
+    measureRect();
+  }, [measureRect]);
 
   const handlePointerMove = useCallback((e) => {
+    // Skip per-frame recalculations if reduced motion is requested
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    pendingEventRef.current = e;
+    if (!rafIdRef.current) {
+      rafIdRef.current = requestAnimationFrame(updateGlow);
+    }
+  }, [updateGlow]);
+
+  const handlePointerLeave = useCallback(() => {
+    if (rafIdRef.current) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = 0;
+    }
+    rectRef.current = null;
+  }, []);
+
+  useEffect(() => {
     const card = cardRef.current;
-    if (!card) return;
+    if (!card) return undefined;
 
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const observer = new ResizeObserver(() => {
+      measureRect();
+    });
+    observer.observe(card);
 
-    const edge = getEdgeProximity(card, x, y);
-    const angle = getCursorAngle(card, x, y);
-
-    card.style.setProperty('--edge-proximity', `${(edge * 100).toFixed(3)}`);
-    card.style.setProperty('--cursor-angle', `${angle.toFixed(3)}deg`);
-  }, [getEdgeProximity, getCursorAngle]);
+    return () => {
+      observer.disconnect();
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, [measureRect]);
 
   useEffect(() => {
     if (!animated || !cardRef.current) return;
@@ -156,7 +209,9 @@ const BorderGlow = ({
   return (
     <div
       ref={cardRef}
+      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className={`border-glow-card${lightSurface ? ' border-glow-card--light' : ''} ${className}`}
       style={{
         '--card-bg': backgroundColor,

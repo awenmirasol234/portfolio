@@ -115,7 +115,7 @@ function Navbar() {
         <div
           ref={navDockRef}
           data-navigation-dock
-          className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-[background-color,border-color,box-shadow] duration-200"
+          className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-[background-color,border-color] duration-200"
         >
           <a
             href="#"
@@ -222,7 +222,7 @@ function Navbar() {
       {/* Mobile Backdrop Overlay to dismiss on outside click */}
       {mobileMenuOpen ? (
         <div
-          className="fixed inset-0 z-30 bg-black/25 dark:bg-black/60 backdrop-blur-sm md:hidden transition-opacity"
+          className="fixed inset-0 z-30 bg-black/25 dark:bg-black/60 backdrop-blur-sm md:hidden transition-opacity duration-200 ease-out"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />

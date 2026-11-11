@@ -80,21 +80,24 @@ const AnimatedContent = ({
         return;
       }
 
+      const safeBlur = Math.min(Math.max(0, blur), 16);
       const from = {
         [axis]: distance * sign,
         scale,
-        opacity: animateOpacity ? initialOpacity : 1
+        opacity: animateOpacity ? initialOpacity : 1,
+        force3D: true
       };
       const to = {
         [axis]: 0,
         scale: 1,
         opacity: 1,
         duration,
-        ease
+        ease,
+        force3D: true
       };
 
-      if (blur > 0) {
-        from.filter = `blur(${blur}px)`;
+      if (safeBlur > 0) {
+        from.filter = `blur(${safeBlur}px)`;
         to.filter = 'blur(0px)';
       }
       if (rotate) {
@@ -129,9 +132,10 @@ const AnimatedContent = ({
           delay: disappearAfter,
           duration: disappearDuration,
           ease: disappearEase,
+          force3D: true,
           onComplete: () => callbacksRef.current.onDisappearanceComplete?.()
         };
-        if (blur > 0) out.filter = `blur(${blur}px)`;
+        if (safeBlur > 0) out.filter = `blur(${safeBlur}px)`;
         if (stagger > 0) out.stagger = { each: stagger, from: staggerFrom };
         gsap.to(targets, out);
       };

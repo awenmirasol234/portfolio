@@ -115,20 +115,26 @@ const ScrollStack = ({
         lastCover = cover;
       }
 
+      const reduceMotion =
+        typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       const dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
-      const hasTilt = settings.tiltAmount !== 0 || settings.rotationAmount !== 0;
+      const hasTilt = !reduceMotion && (settings.tiltAmount !== 0 || settings.rotationAmount !== 0);
 
       for (let i = 0; i < count; i++) {
         const card = cachedCards[i];
         if (!card) continue;
         const depth = depths[i];
         const lean = Math.min(depth, 1);
-        const scale = Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
+        const scale = reduceMotion
+          ? 1
+          : Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
         const tilt = -lean * settings.tiltAmount;
         const turn = lean * settings.rotationAmount * (i % 2 ? -1 : 1);
-        const blur = depth * settings.blurAmount;
+        const blur = reduceMotion ? 0 : depth * settings.blurAmount;
         const dim = 1 - Math.pow(1 - dimStep, depth);
-        const transform = hasTilt
+        const transform = reduceMotion
+          ? ''
+          : hasTilt
           ? (depth < 0.0005
               ? ''
               : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`)
@@ -139,9 +145,11 @@ const ScrollStack = ({
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
         });
-        write(`filter${i}`, blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : '', value => {
-          card.style.filter = value;
-        });
+        if (settings.blurAmount > 0) {
+          write(`filter${i}`, blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : '', value => {
+            card.style.filter = value;
+          });
+        }
         write(`dim${i}`, dim.toFixed(3), value => {
           const shade = cachedShades[i];
           if (shade) {

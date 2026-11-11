@@ -192,15 +192,26 @@ const ProfileCard = ({
       wake();
     };
 
+    let cachedRect = null;
+
+    const measureRect = () => {
+      cachedRect = root.getBoundingClientRect();
+    };
+
     const aimAt = event => {
-      const rect = root.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      if (!cachedRect) measureRect();
+      const rect = cachedRect;
+      if (!rect || !rect.width || !rect.height) return;
       aim(((event.clientX - rect.left) / rect.width) * 2 - 1, ((event.clientY - rect.top) / rect.height) * 2 - 1);
     };
 
-    const release = () => aim(0, 0, false);
+    const release = () => {
+      cachedRect = null;
+      aim(0, 0, false);
+    };
 
     const onEnter = event => {
+      measureRect();
       if (event.pointerType === 'mouse') aimAt(event);
     };
     const onMove = event => {
@@ -210,6 +221,7 @@ const ProfileCard = ({
       if (event.pointerType === 'mouse') release();
     };
     const onDown = event => {
+      measureRect();
       if (event.pointerType === 'mouse') return;
       touchId = event.pointerId;
       aimAt(event);
@@ -230,6 +242,7 @@ const ProfileCard = ({
     const observer = new ResizeObserver(() => {
       size.width = root.offsetWidth;
       size.height = root.offsetHeight;
+      measureRect();
       write();
     });
     observer.observe(root);
