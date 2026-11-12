@@ -36,6 +36,7 @@ const STATIC_CERT_CARDS = certifications.map((cert) => (
           draggable={false}
           loading="eager"
           decoding="async"
+          fetchPriority="low"
         />
       </div>
 

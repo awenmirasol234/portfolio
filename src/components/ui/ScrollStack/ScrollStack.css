@@ -36,13 +36,29 @@
   background: #ffffff;
   color: #171717;
   border: 1px solid #E6E6E4;
+  contain: layout paint style;
   box-shadow:
     0 12px 36px -12px rgba(0, 0, 0, 0.14),
     0 2px 6px -1px rgba(0, 0, 0, 0.05);
   transform-origin: 50% 0;
-  will-change: transform, opacity;
   overflow: hidden;
   transition: border-color 0.2s ease;
+}
+
+.scroll-stack[data-stack-active] .scroll-stack-card {
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .scroll-stack-card {
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.14);
+  }
+
+  :is(.dark) .scroll-stack-card {
+    box-shadow:
+      0 10px 24px -10px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
 }
 
 @media (min-width: 768px) {
@@ -77,5 +93,8 @@
   background: #000;
   opacity: var(--scroll-stack-dim, 0);
   pointer-events: none;
+}
+
+.scroll-stack[data-stack-active] .scroll-stack-card__shade {
   will-change: opacity;
 }

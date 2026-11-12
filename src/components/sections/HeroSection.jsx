@@ -3,11 +3,12 @@ import { bio } from '@/data/bio';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
-function HeroSection() {
+function HeroSection({ ready = true }) {
   return (
     <section className="space-y-8">
       <AnimatedContent
         trigger="mount"
+        active={ready}
         distance={30}
         duration={0.9}
         stagger={0.12}
@@ -28,6 +29,7 @@ function HeroSection() {
       {/* Quick Action Row */}
       <AnimatedContent
         trigger="mount"
+        active={ready}
         distance={25}
         duration={0.8}
         delay={0.35}

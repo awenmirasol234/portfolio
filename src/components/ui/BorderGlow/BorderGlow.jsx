@@ -141,11 +141,13 @@ const BorderGlow = ({
     card.style.setProperty('--cursor-angle', `${angle.toFixed(2)}deg`);
   }, [getEdgeProximity, getCursorAngle]);
 
-  const handlePointerEnter = useCallback(() => {
+  const handlePointerEnter = useCallback((e) => {
+    if (e.pointerType === 'touch') return;
     measureRect();
   }, [measureRect]);
 
   const handlePointerMove = useCallback((e) => {
+    if (e.pointerType === 'touch') return;
     // Skip per-frame recalculations if reduced motion is requested
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return;
@@ -167,6 +169,9 @@ const BorderGlow = ({
   useEffect(() => {
     const card = cardRef.current;
     if (!card) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(hover: none) and (pointer: coarse)').matches) {
+      return undefined;
+    }
 
     const observer = new ResizeObserver(() => {
       measureRect();

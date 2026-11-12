@@ -190,9 +190,12 @@ const SkillBadge = React.memo(function SkillBadge({ item }) {
         <img
           src={item.icon}
           alt={item.name}
+          width="16"
+          height="16"
           className="w-4 h-4 object-contain transition-transform group-hover:scale-110"
           loading="eager"
           decoding="async"
+          fetchPriority="low"
         />
       </div>
       <span className="text-xs font-mono font-medium text-neutral-800 dark:text-neutral-200">

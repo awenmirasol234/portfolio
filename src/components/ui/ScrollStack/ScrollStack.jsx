@@ -89,6 +89,7 @@ const ScrollStack = ({
     let cachedOffset = 24;
     let lastWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
     let lastMeasuredHeight = typeof window !== 'undefined' ? window.innerHeight : 0;
+    let isActive = true;
 
     const readScroll = () => (windowed ? window.scrollY : root.scrollTop);
 
@@ -236,6 +237,7 @@ const ScrollStack = ({
     };
 
     const scheduleScroll = () => {
+      if (!isActive) return;
       if (!scrollFrame) scrollFrame = requestAnimationFrame(applyScroll);
     };
 
@@ -246,6 +248,29 @@ const ScrollStack = ({
     const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(root);
     observer.observe(inner);
+
+    let intersectionObserver = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      intersectionObserver = new IntersectionObserver(
+        entries => {
+          const nextActive = entries[entries.length - 1]?.isIntersecting ?? true;
+          if (nextActive === isActive) return;
+          isActive = nextActive;
+          if (isActive) {
+            root.setAttribute('data-stack-active', '');
+            scheduleScroll();
+          } else {
+            applyScroll();
+            root.removeAttribute('data-stack-active');
+          }
+        },
+        { rootMargin: '250px 0px' }
+      );
+      intersectionObserver.observe(root);
+    } else {
+      root.setAttribute('data-stack-active', '');
+    }
+
     target.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', scheduleMeasure);
     scheduleRef.current = scheduleMeasure;
@@ -255,6 +280,7 @@ const ScrollStack = ({
       cancelAnimationFrame(measureFrame);
       cancelAnimationFrame(scrollFrame);
       observer.disconnect();
+      intersectionObserver?.disconnect();
       target.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', scheduleMeasure);
       scheduleRef.current = null;

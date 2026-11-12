@@ -60,10 +60,22 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
     let rafId = null;
     let navDock = null;
     let sectionElements = null;
+    let cachedMaxScroll = 0;
+    let cachedNavBottom = 72;
+    let cachedHeadingDocTops = [];
 
     const queryElements = () => {
       navDock = document.querySelector('[data-navigation-dock]');
       sectionElements = sectionIds.map((id) => document.getElementById(id));
+      cachedMaxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      cachedNavBottom = navDock ? navDock.getBoundingClientRect().bottom : 72;
+      const scrollY = window.scrollY;
+      cachedHeadingDocTops = sectionElements.map((el) =>
+        el ? getSectionHeadingTop(el) + scrollY : Infinity
+      );
     };
 
     queryElements();
@@ -96,13 +108,8 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         lockRef.current = null;
       }
 
-      const maxScroll = Math.max(
-        0,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-
       // Activate trailing section (e.g. Contact / Footer) when scrolled to bottom of page
-      if (maxScroll > 0 && scrollY >= maxScroll - 24 && lastSectionId) {
+      if (cachedMaxScroll > 0 && scrollY >= cachedMaxScroll - 24 && lastSectionId) {
         startTransition(() => {
           setActiveSection((prev) => (prev === lastSectionId ? prev : lastSectionId));
         });
@@ -110,24 +117,19 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       }
 
       if (!navDock || !sectionElements) queryElements();
-      const navBottom = navDock ? navDock.getBoundingClientRect().bottom : 72;
       const readingOffset = Math.max(
         topOffset + 16,
         Math.min(160, Math.round(window.innerHeight * 0.2))
       );
-      const activationLine = navBottom + readingOffset;
+      const activationLine = cachedNavBottom + readingOffset;
 
       let current = '';
-      const len = sectionElements.length;
+      const len = sectionIds.length;
       for (let i = 0; i < len; i++) {
-        let el = sectionElements[i];
-        if (!el) {
-          el = document.getElementById(sectionIds[i]);
-          sectionElements[i] = el;
-        }
-        if (!el) continue;
+        const headingDocTop = cachedHeadingDocTops[i];
+        if (!Number.isFinite(headingDocTop)) continue;
 
-        if (getSectionHeadingTop(el) <= activationLine) {
+        if (headingDocTop - scrollY <= activationLine) {
           current = sectionIds[i];
         } else {
           break;

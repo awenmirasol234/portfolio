@@ -453,6 +453,8 @@ const GradientASCII = ({
   lightMode = false,
   fontFamily = DEFAULT_FONT,
   dpr,
+  targetFps = 30,
+  paused = false,
   className = '',
   style,
   ...rest
@@ -484,7 +486,9 @@ const GradientASCII = ({
     intro,
     lightMode,
     fontFamily: fontFamily || DEFAULT_FONT,
-    dpr
+    dpr,
+    targetFps: Math.max(1, targetFps || 30),
+    paused
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -532,6 +536,7 @@ const GradientASCII = ({
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const view = { width: 1, height: 1, ratio: 1 };
+    let cachedRect = null;
     const ramp = new Float32Array(MAX_COLORS * 3);
     const clickData = new Float32Array(MAX_CLICKS * 4);
     const clicks = [];
@@ -681,6 +686,7 @@ const GradientASCII = ({
 
     const resize = () => {
       const s = settingsRef.current;
+      cachedRect = null;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
       view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
@@ -696,8 +702,10 @@ const GradientASCII = ({
       const haloHeight = Math.max(1, Math.round(canvas.height / 4));
       sizeTarget(gl, haloA, haloWidth, haloHeight);
       sizeTarget(gl, haloB, haloWidth, haloHeight);
-      draw();
-      wake();
+      if (!s.paused) {
+        draw();
+        wake();
+      }
     };
 
     const updateInput = dt => {
@@ -732,8 +740,11 @@ const GradientASCII = ({
 
     const frame = now => {
       raf = 0;
-      if (disposed || !visible || document.hidden) return;
       const s = settingsRef.current;
+      if (disposed || !visible || document.hidden || s.paused) {
+        last = 0;
+        return;
+      }
       const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
       last = now;
       if (!reduce) {
@@ -747,8 +758,8 @@ const GradientASCII = ({
         frameSeed = (frameSeed + 1) % 97;
       }
       updateInput(dt);
-      // 30 fps is plenty for an ambient backdrop and halves GPU time
-      if (now - lastDraw >= 33) {
+      const frameInterval = 1000 / Math.max(1, s.targetFps || 30);
+      if (now - lastDraw >= frameInterval - 1) {
         lastDraw = now;
         draw();
       }
@@ -758,11 +769,15 @@ const GradientASCII = ({
     };
 
     function wake() {
-      if (!raf && !disposed && visible && !document.hidden) raf = requestAnimationFrame(frame);
+      const s = settingsRef.current;
+      if (!raf && !disposed && visible && !document.hidden && !s.paused) {
+        raf = requestAnimationFrame(frame);
+      }
     }
 
     const locate = event => {
-      const rect = container.getBoundingClientRect();
+      if (!cachedRect) cachedRect = container.getBoundingClientRect();
+      const rect = cachedRect;
       const x = (event.clientX - rect.left) / Math.max(1, rect.width);
       const y = 1 - (event.clientY - rect.top) / Math.max(1, rect.height);
       const aspect = rect.width / Math.max(1, rect.height);
@@ -772,9 +787,10 @@ const GradientASCII = ({
     };
 
     const onPointerMove = event => {
-      locate(event);
       const s = settingsRef.current;
-      if (!pointer.inside || !s.mouseInteraction || reduce) return;
+      if (!s.mouseInteraction || reduce || s.paused) return;
+      locate(event);
+      if (!pointer.inside) return;
       const head = trail[0];
       const gap = head ? Math.hypot(pointer.x - head.x, pointer.y - head.y) : Infinity;
       if (gap < TRAIL_STEP) return;
@@ -791,9 +807,10 @@ const GradientASCII = ({
     };
 
     const onPointerDown = event => {
-      locate(event);
       const s = settingsRef.current;
-      if (!pointer.inside || !s.clickEffect || reduce) return;
+      if (!s.clickEffect || !s.mouseInteraction || reduce || s.paused) return;
+      locate(event);
+      if (!pointer.inside) return;
       clicks.unshift({ x: pointer.x, y: pointer.y, age: 0 });
       if (clicks.length > MAX_CLICKS) clicks.pop();
       wake();
@@ -818,7 +835,19 @@ const GradientASCII = ({
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     resize();
-    wakeRef.current = wake;
+    wakeRef.current = () => {
+      const s = settingsRef.current;
+      const nextRatio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      if (nextRatio !== view.ratio) {
+        resize();
+        return;
+      }
+      if (!s.paused) {
+        last = 0;
+        draw();
+        wake();
+      }
+    };
 
     return () => {
       disposed = true;

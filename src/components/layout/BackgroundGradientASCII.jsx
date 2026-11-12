@@ -1,18 +1,34 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import GradientASCII from '@/components/ui/GradientASCII';
 import { useTheme } from '@/context/ThemeContext';
 
 // Static monochromatic color ramps for ASCII canvas shading
 const DARK_PALETTE = ['#0C0C0D', '#141416', '#232326', '#52525B', '#A1A1AA', '#E6E6E4'];
 const LIGHT_PALETTE = ['#F8F8F7', '#F0F0EE', '#D4D4D8', '#A1A1AA', '#52525B', '#18181B'];
+const MOBILE_QUERY = '(pointer: coarse), (max-width: 768px)';
 
-function BackgroundGradientASCII() {
+function BackgroundGradientASCII({ paused = false }) {
   const { isDark } = useTheme();
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia(MOBILE_QUERY).matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mql = window.matchMedia(MOBILE_QUERY);
+    const handleChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mql.matches);
+    mql.addEventListener('change', handleChange);
+    return () => mql.removeEventListener('change', handleChange);
+  }, []);
 
   const colors = isDark ? DARK_PALETTE : LIGHT_PALETTE;
   const glyphOpacity = isDark ? 0.32 : 0.24;
   const gradientOpacity = isDark ? 0.18 : 0.08;
-  const glow = isDark ? 0.08 : 0.0;
+  // Skip offscreen halo + blur FBO passes on mobile to stay within tight GPU budgets
+  const glow = isMobile ? 0.0 : isDark ? 0.08 : 0.0;
 
   return (
     <div className="w-full h-full relative">
@@ -29,11 +45,14 @@ function BackgroundGradientASCII() {
         softness={0.5}
         scale={1.1}
         flow={0.5}
-        mouseInteraction={true}
+        mouseInteraction={!isMobile}
         scrambleRadius={0.12}
-        clickEffect="wave"
+        clickEffect={isMobile ? 'none' : 'wave'}
         intro={true}
         lightMode={!isDark}
+        dpr={isMobile ? 1 : undefined}
+        targetFps={isMobile ? 24 : 30}
+        paused={paused}
         fontFamily='"JetBrains Mono", "Geist Mono", ui-monospace, monospace'
       />
     </div>

@@ -35,7 +35,7 @@ export default function App() {
 
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <Suspense fallback={null}>
-          <BackgroundGradientASCII />
+          <BackgroundGradientASCII paused={!heroReady} />
         </Suspense>
       </div>
 
@@ -43,7 +43,7 @@ export default function App() {
 
       <div className="relative z-10 w-full min-h-screen">
         <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-32 space-y-36 md:space-y-48 lg:space-y-56">
-          <HeroSection key={heroReady ? 'hero-ready' : 'hero-init'} />
+          <HeroSection ready={heroReady} />
           <ProjectsSection />
           <AboutSection />
           <ExperienceSection />

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-images-v1';
+const CACHE_NAME = 'portfolio-images-v2';
 const IMAGE_URL_PATTERN = /\/(images|icons|logos)\/|favicon\.svg/;
 
 self.addEventListener('install', (event) => {

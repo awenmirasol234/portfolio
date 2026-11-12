@@ -210,6 +210,7 @@ const CardSwap = forwardRef(
       const stage = stageRef.current;
       if (!root || !stage || !count) return undefined;
       const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      const hasHover = window.matchMedia?.('(hover: hover)').matches ?? true;
       const s0 = settingsRef.current;
 
       const deck = Array.from({ length: count }, (_, index) => ({
@@ -637,7 +638,7 @@ const CardSwap = forwardRef(
 
       let cachedBox = null;
       const invalidateBox = () => {
-        cachedBox = null;
+        if (cachedBox) cachedBox = null;
       };
       const getBox = () => {
         if (!cachedBox) {
@@ -663,7 +664,7 @@ const CardSwap = forwardRef(
 
       const onMove = event => {
         const s = settingsRef.current;
-        if (event.pointerType !== 'touch') {
+        if (event.pointerType !== 'touch' && hasHover) {
           const point = local(event);
           const nx = clamp((point.x / Math.max(1, point.w)) * 2 - 1, -1, 1);
           const ny = clamp((point.y / Math.max(1, point.h)) * 2 - 1, -1, 1);

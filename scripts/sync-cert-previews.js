@@ -205,7 +205,7 @@ async function main() {
             ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-            const dataUrl = canvas.toDataURL('image/webp', 0.88);
+            const dataUrl = canvas.toDataURL('image/webp', 0.80);
             return {
               origW: img.naturalWidth,
               origH: img.naturalHeight,

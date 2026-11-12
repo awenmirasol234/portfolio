@@ -41,6 +41,7 @@ const AnimatedContent = ({
   stagger = 0,
   staggerFrom = 'start',
   trigger = 'scroll',
+  active = true,
   once = true,
   scrub = false,
   disappearAfter = 0,
@@ -65,6 +66,94 @@ const AnimatedContent = ({
     if (typeof scroller === 'string') scroller = document.querySelector(scroller);
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    const canUseWaapiMount =
+      trigger === 'mount' &&
+      !scrub &&
+      wipe === 'none' &&
+      blur <= 0 &&
+      !rotate &&
+      !tilt &&
+      disappearAfter <= 0;
+
+    if (canUseWaapiMount) {
+      const targets = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
+      const horizontal = direction === 'horizontal';
+      const sign = reverse ? -1 : 1;
+      const offset = distance * sign;
+      const fromTransform = horizontal
+        ? `translate3d(${offset}px, 0, 0) scale(${scale})`
+        : `translate3d(0, ${offset}px, 0) scale(${scale})`;
+      const fromOpacity = animateOpacity ? initialOpacity : 1;
+
+      el.style.visibility = 'visible';
+
+      if (reduce) {
+        targets.forEach((node) => {
+          node.style.opacity = '';
+          node.style.transform = '';
+          node.style.willChange = '';
+        });
+        if (active) callbacksRef.current.onComplete?.();
+        return undefined;
+      }
+
+      if (!active) {
+        targets.forEach((node) => {
+          node.style.opacity = String(fromOpacity);
+          node.style.transform = fromTransform;
+        });
+        return undefined;
+      }
+
+      callbacksRef.current.onStart?.();
+      const baseDelayMs = Math.max(0, delay) * 1000;
+      const durationMs = Math.max(1, duration * 1000);
+      const staggerMs = Math.max(0, stagger) * 1000;
+      const count = targets.length;
+      let cancelled = false;
+
+      const animations = targets.map((node, index) => {
+        const orderIndex =
+          staggerFrom === 'end'
+            ? count - 1 - index
+            : staggerFrom === 'center'
+              ? Math.abs(index - (count - 1) / 2)
+              : index;
+        node.style.willChange = 'transform, opacity';
+        node.style.opacity = '';
+        node.style.transform = '';
+        return node.animate(
+          [
+            { transform: fromTransform, opacity: fromOpacity },
+            { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+          ],
+          {
+            duration: durationMs,
+            delay: baseDelayMs + orderIndex * staggerMs,
+            easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+            fill: 'both'
+          }
+        );
+      });
+
+      Promise.all(animations.map((anim) => anim.finished.catch(() => {}))).then(() => {
+        if (cancelled) return;
+        targets.forEach((node) => {
+          node.style.willChange = '';
+        });
+        animations.forEach((anim) => anim.cancel());
+        callbacksRef.current.onComplete?.();
+      });
+
+      return () => {
+        cancelled = true;
+        animations.forEach((anim) => anim.cancel());
+        targets.forEach((node) => {
+          node.style.willChange = '';
+        });
+      };
+    }
 
     const ctx = gsap.context(() => {
       const targets = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
@@ -120,7 +209,9 @@ const AnimatedContent = ({
 
       const settle = () => {
         if (scrub) return;
-        gsap.set(targets, { clearProps: mask ? 'filter,transform,maskImage,webkitMaskImage' : 'filter,transform' });
+        gsap.set(targets, {
+          clearProps: mask ? 'filter,transform,willChange,maskImage,webkitMaskImage' : 'filter,transform,willChange'
+        });
       };
 
       const disappear = () => {
@@ -142,7 +233,10 @@ const AnimatedContent = ({
 
       const tl = gsap.timeline({
         paused: true,
-        onStart: () => callbacksRef.current.onStart?.(),
+        onStart: () => {
+          gsap.set(targets, { willChange: 'transform, opacity' });
+          callbacksRef.current.onStart?.();
+        },
         onComplete: () => {
           callbacksRef.current.onComplete?.();
           settle();
@@ -152,7 +246,7 @@ const AnimatedContent = ({
       tl.fromTo(targets, from, to, scrub ? 0 : Math.max(delay, 0));
 
       if (trigger === 'mount') {
-        tl.play();
+        if (active) tl.play();
         return;
       }
 
@@ -205,6 +299,7 @@ const AnimatedContent = ({
     stagger,
     staggerFrom,
     trigger,
+    active,
     once,
     scrub,
     disappearAfter,

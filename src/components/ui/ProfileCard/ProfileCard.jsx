@@ -19,6 +19,7 @@ function DefaultContactIcon({ className = 'w-4 h-4' }) {
 const THEMES = {
   dark: {
     '--pc-frame': 'rgba(20, 20, 22, 0.75)',
+    '--pc-frame-solid': 'rgba(20, 20, 22, 0.94)',
     '--pc-frame-edge': 'rgba(255, 255, 255, 0.08)',
     '--pc-frame-highlight': 'rgba(255, 255, 255, 0.07)',
     '--pc-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
@@ -34,6 +35,7 @@ const THEMES = {
   },
   light: {
     '--pc-frame': 'rgba(248, 248, 247, 0.85)',
+    '--pc-frame-solid': 'rgba(248, 248, 247, 0.96)',
     '--pc-frame-edge': 'rgba(24, 24, 27, 0.07)',
     '--pc-frame-highlight': 'rgba(255, 255, 255, 0.95)',
     '--pc-frame-shadow': '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
@@ -63,7 +65,7 @@ const FOILS = {
 };
 
 const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>"
+  "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>"
 )}")`;
 
 // Tileable developer icon pattern SVG for holographic backdrop
@@ -107,8 +109,16 @@ const ProfileCard = ({
   className = ''
 }) => {
   const rootRef = useRef(null);
+  const bodyRef = useRef(null);
+  const photoRef = useRef(null);
+  const sheenRef = useRef(null);
+  const holoRef = useRef(null);
+  const holoGlowRef = useRef(null);
+  const holoShiftRef = useRef(null);
+  const glareRef = useRef(null);
+  const shadeRef = useRef(null);
   const engineRef = useRef(null);
-  const settings = { enableTilt, tiltStrength, parallax, intro };
+  const settings = { enableTilt, tiltStrength, parallax, intro, glare };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
@@ -125,25 +135,88 @@ const ProfileCard = ({
     let last = 0;
     let slowUntil = 0;
     let touchId = null;
+    let introDone = !settingsRef.current.intro || reduced;
 
     const write = () => {
-      const { enableTilt: tiltOn, tiltStrength: strength, parallax: depth } = settingsRef.current;
+      const { enableTilt: tiltOn, tiltStrength: strength, parallax: depth, glare: glareAmt } = settingsRef.current;
       const angle = tiltOn && !reduced ? strength : 0;
       const tilt = Math.min(1, Math.hypot(x.p, y.p));
-      const style = root.style;
-      style.setProperty('--pc-light-x', `${((x.p + 1) * 0.5 * size.width).toFixed(1)}px`);
-      style.setProperty('--pc-light-y', `${((y.p + 1) * 0.5 * size.height).toFixed(1)}px`);
-      style.setProperty('--pc-pointer-x', `${((x.p + 1) * 50).toFixed(2)}%`);
-      style.setProperty('--pc-pointer-y', `${((y.p + 1) * 50).toFixed(2)}%`);
-      style.setProperty('--pc-band-x', `${(50 + x.p * 15).toFixed(2)}%`);
-      style.setProperty('--pc-band-y', `${(50 + y.p * 15).toFixed(2)}%`);
-      style.setProperty('--pc-rotate-x', `${(y.p * angle).toFixed(3)}deg`);
-      style.setProperty('--pc-rotate-y', `${(-x.p * angle).toFixed(3)}deg`);
-      style.setProperty('--pc-shift-x', `${(x.p * (reduced ? 0 : depth)).toFixed(2)}px`);
-      style.setProperty('--pc-shift-y', `${(y.p * (reduced ? 0 : depth)).toFixed(2)}px`);
-      style.setProperty('--pc-reach', tilt.toFixed(4));
-      style.setProperty('--pc-tilt', (tilt * light.p).toFixed(4));
-      style.setProperty('--pc-active', light.p.toFixed(4));
+      const lightX = `${((x.p + 1) * 0.5 * size.width).toFixed(1)}px`;
+      const lightY = `${((y.p + 1) * 0.5 * size.height).toFixed(1)}px`;
+      const pointerX = `${((x.p + 1) * 50).toFixed(2)}%`;
+      const pointerY = `${((y.p + 1) * 50).toFixed(2)}%`;
+      const bandX = `${(50 + x.p * 15).toFixed(2)}%`;
+      const bandY = `${(50 + y.p * 15).toFixed(2)}%`;
+      const shiftX = (x.p * (reduced ? 0 : depth)).toFixed(2);
+      const shiftY = (y.p * (reduced ? 0 : depth)).toFixed(2);
+      const active = light.p;
+      const hidden = active <= 0.002;
+      const shadeHidden = tilt * active <= 0.002;
+
+      if (bodyRef.current) {
+        const rx = (y.p * angle).toFixed(3);
+        const ry = (-x.p * angle).toFixed(3);
+        bodyRef.current.style.transform =
+          angle === 0 || (Math.abs(y.p) < 0.0002 && Math.abs(x.p) < 0.0002)
+            ? ''
+            : `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+
+      if (photoRef.current) {
+        photoRef.current.style.transform =
+          reduced || depth === 0 || (Math.abs(x.p) < 0.0002 && Math.abs(y.p) < 0.0002)
+            ? ''
+            : `translate3d(${shiftX}px, ${shiftY}px, 0)`;
+      }
+
+      if (holoRef.current) {
+        const hs = holoRef.current.style;
+        hs.setProperty('--pc-pointer-x', pointerX);
+        hs.setProperty('--pc-pointer-y', pointerY);
+        hs.setProperty('--pc-band-x', bandX);
+        hs.setProperty('--pc-band-y', bandY);
+        hs.setProperty('--pc-shift-x', `${shiftX}px`);
+        hs.setProperty('--pc-shift-y', `${shiftY}px`);
+        hs.setProperty('--pc-reach', tilt.toFixed(4));
+        hs.setProperty('--pc-active', active.toFixed(4));
+      }
+
+      if (holoGlowRef.current) {
+        holoGlowRef.current.style.visibility = hidden ? 'hidden' : '';
+      }
+      if (holoShiftRef.current) {
+        holoShiftRef.current.style.visibility = hidden ? 'hidden' : '';
+      }
+
+      if (sheenRef.current) {
+        const ss = sheenRef.current.style;
+        ss.visibility = hidden ? 'hidden' : '';
+        if (!hidden) {
+          ss.setProperty('--pc-light-x', lightX);
+          ss.setProperty('--pc-light-y', lightY);
+          ss.setProperty('--pc-active', active.toFixed(4));
+        }
+      }
+
+      if (glareRef.current) {
+        const gs = glareRef.current.style;
+        gs.visibility = hidden ? 'hidden' : '';
+        if (!hidden) {
+          gs.setProperty('--pc-light-x', lightX);
+          gs.setProperty('--pc-light-y', lightY);
+          gs.setProperty('--pc-active', active.toFixed(4));
+        }
+      }
+
+      if (shadeRef.current) {
+        const sh = shadeRef.current.style;
+        sh.visibility = shadeHidden ? 'hidden' : '';
+        sh.opacity = shadeHidden ? '0' : (clamp(glareAmt, 0, 1) * tilt * active).toFixed(4);
+        if (!shadeHidden) {
+          sh.setProperty('--pc-light-x', lightX);
+          sh.setProperty('--pc-light-y', lightY);
+        }
+      }
     };
 
     const frame = now => {
@@ -174,12 +247,14 @@ const ProfileCard = ({
         y.p = y.target;
         light.p = light.target;
         write();
+        root.removeAttribute('data-animating');
         raf = 0;
       }
     };
 
     const wake = () => {
       if (raf) return;
+      root.setAttribute('data-animating', '');
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -248,21 +323,40 @@ const ProfileCard = ({
     observer.observe(root);
 
     engineRef.current = { aim, release, write };
+    write();
 
-    if (settingsRef.current.intro && !reduced) {
+    let intersectionObserver = null;
+    const startIntro = () => {
+      if (introDone) return;
+      introDone = true;
       x.p = 0.62;
       y.p = -0.55;
       light.p = 1;
       slowUntil = performance.now() + 1400;
       write();
       wake();
-    } else {
-      write();
+    };
+
+    if (!introDone && typeof IntersectionObserver !== 'undefined') {
+      intersectionObserver = new IntersectionObserver(
+        entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            startIntro();
+            intersectionObserver?.disconnect();
+            intersectionObserver = null;
+          }
+        },
+        { rootMargin: '100px 0px' }
+      );
+      intersectionObserver.observe(root);
+    } else if (!introDone) {
+      startIntro();
     }
 
     return () => {
       cancelAnimationFrame(raf);
       observer.disconnect();
+      intersectionObserver?.disconnect();
       root.removeEventListener('pointerenter', onEnter);
       root.removeEventListener('pointermove', onMove);
       root.removeEventListener('pointerleave', onLeave);
@@ -275,7 +369,7 @@ const ProfileCard = ({
 
   useEffect(() => {
     engineRef.current?.write();
-  }, [enableTilt, tiltStrength, parallax]);
+  }, [enableTilt, tiltStrength, parallax, glare]);
 
   const palette = theme === 'light' ? 'light' : 'dark';
   const foil = backdropColor ? ((isDark(backdropColor) ?? palette === 'dark') ? 'dark' : 'light') : palette;
@@ -305,15 +399,15 @@ const ProfileCard = ({
         '--pc-holo-detail': patternSource && foil === 'dark' ? 1 : 0
       }}
     >
-      <div className="profile-card__body">
+      <div ref={bodyRef} className="profile-card__body">
         <div className="profile-card__tile">
-          <span className="profile-card__sheen" />
-          <span className="profile-card__holo">
-            <span className="profile-card__holo-glow" />
-            <span className="profile-card__holo-shift" />
+          <span ref={sheenRef} className="profile-card__sheen" />
+          <span ref={holoRef} className="profile-card__holo">
+            <span ref={holoGlowRef} className="profile-card__holo-glow" />
+            <span ref={holoShiftRef} className="profile-card__holo-shift" />
           </span>
           {avatarUrl ? (
-            <img className="profile-card__photo" src={avatarUrl} alt={name || ''} loading="eager" decoding="async" draggable={false} />
+            <img ref={photoRef} className="profile-card__photo" src={avatarUrl} alt={name || ''} loading="eager" decoding="async" draggable={false} />
           ) : null}
           {(name || title) ? (
             <>
@@ -352,8 +446,8 @@ const ProfileCard = ({
           </div>
         ) : null}
 
-        <span className="profile-card__glare" />
-        <span className="profile-card__shade" />
+        <span ref={glareRef} className="profile-card__glare" />
+        <span ref={shadeRef} className="profile-card__shade" />
         <span className="profile-card__rim" />
       </div>
     </div>

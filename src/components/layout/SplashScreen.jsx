@@ -54,6 +54,9 @@ export default function SplashScreen({ onReveal, onComplete }) {
     }
 
     const progressObj = { value: 0 };
+    let lastProgressInt = -1;
+    let lastScrambleAt = 0;
+    let readyApplied = false;
 
     const ctx = gsap.context(() => {
       const masterTl = gsap.timeline();
@@ -65,16 +68,20 @@ export default function SplashScreen({ onReveal, onComplete }) {
         ease: 'power2.out',
         onUpdate: () => {
           const curVal = Math.floor(progressObj.value);
-          if (displayTextRef.current) {
+          const now = performance.now();
+          if (displayTextRef.current && (curVal === 100 || now - lastScrambleAt >= 45)) {
+            lastScrambleAt = now;
             displayTextRef.current.textContent = getDecryptedText(curVal);
           }
-          if (progressNumRef.current) {
+          if (progressNumRef.current && curVal !== lastProgressInt) {
+            lastProgressInt = curVal;
             progressNumRef.current.textContent = `[${String(curVal).padStart(3, '0')}%]`;
           }
           if (progressBarRef.current) {
-            progressBarRef.current.style.transform = `scaleX(${curVal / 100})`;
+            progressBarRef.current.style.transform = `scaleX(${progressObj.value / 100})`;
           }
-          if (statusLabelRef.current && curVal === 100) {
+          if (statusLabelRef.current && curVal === 100 && !readyApplied) {
+            readyApplied = true;
             statusLabelRef.current.textContent = 'READY';
             statusLabelRef.current.className = 'text-emerald-500 font-semibold';
           }
@@ -135,6 +142,7 @@ export default function SplashScreen({ onReveal, onComplete }) {
         <h1
           ref={displayTextRef}
           className="font-mono text-2xl sm:text-4xl md:text-5xl font-bold tracking-wider sm:tracking-widest text-neutral-900 dark:text-neutral-100 select-none uppercase"
+          style={{ contain: 'layout style' }}
         >
           {getDecryptedText(0)}
         </h1>
