@@ -210,7 +210,6 @@ const CardSwap = forwardRef(
       const stage = stageRef.current;
       if (!root || !stage || !count) return undefined;
       const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-      const now = performance.now();
       const s0 = settingsRef.current;
 
       const deck = Array.from({ length: count }, (_, index) => ({
@@ -226,6 +225,10 @@ const CardSwap = forwardRef(
         tilt: 0,
         top: 0,
         under: false,
+        settled: true,
+        lastTransform: '',
+        lastShadeHidden: null,
+        lastDeep: null,
         x: 0,
         y: 0,
         z: 0,
@@ -243,7 +246,9 @@ const CardSwap = forwardRef(
         scale: 1,
         hovered: false,
         overCard: false,
-        inView: true,
+        inView: false,
+        introPending: Boolean(intro && !reduce),
+        lastPerspectiveOrigin: '',
         drag: null,
         spread: 0,
         spreadV: 0,
@@ -289,7 +294,12 @@ const CardSwap = forwardRef(
       const write = (card, s) => {
         const { el, shade } = card;
         if (!el) return;
-        el.style.transform = `translate3d(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px, ${card.z.toFixed(2)}px) rotate(${card.r.toFixed(3)}deg) skewY(${s.skew}deg)`;
+        const skew = s.skew !== 0 ? ` skewY(${s.skew}deg)` : '';
+        const transform = `translate3d(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px, ${card.z.toFixed(2)}px) rotate(${card.r.toFixed(3)}deg)${skew}`;
+        if (card.lastTransform !== transform) {
+          el.style.transform = transform;
+          card.lastTransform = transform;
+        }
 
         const z = layerOf(card);
         if (card.lastZ !== z) {
@@ -313,7 +323,12 @@ const CardSwap = forwardRef(
         if (shade) {
           const depthT = clamp(card.p / Math.max(1, s.visible - 1), 0, 1);
           const shadeOpacity = (s.dim * 0.62 * depthT).toFixed(3);
-          if (card.lastShadeOpacity !== shadeOpacity) {
+          const shadeHidden = shadeOpacity === '0.000';
+          if (card.lastShadeHidden !== shadeHidden) {
+            shade.style.visibility = shadeHidden ? 'hidden' : '';
+            card.lastShadeHidden = shadeHidden;
+          }
+          if (!shadeHidden && card.lastShadeOpacity !== shadeOpacity) {
             shade.style.opacity = shadeOpacity;
             card.lastShadeOpacity = shadeOpacity;
           }
@@ -331,12 +346,23 @@ const CardSwap = forwardRef(
           else el.removeAttribute('data-front');
           card.lastFront = isFront;
         }
+
+        const isDeep = card.pos >= 3;
+        if (card.lastDeep !== isDeep) {
+          if (isDeep) el.setAttribute('data-deep', '');
+          else el.removeAttribute('data-deep');
+          card.lastDeep = isDeep;
+        }
       };
 
       const writeStage = s => {
-        const ox = s.bounds.originX + state.px;
-        const oy = s.bounds.originY + state.py;
-        stage.style.perspectiveOrigin = `${ox.toFixed(2)}px ${oy.toFixed(2)}px`;
+        const ox = Math.round((s.bounds.originX + state.px) * 2) / 2;
+        const oy = Math.round((s.bounds.originY + state.py) * 2) / 2;
+        const origin = `${ox}px ${oy}px`;
+        if (state.lastPerspectiveOrigin !== origin) {
+          stage.style.perspectiveOrigin = origin;
+          state.lastPerspectiveOrigin = origin;
+        }
       };
 
       const integrate = (card, target, omega, zeta, dt) => {
@@ -378,28 +404,60 @@ const CardSwap = forwardRef(
         const exitOmega = TAU * 1.9 * speed;
         let busy = false;
 
+        const prevSpread = state.spread;
         const spreadTarget = state.hovered && !reduce ? s.hoverSpread : 0;
-        [state.spread, state.spreadV] = scalar(state.spread, state.spreadV, spreadTarget, TAU * 1.4, 0.9, dt);
-        [state.px, state.pvx] = scalar(state.px, state.pvx, reduce ? 0 : state.tx, TAU * 1.1, 1, dt);
-        [state.py, state.pvy] = scalar(state.py, state.pvy, reduce ? 0 : state.ty, TAU * 1.1, 1, dt);
-        if (
-          Math.abs(state.spread - spreadTarget) > 0.0005 ||
-          Math.abs(state.spreadV) > 0.0005 ||
-          Math.abs(state.px - state.tx) > 0.05 ||
-          Math.abs(state.py - state.ty) > 0.05 ||
-          Math.abs(state.pvx) + Math.abs(state.pvy) > 0.05
-        ) {
+        const spreadMoving =
+          Math.abs(state.spread - spreadTarget) > 0.0005 || Math.abs(state.spreadV) > 0.0005;
+        if (spreadMoving) {
+          [state.spread, state.spreadV] = scalar(state.spread, state.spreadV, spreadTarget, TAU * 1.4, 0.9, dt);
           busy = true;
+        } else {
+          state.spread = spreadTarget;
+          state.spreadV = 0;
         }
-        writeStage(s);
+        const spreadChanged = Math.abs(state.spread - prevSpread) > 1e-6;
+
+        const targetPx = reduce ? 0 : state.tx;
+        const targetPy = reduce ? 0 : state.ty;
+        const parallaxMoving =
+          Math.abs(state.px - targetPx) > 0.05 ||
+          Math.abs(state.py - targetPy) > 0.05 ||
+          Math.abs(state.pvx) + Math.abs(state.pvy) > 0.05;
+        if (parallaxMoving) {
+          [state.px, state.pvx] = scalar(state.px, state.pvx, targetPx, TAU * 1.1, 1, dt);
+          [state.py, state.pvy] = scalar(state.py, state.pvy, targetPy, TAU * 1.1, 1, dt);
+          busy = true;
+          writeStage(s);
+        } else if (state.px !== targetPx || state.py !== targetPy || state.pvx !== 0 || state.pvy !== 0) {
+          state.px = targetPx;
+          state.py = targetPy;
+          state.pvx = 0;
+          state.pvy = 0;
+          writeStage(s);
+        }
 
         for (const card of deck) {
           if (card.phase === 'drag') {
             busy = true;
+            card.settled = false;
             write(card, s);
             continue;
           }
+          if (card.settled && !spreadChanged && card.hold <= time) {
+            continue;
+          }
           const target = targetOf(card, s, time);
+          if (reduce) {
+            Object.assign(card, target);
+            card.v = { x: 0, y: 0, z: 0, r: 0, p: 0 };
+            card.phase = 'rest';
+            card.top = 0;
+            card.under = false;
+            card.hold = 0;
+            card.settled = true;
+            write(card, s);
+            continue;
+          }
           const moving = card.phase === 'exit' || card.phase === 'enter';
           integrate(card, target, moving ? exitOmega : restOmega, moving ? 1 : restZeta, dt);
           if (card.phase === 'exit') {
@@ -418,10 +476,23 @@ const CardSwap = forwardRef(
               card.hold = 0;
             }
           }
-          if (card.hold > time || card.phase !== 'rest') busy = true;
-          for (const axis of AXES) {
-            const limit = axis === 'p' ? 0.005 : 0.08;
-            if (Math.abs(target[axis] - card[axis]) > limit || Math.abs(card.v[axis]) > limit) busy = true;
+          let cardBusy = card.hold > time || card.phase !== 'rest';
+          if (!cardBusy) {
+            for (const axis of AXES) {
+              const limit = axis === 'p' ? 0.005 : 0.08;
+              if (Math.abs(target[axis] - card[axis]) > limit || Math.abs(card.v[axis]) > limit) {
+                cardBusy = true;
+                break;
+              }
+            }
+          }
+          if (cardBusy) {
+            busy = true;
+            card.settled = false;
+          } else {
+            Object.assign(card, target);
+            card.v = { x: 0, y: 0, z: 0, r: 0, p: 0 };
+            card.settled = true;
           }
           write(card, s);
         }
@@ -430,6 +501,7 @@ const CardSwap = forwardRef(
           state.raf = requestAnimationFrame(frame);
         } else {
           state.last = 0;
+          stage.removeAttribute('data-animating');
           for (const card of deck) {
             if (card.top && card.phase === 'rest') card.top = 0;
           }
@@ -437,7 +509,41 @@ const CardSwap = forwardRef(
       };
 
       const wake = () => {
-        if (!state.raf) state.raf = requestAnimationFrame(frame);
+        if (state.raf || !state.inView || document.visibilityState === 'hidden') return;
+        stage.setAttribute('data-animating', '');
+        state.raf = requestAnimationFrame(frame);
+      };
+
+      const pauseMotion = () => {
+        if (state.raf) {
+          cancelAnimationFrame(state.raf);
+          state.raf = 0;
+        }
+        state.last = 0;
+        stage.removeAttribute('data-animating');
+        state.queue.forEach(clearTimeout);
+        state.queue = [];
+        if (state.introPending) return;
+        const s = settingsRef.current;
+        state.spread = 0;
+        state.spreadV = 0;
+        state.px = 0;
+        state.py = 0;
+        state.pvx = 0;
+        state.pvy = 0;
+        writeStage(s);
+        for (const card of deck) {
+          if (card.phase === 'drag') continue;
+          card.phase = 'rest';
+          card.top = 0;
+          card.under = false;
+          card.hold = 0;
+          card.nudge = 0;
+          card.v = { x: 0, y: 0, z: 0, r: 0, p: 0 };
+          Object.assign(card, slot(card.pos, s));
+          card.settled = true;
+          write(card, s);
+        }
       };
 
       const paused = () => {
@@ -473,6 +579,7 @@ const CardSwap = forwardRef(
           card.from = card.pos;
           card.pos = position;
           card.hold = time + Math.max(0, position) * stagger;
+          card.settled = false;
         });
       };
 
@@ -492,6 +599,7 @@ const CardSwap = forwardRef(
           front.under = false;
           front.nudge = 0;
           front.hold = 0;
+          front.settled = false;
           if (options.velocity) {
             front.v.x = options.velocity.x;
             front.v.y = options.velocity.y;
@@ -505,9 +613,13 @@ const CardSwap = forwardRef(
           back.under = true;
           back.nudge = 0;
           back.hold = 0;
+          back.settled = false;
         }
         deck.forEach(card => {
-          if (card.phase === 'rest') card.nudge = 0;
+          if (card.phase === 'rest') {
+            if (card.nudge !== 0) card.settled = false;
+            card.nudge = 0;
+          }
         });
         s.onChange?.(state.order[0]);
         wake();
@@ -524,12 +636,12 @@ const CardSwap = forwardRef(
       };
 
       let cachedBox = null;
-      let cachedBoxTime = 0;
+      const invalidateBox = () => {
+        cachedBox = null;
+      };
       const getBox = () => {
-        const now = performance.now();
-        if (!cachedBox || now - cachedBoxTime > 300) {
+        if (!cachedBox) {
           cachedBox = root.getBoundingClientRect();
-          cachedBoxTime = now;
         }
         return cachedBox;
       };
@@ -592,7 +704,10 @@ const CardSwap = forwardRef(
         while (drag.samples.length > 2 && time - drag.samples[0].t > 90) drag.samples.shift();
         const progress = clamp(Math.hypot(dx, dy) / (Math.min(s.width, s.height) * 0.3), 0, 1);
         const next = deck[state.order[1]];
-        if (next && next.phase === 'rest') next.nudge = -0.22 * progress;
+        if (next && next.phase === 'rest') {
+          next.nudge = -0.22 * progress;
+          next.settled = false;
+        }
         wake();
       };
 
@@ -650,11 +765,15 @@ const CardSwap = forwardRef(
         const distance = Math.hypot(offset.x, offset.y);
         const fling = Math.hypot(velocity.x, velocity.y);
         const next = deck[state.order[1]];
-        if (next) next.nudge = 0;
+        if (next) {
+          next.nudge = 0;
+          next.settled = false;
+        }
         if (event.type !== 'pointercancel' && (distance > Math.min(s.width, s.height) * 0.3 || fling > 700)) {
           const aim = { x: offset.x + velocity.x * 0.12, y: offset.y + velocity.y * 0.12 };
           const length = Math.hypot(aim.x, aim.y) || 1;
           card.phase = 'rest';
+          card.settled = false;
           shift(1, {
             dir: { x: aim.x / length, y: aim.y / length },
             tilt: card.r,
@@ -662,6 +781,7 @@ const CardSwap = forwardRef(
           });
         } else {
           card.phase = 'rest';
+          card.settled = false;
           card.v.x = velocity.x;
           card.v.y = velocity.y;
           wake();
@@ -685,7 +805,27 @@ const CardSwap = forwardRef(
         }
       };
 
-      const onVisibility = () => schedule();
+      const onVisibility = () => {
+        if (document.visibilityState === 'hidden') pauseMotion();
+        schedule();
+      };
+
+      const startIntro = () => {
+        if (!state.introPending) return;
+        state.introPending = false;
+        const s = settingsRef.current;
+        const t = performance.now();
+        deck.forEach(card => {
+          card.from = 0;
+          card.hold = t + (card.pos * 70) / s.speed;
+          Object.assign(card, slot(0, s));
+          card.settled = false;
+          write(card, s);
+        });
+        stage.style.opacity = '';
+        stage.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+        wake();
+      };
 
       apiRef.current = {
         next: () => shift(1),
@@ -699,6 +839,8 @@ const CardSwap = forwardRef(
             if (el === card.el && shade === card.shade) return;
             card.el = el;
             card.shade = shade;
+            card.lastTransform = '';
+            card.settled = false;
             write(card, s);
             changed = true;
           });
@@ -711,35 +853,45 @@ const CardSwap = forwardRef(
         }
       };
 
-      if (intro && !reduce) {
-        deck.forEach(card => {
-          card.from = 0;
-          card.hold = now + (card.pos * 70) / s0.speed;
-        });
-        stage.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
-      } else {
-        deck.forEach(card => {
-          Object.assign(card, slot(card.pos, s0));
-        });
-      }
+      deck.forEach(card => {
+        Object.assign(card, slot(card.pos, s0));
+        card.settled = true;
+      });
       fit();
       writeStage(s0);
       deck.forEach(card => write(card, s0));
-      wake();
+      if (state.introPending) {
+        stage.style.opacity = '0';
+      }
 
       const resizeObserver = new ResizeObserver(fit);
       resizeObserver.observe(root);
-      const intersectionObserver = new IntersectionObserver(entries => {
-        state.inView = entries[entries.length - 1]?.isIntersecting ?? true;
-        schedule();
-      });
-      intersectionObserver.observe(root);
+      let intersectionObserver = null;
+      if (typeof IntersectionObserver !== 'undefined') {
+        intersectionObserver = new IntersectionObserver(entries => {
+          const inView = entries[entries.length - 1]?.isIntersecting ?? true;
+          state.inView = inView;
+          if (inView) {
+            if (state.introPending) startIntro();
+            schedule();
+          } else {
+            pauseMotion();
+            schedule();
+          }
+        });
+        intersectionObserver.observe(root);
+      } else {
+        state.inView = true;
+        if (state.introPending) startIntro();
+      }
+      root.addEventListener('pointerenter', invalidateBox, { passive: true });
       root.addEventListener('pointermove', onMove, { passive: true });
       root.addEventListener('pointerleave', onLeave, { passive: true });
       root.addEventListener('pointerdown', onDown, { passive: true });
       root.addEventListener('pointerup', onUp, { passive: true });
       root.addEventListener('pointercancel', onUp, { passive: true });
       root.addEventListener('click', onClick);
+      window.addEventListener('scroll', invalidateBox, { passive: true });
       document.addEventListener('visibilitychange', onVisibility);
       schedule();
 
@@ -748,13 +900,15 @@ const CardSwap = forwardRef(
         clearTimeout(state.timer);
         state.queue.forEach(clearTimeout);
         resizeObserver.disconnect();
-        intersectionObserver.disconnect();
+        intersectionObserver?.disconnect();
+        root.removeEventListener('pointerenter', invalidateBox);
         root.removeEventListener('pointermove', onMove);
         root.removeEventListener('pointerleave', onLeave);
         root.removeEventListener('pointerdown', onDown);
         root.removeEventListener('pointerup', onUp);
         root.removeEventListener('pointercancel', onUp);
         root.removeEventListener('click', onClick);
+        window.removeEventListener('scroll', invalidateBox);
         document.removeEventListener('visibilitychange', onVisibility);
         apiRef.current = null;
       };

@@ -40,6 +40,7 @@
   border-radius: var(--swap-radius);
   overflow: hidden;
   isolation: isolate;
+  contain: layout style;
   box-shadow: var(--swap-shadow);
   pointer-events: auto;
   user-select: none;
@@ -47,7 +48,14 @@
   touch-action: pan-y;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+.card-swap-stage[data-animating] .card-swap-slot {
   will-change: transform;
+}
+
+.card-swap-slot[data-deep] {
+  box-shadow: none;
 }
 
 .card-swap:focus-visible .card-swap-slot[data-front] {
@@ -71,8 +79,7 @@
   height: 100%;
   box-sizing: border-box;
   border-radius: inherit;
-  overflow: hidden;
-  isolation: isolate;
+  contain: layout paint style;
   background: var(--swap-tile);
   color: var(--swap-ink);
 }

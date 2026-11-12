@@ -28,7 +28,7 @@ const STATIC_CERT_CARDS = certifications.map((cert) => (
         </span>
       </div>
 
-      <div className="relative flex-1 my-2.5 sm:my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)] shadow-inner">
+      <div className="relative flex-1 my-2.5 sm:my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)]">
         <img
           src={cert.thumbnail}
           alt={cert.title}
@@ -101,7 +101,12 @@ function CertificationsSection() {
 
       <div className="w-full flex flex-col items-center">
         {/* 3D Card Stack Stage - Self-adjusts bounds via CardSwap internal container fitting */}
-        <div className="w-full h-[395px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden">
+        <div
+          className="w-full h-[395px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden"
+          onMouseEnter={handlePreloadActiveCert}
+          onFocus={handlePreloadActiveCert}
+          onPointerDown={handlePreloadActiveCert}
+        >
           <CardSwap
             ref={cardSwapRef}
             width={580}
@@ -110,7 +115,7 @@ function CertificationsSection() {
             verticalDistance={45}
             depth={90}
             skewAmount={0}
-            visibleCards={8}
+            visibleCards={5}
             cardRadius={18}
             delay={4000}
             speed={1.35}
