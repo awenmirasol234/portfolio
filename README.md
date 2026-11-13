@@ -3,7 +3,7 @@
 > **Full-Stack Developer building software that delivers.**  
 > *“The goal isn't to work harder. The goal is to build systems that work for you.”*
 
-A modern, high-performance developer portfolio built with **React 19**, **Vite 6**, **Tailwind CSS**, **GSAP**, and **React Bits**. Designed around a **Modern Editorial Monochromatic (Paper & Carbon)** aesthetic, complete content-code separation via pure ES modules in `data/`, and interactive 3D and canvas effects.
+A modern, high-performance developer portfolio built with **React 19**, **Vite 6**, **Tailwind CSS**, **GSAP**, and **React Bits**. Designed around a **Modern Editorial Monochromatic (Paper & Carbon)** aesthetic, complete content-code separation via pure ES modules in `src/data/`, and interactive 3D and canvas effects.
 
 ---
 
@@ -48,7 +48,10 @@ portfolio/
 │   ├── icons/                  # High-resolution technology SVGs
 │   ├── images/                 # Optimized WebP assets (avatar, project mocks)
 │   ├── logos/                  # Institutional logos (ctu-logo.svg)
-│   └── resume.pdf              # Curriculum vitae
+│   ├── resume.pdf              # Curriculum vitae
+│   ├── sw.js                   # Service Worker for image & asset caching
+│   └── _headers                # Static hosting cache headers
+├── scripts/                    # Certificate preview sync & policy tests
 ├── src/
 │   ├── main.jsx                # Single React root entry point with ThemeProvider
 │   ├── App.jsx                 # Top-level orchestrator & section spacing
@@ -135,18 +138,18 @@ npm run preview
 
 ## Customizing Content
 
-All portfolio content is decoupled from layout components and lives in `data/`:
+All portfolio content is decoupled from layout components and lives in `src/data/`:
 
 | File | What to Customize |
 | :--- | :--- |
-| `data/bio.js` | Name, headline, mission, location, email, and social links |
-| `data/projects.js` | Project titles, tags, descriptions, live demo links, and GitHub URLs |
-| `data/experience.js` | Job history, company names, periods, and key achievements |
-| `data/skills.js` | Technologies, tools, and icon paths |
-| `data/certifications.js` | Certificate titles, issuers, dates, and preview WebP images |
-| `data/education.js` | University, degree, dates, and summary |
-| `data/faqs.js` | Free Systems Session questions and workflow answers |
-| `data/navigation.js` | Navigation links, labels, and anchor targets |
+| `src/data/bio.js` | Name, headline, mission, location, email, CTA copy, and social links |
+| `src/data/projects.js` | Project titles, tags, descriptions, live demo links, and GitHub URLs |
+| `src/data/experience.js` | Job history, company names, periods, and key achievements |
+| `src/data/skills.js` | Technologies, tools, and icon paths |
+| `src/data/certifications.js` | Certificate titles, issuers, dates, and preview WebP images |
+| `src/data/education.js` | University, degree, dates, and summary |
+| `src/data/faqs.js` | Free Systems Session questions and workflow answers |
+| `src/data/navigation.js` | Navigation links, labels, and anchor targets |
 
 > **Asset Convention**: All image and icon paths in `data/` are root-absolute (`/icons/flutter.svg`, `/images/avatar/avatar.webp`) and correspond directly to files inside `public/`.
 

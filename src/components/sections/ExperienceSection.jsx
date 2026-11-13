@@ -2,18 +2,12 @@ import React from 'react';
 import { experience } from '@/data/experience';
 import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
+import SectionHeader from '@/components/ui/SectionHeader';
 
 function ExperienceSection() {
   return (
     <section id={SECTION_IDS.EXPERIENCE} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
-      <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-          Track Record
-        </span>
-        <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-          Experience
-        </h2>
-      </div>
+      <SectionHeader eyebrow="Track Record" title="Experience" />
 
       <AnimatedContent
         trigger="scroll"

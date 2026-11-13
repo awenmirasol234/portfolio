@@ -1,5 +1,6 @@
 import React from 'react';
 import { bio } from '@/data/bio';
+import { SECTION_IDS } from '@/data/navigation';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
@@ -37,7 +38,7 @@ function HeroSection({ ready = true }) {
       >
         <div className="flex flex-wrap items-center gap-3 pt-4">
           <a
-            href="#projects"
+            href={`#${SECTION_IDS.PROJECTS}`}
             className="px-6 py-3 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity"
           >
             Explore Work ↓

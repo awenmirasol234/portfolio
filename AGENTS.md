@@ -6,7 +6,7 @@ Welcome to the **Al Duane Mirasol Portfolio** codebase. This file serves as the 
 
 ## 1. Quick-Start & Command Reference
 
-Always use these exact scripts defined in [`package.json`](file:///c:/Dev/portfolio/package.json):
+Always use these exact scripts defined in [`package.json`](file:///c:/Users/awen/Projects/portfolio/package.json):
 
 ```bash
 # Start local development server with Vite HMR (http://localhost:5173)
@@ -116,11 +116,11 @@ When editing or extending code in this repository, **strictly adhere to these pr
 
 ### Rule 1: Content Separation Protocol
 - **DO NOT** hardcode portfolio data (projects, skills, job history, names, social URLs) inside JSX components.
-- **DO** place and edit all data inside [`src/data/`](file:///c:/Dev/portfolio/src/data/). UI components must read data via ES module imports.
-- Detailed field schemas for every content type are documented in [`docs/ADDING_DATA.md`](file:///c:/Dev/portfolio/docs/ADDING_DATA.md).
+- **DO** place and edit all data inside [`src/data/`](file:///c:/Users/awen/Projects/portfolio/src/data/). UI components must read data via ES module imports.
+- Detailed field schemas for every content type are documented in [`docs/ADDING_DATA.md`](file:///c:/Users/awen/Projects/portfolio/docs/ADDING_DATA.md).
 
 ### Rule 2: Static Asset Path Convention
-- All assets in [`public/`](file:///c:/Dev/portfolio/public/) are served from the web root (`/`).
+- All assets in [`public/`](file:///c:/Users/awen/Projects/portfolio/public/) are served from the web root (`/`).
 - **ALWAYS** reference assets using root-relative paths:
   - Correct: `'/images/projects/stockwise-thumbnail.webp'`
   - Correct: `'/icons/typescript.svg'`
@@ -131,14 +131,14 @@ When editing or extending code in this repository, **strictly adhere to these pr
 - **Attributes**:
   - **ALWAYS** specify `decoding="async"` on `<img>` tags to keep raster decompression off the main thread.
   - **DO NOT** use `loading="lazy"` on display images (project thumbnails, certificate previews, avatars, modal previews, logos/badges). Keep them `loading="eager"` so they render instantly with zero scroll/modal pop-in.
-- **Service Worker**: Static assets (`/images/`, `/icons/`, `/logos/`, `favicon.svg`) are intercepted by [`public/sw.js`](file:///c:/Dev/portfolio/public/sw.js) using a Stale-While-Revalidate strategy cached under `portfolio-images-v1`.
-- **Preloading**: When introducing modals with high-res media (e.g. `CertModal`), call `preloadImage(cert.fullImage)` on card hover/focus via [`src/lib/imageCache.js`](file:///c:/Dev/portfolio/src/lib/imageCache.js) to guarantee 0ms pop-in.
+- **Service Worker**: Static assets (`/images/`, `/icons/`, `/logos/`, `favicon.svg`) are intercepted by [`public/sw.js`](file:///c:/Users/awen/Projects/portfolio/public/sw.js) using a Stale-While-Revalidate strategy cached under `portfolio-images-v2`.
+- **Preloading**: When introducing modals with high-res media (e.g. `CertModal`), call `preloadImage(cert.fullImage)` on card hover/focus via [`src/lib/imageCache.js`](file:///c:/Users/awen/Projects/portfolio/src/lib/imageCache.js) to guarantee 0ms pop-in.
 
 ### Rule 4: Monochromatic Editorial Design System
 - The UI follows a **Modern Editorial Monochromatic (Paper & Carbon)** design aesthetic:
   - **Paper (Light)**: Canvas `#F8F8F7`, Card `#FFFFFF`, Subtle `#F0F0EE`, Border `#E6E6E4`.
   - **Carbon (Dark)**: Canvas `#0C0C0D`, Card `#141416`, Subtle `#1A1A1D`, Border `#232326`.
-- **Dark Mode is Default**: Configured via class `dark` on `<html>`. The theme is reactively managed by [`useTheme()`](file:///c:/Dev/portfolio/src/context/ThemeContext.jsx).
+- **Dark Mode is Default**: Configured via class `dark` on `<html>`. The theme is reactively managed by [`useTheme()`](file:///c:/Users/awen/Projects/portfolio/src/context/ThemeContext.jsx).
 - **DO NOT** introduce saturated rainbow accents, neon gradients, or generic templated UI styles.
 - **Typography hierarchy**:
   - Serif headings: `font-serif` (Fraunces)
@@ -168,7 +168,7 @@ When editing or extending code in this repository, **strictly adhere to these pr
 ### Recipe A: Adding a New Project
 1. Convert project screenshot/mock to `.webp` format (recommended: `1200×675` or `800×450`, ~50–120 KB).
 2. Save to `public/images/projects/<slug>-thumbnail.webp`.
-3. Open [`src/data/projects.js`](file:///c:/Dev/portfolio/src/data/projects.js) and prepend or append the project object:
+3. Open [`src/data/projects.js`](file:///c:/Users/awen/Projects/portfolio/src/data/projects.js) and prepend or append the project object:
    ```javascript
    {
      id: 7, // Increment numeric ID
@@ -203,7 +203,7 @@ When editing or extending code in this repository, **strictly adhere to these pr
    npm run certs:sync
    ```
    *This automatically generates a 0.5x preview in `public/images/certificates/previews/<slug>.webp` using headless Chrome/Edge CDP.*
-3. Open [`src/data/certifications.js`](file:///c:/Dev/portfolio/src/data/certifications.js) and append the credential:
+3. Open [`src/data/certifications.js`](file:///c:/Users/awen/Projects/portfolio/src/data/certifications.js) and append the credential:
    ```javascript
    {
      id: 8,
@@ -220,7 +220,7 @@ When editing or extending code in this repository, **strictly adhere to these pr
 
 ### Recipe C: Adding a New Skill
 1. Place the technology SVG icon in `public/icons/<tech-name>.svg`.
-2. Open [`src/data/skills.js`](file:///c:/Dev/portfolio/src/data/skills.js) and add the item under the appropriate category (`Languages`, `Frameworks`, `Data & APIs`, `DevOps`, or `Tools`):
+2. Open [`src/data/skills.js`](file:///c:/Users/awen/Projects/portfolio/src/data/skills.js) and add the item under the appropriate category (`Languages`, `Frameworks`, `Data & APIs`, `DevOps`, or `Tools`):
    ```javascript
    { name: 'GraphQL', icon: '/icons/graphql.svg' }
    ```

@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
+import SectionHeader from '@/components/ui/SectionHeader';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { useTheme } from '@/context/ThemeContext';
@@ -23,14 +24,7 @@ function AboutSection() {
   const { theme } = useTheme();
   return (
     <section id={SECTION_IDS.ABOUT} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
-      <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-          Profile
-        </span>
-        <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-          About the Developer
-        </h2>
-      </div>
+      <SectionHeader eyebrow="Profile" title="About the Developer" />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start md:items-center">
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
@@ -39,8 +33,8 @@ function AboutSection() {
               <ProfileCard
                 name={bio.name}
                 title={bio.role}
-                handle="awenmirasol234"
-                status="Available for roles"
+                handle={bio.handle}
+                status={bio.status}
                 statusColor="#22c55e"
                 contactText="Email"
                 avatarUrl={bio.avatar}
@@ -67,7 +61,7 @@ function AboutSection() {
               Background & Approach
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
-              “I turn technical requirements into well-structured software, focusing on clean architecture, seamless integration, and long-term maintainability.”
+              “{bio.aboutQuote}”
             </h3>
           </div>
 

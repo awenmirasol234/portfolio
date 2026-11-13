@@ -1,5 +1,6 @@
 import React, { useState, useCallback, Suspense, lazy } from 'react';
 import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
+import SectionHeader from '@/components/ui/SectionHeader';
 import { projects, defaultServiceHighlights } from '@/data/projects';
 import { SECTION_IDS } from '@/data/navigation';
 import { ServiceIcon } from '@/components/ui/Icons';
@@ -29,18 +30,11 @@ function ProjectsSection() {
 
   return (
     <section id={SECTION_IDS.PROJECTS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
-      <div className="pb-4 border-b border-paper-border dark:border-carbon-border">
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-          Catalogue / Index
-        </span>
-        <h2 className="font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-          Selected Works
-        </h2>
-      </div>
+      <SectionHeader eyebrow="Catalogue / Index" title="Selected Works" />
 
       {(!projects || projects.length === 0) ? (
         <div className="w-full h-72 flex items-center justify-center rounded-2xl border border-dashed border-paper-border dark:border-carbon-border text-neutral-500 text-xs font-mono">
-          No projects match the selected filter.
+          No projects available.
         </div>
       ) : (
         <div className="relative w-full">

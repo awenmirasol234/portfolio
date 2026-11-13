@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import BorderGlow from '@/components/ui/BorderGlow';
 import AnimatedContent from '@/components/ui/AnimatedContent';
+import SectionHeader from '@/components/ui/SectionHeader';
 import { education } from '@/data/education';
 import { faqs } from '@/data/faqs';
 import { SECTION_IDS } from '@/data/navigation';
@@ -94,14 +95,7 @@ function EducationFaqSection() {
         threshold={0.1}
         className="lg:col-span-5 space-y-6"
       >
-        <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-            Academic
-          </span>
-          <h2 className="font-serif text-2xl md:text-3xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-            Education
-          </h2>
-        </div>
+        <SectionHeader eyebrow="Academic" title="Education" bordered={false} compact />
 
         <div className="space-y-4">
           {education.map((edu) => (
@@ -119,14 +113,7 @@ function EducationFaqSection() {
         threshold={0.1}
         className="lg:col-span-7 space-y-6"
       >
-        <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-            Queries
-          </span>
-          <h2 className="font-serif text-2xl md:text-3xl font-normal text-neutral-900 dark:text-neutral-50 mt-1">
-            Frequently Asked Questions
-          </h2>
-        </div>
+        <SectionHeader eyebrow="Queries" title="Frequently Asked Questions" bordered={false} compact />
 
         <div className="space-y-3">
           {faqs.map((faq) => (
