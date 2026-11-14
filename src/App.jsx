@@ -1,4 +1,5 @@
 import React, { useState, useCallback, Suspense, lazy } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -19,7 +20,13 @@ export default function App() {
   const [splashComplete, setSplashComplete] = useState(false);
 
   const handleRevealHero = useCallback(() => setHeroReady(true), []);
-  const handleSplashComplete = useCallback(() => setSplashComplete(true), []);
+  const handleSplashComplete = useCallback(() => {
+    setSplashComplete(true);
+    // Recalculate ScrollTrigger positions once body overflow:hidden lock is removed
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+  }, []);
 
   // Prevent page scroll while splash screen animation runs
   useScrollLock(!splashComplete);

@@ -84,10 +84,10 @@ function SkillsSection() {
 
       <AnimatedContent
         trigger="scroll"
-        distance={35}
-        duration={0.8}
-        stagger={0.12}
-        threshold={0.1}
+        distance={30}
+        duration={0.5}
+        stagger={0.05}
+        threshold={0.02}
         className="grid grid-cols-1 lg:grid-cols-12 gap-6"
       >
         {SKILL_PANELS.map((panel) => (

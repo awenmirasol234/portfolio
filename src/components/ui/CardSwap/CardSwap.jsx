@@ -869,17 +869,20 @@ const CardSwap = forwardRef(
       resizeObserver.observe(root);
       let intersectionObserver = null;
       if (typeof IntersectionObserver !== 'undefined') {
-        intersectionObserver = new IntersectionObserver(entries => {
-          const inView = entries[entries.length - 1]?.isIntersecting ?? true;
-          state.inView = inView;
-          if (inView) {
-            if (state.introPending) startIntro();
-            schedule();
-          } else {
-            pauseMotion();
-            schedule();
-          }
-        });
+        intersectionObserver = new IntersectionObserver(
+          entries => {
+            const inView = entries[entries.length - 1]?.isIntersecting ?? true;
+            state.inView = inView;
+            if (inView) {
+              if (state.introPending) startIntro();
+              schedule();
+            } else {
+              pauseMotion();
+              schedule();
+            }
+          },
+          { rootMargin: '300px 0px' }
+        );
         intersectionObserver.observe(root);
       } else {
         state.inView = true;

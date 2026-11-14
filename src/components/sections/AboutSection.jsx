@@ -1,24 +1,15 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { useTheme } from '@/context/ThemeContext';
-
-const ProfileCard = lazy(() => import('@/components/ui/ProfileCard'));
+import ProfileCard from '@/components/ui/ProfileCard';
 
 // Stable contact handler to avoid ProfileCard re-renders
 const handleContactClick = () => {
   window.location.href = `mailto:${bio.email}`;
 };
-
-// Aspect-ratio placeholder prevents Cumulative Layout Shift (CLS) while ProfileCard loads
-const ProfileCardFallback = (
-  <div
-    className="w-full aspect-[340/480] rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border animate-pulse"
-    aria-hidden="true"
-  />
-);
 
 function AboutSection() {
   const { theme } = useTheme();
@@ -29,29 +20,27 @@ function AboutSection() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start md:items-center">
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
           <div className="w-full max-w-[340px] overflow-hidden rounded-2xl">
-            <Suspense fallback={ProfileCardFallback}>
-              <ProfileCard
-                name={bio.name}
-                title={bio.role}
-                handle={bio.handle}
-                status={bio.status}
-                statusColor="#22c55e"
-                contactText="Email"
-                avatarUrl={bio.avatar}
-                iconPattern={true}
-                holo={0.75}
-                glare={0.45}
-                tiltStrength={12}
-                parallax={8}
-                radius={16}
-                enableTilt={true}
-                intro={false}
-                showUserInfo={true}
-                theme={theme}
-                className="mx-auto md:mx-0"
-                onContactClick={handleContactClick}
-              />
-            </Suspense>
+            <ProfileCard
+              name={bio.name}
+              title={bio.role}
+              handle={bio.handle}
+              status={bio.status}
+              statusColor="#22c55e"
+              contactText="Email"
+              avatarUrl={bio.avatar}
+              iconPattern={true}
+              holo={0.75}
+              glare={0.45}
+              tiltStrength={12}
+              parallax={8}
+              radius={16}
+              enableTilt={true}
+              intro={false}
+              showUserInfo={true}
+              theme={theme}
+              className="mx-auto md:mx-0"
+              onContactClick={handleContactClick}
+            />
           </div>
         </div>
 

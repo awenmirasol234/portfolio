@@ -11,10 +11,10 @@ function ExperienceSection() {
 
       <AnimatedContent
         trigger="scroll"
-        distance={40}
-        duration={0.8}
-        stagger={0.12}
-        threshold={0.1}
+        distance={30}
+        duration={0.5}
+        stagger={0.06}
+        threshold={0.02}
         className="divide-y divide-paper-border dark:divide-carbon-border"
       >
         {experience.map((exp) => (

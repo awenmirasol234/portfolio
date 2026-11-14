@@ -90,9 +90,9 @@ function EducationFaqSection() {
       {/* Column 1: Academic / Education */}
       <AnimatedContent
         trigger="scroll"
-        distance={40}
-        duration={0.8}
-        threshold={0.1}
+        distance={30}
+        duration={0.5}
+        threshold={0.02}
         className="lg:col-span-5 space-y-6"
       >
         <SectionHeader eyebrow="Academic" title="Education" bordered={false} compact />
@@ -107,10 +107,10 @@ function EducationFaqSection() {
       {/* Column 2: Queries / FAQs */}
       <AnimatedContent
         trigger="scroll"
-        distance={40}
-        duration={0.8}
-        delay={0.15}
-        threshold={0.1}
+        distance={30}
+        duration={0.5}
+        delay={0.05}
+        threshold={0.02}
         className="lg:col-span-7 space-y-6"
       >
         <SectionHeader eyebrow="Queries" title="Frequently Asked Questions" bordered={false} compact />
