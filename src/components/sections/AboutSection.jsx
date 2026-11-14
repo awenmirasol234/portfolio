@@ -45,7 +45,7 @@ function AboutSection() {
                 parallax={8}
                 radius={16}
                 enableTilt={true}
-                intro={true}
+                intro={false}
                 showUserInfo={true}
                 theme={theme}
                 className="mx-auto md:mx-0"
