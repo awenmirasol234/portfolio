@@ -115,7 +115,7 @@ function Navbar() {
         <div
           ref={navDockRef}
           data-navigation-dock
-          className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-[background-color,border-color] duration-200"
+          className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/85 dark:bg-carbon-dark/85 backdrop-blur-md shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-[background-color,border-color] duration-200 transform-gpu"
         >
           <a
             href="#"

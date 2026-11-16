@@ -1,3 +1,15 @@
+/* Non-inheriting custom properties to eliminate style recalculation cascade */
+@property --pc-pointer-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --pc-pointer-y { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --pc-band-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --pc-band-y { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --pc-shift-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --pc-shift-y { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --pc-reach { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --pc-active { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --pc-light-x { syntax: '<length-percentage>'; inherits: false; initial-value: 50%; }
+@property --pc-light-y { syntax: '<length-percentage>'; inherits: false; initial-value: 50%; }
+
 .profile-card {
   --pc-light-x: 50%;
   --pc-light-y: 50%;
@@ -323,12 +335,13 @@
   font-weight: 600;
   cursor: pointer;
   transition:
-    filter 0.2s ease,
-    transform 0.2s ease;
+    opacity 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .profile-card__contact:active {
-  filter: var(--pc-press);
+  opacity: 0.8;
   transform: scale(0.96);
   transition-duration: 0s;
 }
@@ -366,11 +379,11 @@
 
 @media (hover: hover) {
   .profile-card__contact:hover {
-    filter: var(--pc-hover);
+    opacity: 0.92;
   }
 
   .profile-card__contact:hover:active {
-    filter: var(--pc-press);
+    opacity: 0.8;
   }
 }
 

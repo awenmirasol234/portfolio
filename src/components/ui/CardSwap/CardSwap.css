@@ -51,7 +51,7 @@
 }
 
 .card-swap-stage[data-animating] .card-swap-slot {
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
 .card-swap-slot[data-deep] {

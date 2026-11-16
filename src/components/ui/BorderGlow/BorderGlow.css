@@ -1,3 +1,16 @@
+/* Register non-inheriting CSS properties to isolate high-frequency cursor tracking */
+@property --edge-proximity {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --cursor-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 45deg;
+}
+
 .border-glow-card {
   --edge-proximity: 0;
   --cursor-angle: 45deg;
@@ -51,6 +64,16 @@
   border-radius: inherit;
   transition: opacity 0.25s ease-out;
   z-index: -1;
+}
+
+/* During active hover, opacity is driven continuously by cursor proximity without transition lag */
+.border-glow-card:hover::before,
+.border-glow-card:hover::after,
+.border-glow-card:hover > .edge-light,
+.border-glow-card.sweep-active::before,
+.border-glow-card.sweep-active::after,
+.border-glow-card.sweep-active > .edge-light {
+  transition: none;
 }
 
 .border-glow-card:not(:hover):not(.sweep-active)::before,
@@ -158,4 +181,3 @@
     display: none;
   }
 }
-
