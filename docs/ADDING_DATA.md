@@ -55,6 +55,9 @@ Asset Path: `public/images/projects/<slug>-thumbnail.webp`
   type: 'mobile', // 'mobile' | 'web' | 'iot' | 'ml' | 'devops'
   technologies: ['Flutter', 'Dart', 'Firebase', 'SQLite'], // Names matching skills if possible
   thumbnail: '/images/projects/my-new-app-thumbnail.webp',
+  images: [
+    '/images/projects/my-new-app-thumbnail.webp', // Multi-image carousel in project modal
+  ],
   links: {
     github: 'https://github.com/awenmirasol234/my-new-app', // or null if private
     demo: 'https://my-new-app.vercel.app',                  // or null if not live

@@ -61,6 +61,10 @@ export const projects = [
     type: 'mobile',
     technologies: ['Flutter', 'Dart', 'Riverpod', 'SQLite', 'Firebase'],
     thumbnail: '/images/projects/stockwise-thumbnail.webp',
+    images: [
+      '/images/projects/stockwise-thumbnail.webp',
+      '/images/projects/stockwise-view-2.webp',
+    ],
     links: { github: null, demo: null },
     year: 2025,
   },
@@ -103,6 +107,9 @@ export const projects = [
     type: 'mobile',
     technologies: ['Flutter', 'Dart', 'SQLite', 'Riverpod', 'PDF'],
     thumbnail: '/images/projects/empower-thumbnail.webp',
+    images: [
+      '/images/projects/empower-thumbnail.webp',
+    ],
     links: { github: null, demo: null },
     year: 2024,
   },
@@ -145,6 +152,9 @@ export const projects = [
     type: 'mobile',
     technologies: ['.NET MAUI', 'C#', 'Django', 'MySQL', 'JWT'],
     thumbnail: '/images/projects/feetracker-thumbnail.webp',
+    images: [
+      '/images/projects/feetracker-thumbnail.webp',
+    ],
     links: { github: null, demo: null },
     year: 2024,
   },
@@ -187,6 +197,9 @@ export const projects = [
     type: 'iot',
     technologies: ['JavaScript', 'Firebase', 'ESP32', 'HTML/CSS'],
     thumbnail: '/images/projects/iot-dashboard-thumbnail.webp',
+    images: [
+      '/images/projects/iot-dashboard-thumbnail.webp',
+    ],
     links: { github: null, demo: null },
     year: 2024,
   },
@@ -229,6 +242,9 @@ export const projects = [
     type: 'ml',
     technologies: ['Python', 'ARIMA', 'pandas', 'scikit-learn'],
     thumbnail: '/images/projects/cryptocompare-thumbnail.webp',
+    images: [
+      '/images/projects/cryptocompare-thumbnail.webp',
+    ],
     links: { github: null, demo: null },
     year: 2024,
   },
@@ -271,6 +287,9 @@ export const projects = [
     type: 'web',
     technologies: ['React', 'TypeScript', 'Fastify', 'Node.js', 'WebSockets', 'SQLite', 'Docker'],
     thumbnail: '/images/projects/volleyboard-thumbnail.webp',
+    images: [
+      '/images/projects/volleyboard-thumbnail.webp',
+    ],
     links: {
       github: 'https://github.com/awenmirasol234/volleyboard-scoreboard',
       demo: null,

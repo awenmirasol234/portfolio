@@ -12,7 +12,9 @@ const preloadProjectModal = () => import('@/components/modals/ProjectModal');
 
 function handleWarmProject(project) {
   preloadProjectModal();
-  if (project?.thumbnail) {
+  if (Array.isArray(project?.images) && project.images.length > 0) {
+    project.images.forEach(preloadImage);
+  } else if (project?.thumbnail) {
     preloadImage(project.thumbnail);
   }
 }

@@ -1,9 +1,17 @@
 import React, { memo } from 'react';
 import Modal from '@/components/ui/Modal';
+import ImageCarousel from '@/components/ui/ImageCarousel';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 
 function ProjectModal({ project, onClose }) {
   if (!project) return null;
+
+  const projectImages =
+    Array.isArray(project.images) && project.images.length > 0
+      ? project.images
+      : project.thumbnail
+        ? [project.thumbnail]
+        : [];
 
   return (
     <Modal
@@ -13,17 +21,11 @@ function ProjectModal({ project, onClose }) {
       ariaLabel={project.title}
       closeButtonClassName="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white transition-colors"
     >
-      <div className="relative">
-        <div className="aspect-[16/9] w-full bg-neutral-900 border-b border-paper-border dark:border-carbon-border overflow-hidden">
-          <img
-            src={project.thumbnail}
-            alt={project.title}
-            className="w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-      </div>
+      <ImageCarousel
+        images={projectImages}
+        title={project.title}
+        aspectRatio="aspect-[16/9]"
+      />
 
       <div className="p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
