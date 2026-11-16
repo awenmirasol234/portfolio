@@ -17,6 +17,11 @@ export const skills = [
       { name: 'Next.js', icon: '/icons/nextdotjs.svg' },
       { name: 'Django', icon: '/icons/django.svg' },
       { name: '.NET MAUI', icon: '/icons/dotnet.svg' },
+      { name: 'Node.js', icon: '/icons/nodejs.svg' },
+      { name: 'FastAPI', icon: '/icons/fastapi.svg' },
+      { name: 'Flask', icon: '/icons/flask.svg' },
+      { name: 'Astro', icon: '/icons/astro.svg' },
+      { name: 'Tailwind CSS', icon: '/icons/tailwindcss.svg' },
     ],
   },
   {
@@ -26,6 +31,9 @@ export const skills = [
       { name: 'SQLite', icon: '/icons/sqlite.svg' },
       { name: 'Firebase', icon: '/icons/firebase.svg' },
       { name: 'REST API', icon: '/icons/gcp-api.svg' },
+      { name: 'PostgreSQL', icon: '/icons/postgresql.svg' },
+      { name: 'Redis', icon: '/icons/redis.svg' },
+      { name: 'Supabase', icon: '/icons/supabase.svg' },
     ],
   },
   {
@@ -38,6 +46,18 @@ export const skills = [
       { name: 'GitHub Actions', icon: '/icons/github-actions.svg' },
       { name: 'Vercel', icon: '/icons/vercel.svg' },
       { name: 'Render', icon: '/icons/render.svg' },
+      { name: 'Ubuntu', icon: '/icons/ubuntu.svg' },
+    ],
+  },
+  {
+    category: 'AI & Models',
+    items: [
+      { name: 'Claude', icon: '/icons/claude.svg' },
+      { name: 'OpenAI', icon: '/icons/openai.svg' },
+      { name: 'Antigravity', icon: '/icons/google-antigravity.svg' },
+      { name: 'Nous Hermes', icon: '/icons/nousresearch-hermes.svg' },
+      { name: 'OpenClaw', icon: '/icons/openclaw.svg' },
+      { name: 'OpenCode', icon: '/icons/opencode.svg' },
     ],
   },
   {
@@ -49,6 +69,12 @@ export const skills = [
       { name: 'Postman', icon: '/icons/postman.svg' },
       { name: 'Figma', icon: '/icons/figma.svg' },
       { name: 'Cursor', icon: '/icons/cursor.svg' },
+      { name: 'Jira', icon: '/icons/jira.svg' },
+      { name: 'Canva', icon: '/icons/canva.svg' },
+      { name: 'CapCut', icon: '/icons/capcut.svg' },
+      { name: 'Excel', icon: '/icons/microsoft-excel.svg' },
+      { name: 'Word', icon: '/icons/microsoft-word.svg' },
+      { name: 'PowerPoint', icon: '/icons/microsoft-powerpoint.svg' },
     ],
   },
-]
+];
