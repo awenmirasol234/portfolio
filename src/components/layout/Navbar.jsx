@@ -177,7 +177,7 @@ function Navbar() {
 
         {/* Mobile Dropdown Panel */}
         <div
-          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 shadow-2xl p-4 md:hidden transition-[opacity,transform] duration-200 ease-out origin-top ${
+          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 shadow-2xl p-4 md:hidden transition-[opacity,transform] duration-200 ease-out origin-top transform-gpu ${
             mobileMenuOpen
               ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto backdrop-blur-md'
               : 'opacity-0 scale-95 -translate-y-2 pointer-events-none invisible'

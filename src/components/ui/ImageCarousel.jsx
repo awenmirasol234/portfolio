@@ -130,7 +130,7 @@ function ImageCarousel({ images = [], title = '', aspectRatio = 'aspect-[16/9]',
                 type="button"
                 onClick={(e) => goTo(i, e)}
                 aria-label={`Go to image ${i + 1}`}
-                className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+                className={`h-1.5 rounded-full transition-[background-color,opacity] duration-200 ${
                   i === currentIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'
                 }`}
               />
