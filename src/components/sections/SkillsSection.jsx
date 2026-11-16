@@ -30,18 +30,21 @@ function SkillsSection() {
     ];
   }, [allSkills]);
 
-  // Distribute skills evenly across two balanced tracks
-  const { row1, row2 } = useMemo(() => {
+  // Distribute skills evenly across three balanced tracks (9 items per row)
+  const { row1, row2, row3 } = useMemo(() => {
     const r1 = [];
     const r2 = [];
+    const r3 = [];
     allSkills.forEach((item, index) => {
-      if (index % 2 === 0) {
+      if (index % 3 === 0) {
         r1.push(item);
-      } else {
+      } else if (index % 3 === 1) {
         r2.push(item);
+      } else {
+        r3.push(item);
       }
     });
-    return { row1: r1, row2: r2 };
+    return { row1: r1, row2: r2, row3: r3 };
   }, [allSkills]);
 
   const handleCategoryClick = (catValue) => {
@@ -93,7 +96,7 @@ function SkillsSection() {
         className="space-y-3.5 sm:space-y-4"
       >
         {/* Row 1: Leftward Infinite Track */}
-        <Marquee direction="left" duration={36} pauseOnHover={true}>
+        <Marquee direction="left" duration={32} pauseOnHover={true}>
           {row1.map((item) => (
             <MarqueeBadge
               key={item.name}
@@ -105,8 +108,20 @@ function SkillsSection() {
         </Marquee>
 
         {/* Row 2: Rightward Infinite Track */}
-        <Marquee direction="right" duration={40} pauseOnHover={true}>
+        <Marquee direction="right" duration={36} pauseOnHover={true}>
           {row2.map((item) => (
+            <MarqueeBadge
+              key={item.name}
+              item={item}
+              isHighlighted={activeCategory === item.category}
+              isDimmed={activeCategory !== 'all' && activeCategory !== item.category}
+            />
+          ))}
+        </Marquee>
+
+        {/* Row 3: Leftward Infinite Track */}
+        <Marquee direction="left" duration={30} pauseOnHover={true}>
+          {row3.map((item) => (
             <MarqueeBadge
               key={item.name}
               item={item}
