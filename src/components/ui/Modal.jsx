@@ -15,8 +15,10 @@ function Modal({
   children,
   ariaLabel,
   showCloseButton = true,
-  closeButtonClassName = 'absolute top-3 right-3 z-20 p-2 rounded-full bg-neutral-900/70 text-white hover:bg-neutral-900 transition-colors',
+  closeButtonClassName = 'absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-black/70 hover:bg-black/90 active:scale-95 text-white backdrop-blur-md border border-white/20 shadow-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white',
   containerClassName = '',
+  contentClassName = '',
+  scrollable = true,
 }) {
   useScrollLock(isOpen);
   const dialogRef = useRef(null);
@@ -94,7 +96,7 @@ function Modal({
         <div
           ref={dialogRef}
           tabIndex={-1}
-          className={`relative w-full ${maxWidth} bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl modal-panel-enter ${containerClassName}`}
+          className={`relative w-full ${maxWidth} max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] md:max-h-[calc(100dvh-4rem)] flex flex-col my-auto bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl modal-panel-enter ${containerClassName}`}
           onClick={(e) => e.stopPropagation()}
         >
           {showCloseButton ? (
@@ -106,7 +108,13 @@ function Modal({
               <CloseIcon className="w-5 h-5" />
             </button>
           ) : null}
-          {children}
+          {scrollable ? (
+            <div className={`overflow-y-auto flex-1 overscroll-contain ${contentClassName}`}>
+              {children}
+            </div>
+          ) : (
+            children
+          )}
         </div>
       </div>
     </div>,

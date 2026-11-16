@@ -76,7 +76,7 @@ function ImageCarousel({ images = [], title = '', aspectRatio = 'aspect-[16/9]',
 
   return (
     <div
-      className={`relative w-full ${aspectRatio} bg-neutral-900 overflow-hidden select-none group border-b border-paper-border dark:border-carbon-border ${className}`}
+      className={`relative w-full ${aspectRatio} bg-neutral-900 overflow-hidden select-none group border-b border-paper-border dark:border-carbon-border touch-pan-y ${className}`}
       onTouchStart={hasMultiple ? handleTouchStart : undefined}
       onTouchMove={hasMultiple ? handleTouchMove : undefined}
       onTouchEnd={hasMultiple ? handleTouchEnd : undefined}
