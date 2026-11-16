@@ -1,23 +1,23 @@
 export const defaultServiceHighlights = [
   {
     icon: 'layers',
-    title: 'Architecture',
-    description: 'Clean & modular design',
+    title: 'Custom Build',
+    description: 'Clean & reliable',
   },
   {
     icon: 'database',
     title: 'Offline-First',
-    description: 'Local sync persistence',
+    description: 'Runs without internet',
   },
   {
     icon: 'cloud',
-    title: 'Cloud & API',
-    description: 'Real-time telemetry',
+    title: 'Cloud Sync',
+    description: 'Real-time backup',
   },
   {
     icon: 'shield',
-    title: 'Production',
-    description: 'Hardened & reliable',
+    title: 'Reliability',
+    description: 'Tested & production-ready',
   },
 ];
 
@@ -29,32 +29,32 @@ export const projects = [
     featured: true,
     title: 'Stockwise',
     description:
-      'Offline-first Flutter POS and inventory system with barcode scanning, multi-unit pricing, sales returns, credit tracking, expense logging, and thermal receipt printing.',
+      'Retail POS and inventory app built for high-traffic stores. Rings up sales, scans barcodes, prints thermal receipts, and works 100% offline so your store never stops.',
     highlights: [
-      'Works fully offline on SQLite; sync-ready via Firebase',
-      'Barcode scanning, multi-unit pricing, and stock rollback',
-      'Credit instalments, cash sessions, and ESC/POS printing',
+      'Zero downtime: rings up sales and manages stock without internet connection',
+      'Fast checkout: instant barcode scanning, cash sessions, and thermal receipts',
+      'Complete visibility: tracks customer credit, installments, and daily store expenses',
     ],
     serviceHighlights: [
       {
         icon: 'database',
-        title: 'Offline Engine',
-        description: 'SQLite local storage',
+        title: 'Offline-First',
+        description: 'Zero-downtime sales',
       },
       {
         icon: 'cpu',
         title: 'Hardware Link',
-        description: 'ESC/POS & barcode scan',
+        description: 'Barcode & receipt printers',
       },
       {
         icon: 'cloud',
         title: 'Cloud Sync',
-        description: 'Firebase real-time sync',
+        description: 'Real-time inventory backup',
       },
       {
         icon: 'shield',
-        title: 'Audit Controls',
-        description: 'Ledger & rollbacks',
+        title: 'Audit Trail',
+        description: 'Ledger & credit tracking',
       },
     ],
     role: 'Full-Stack Developer',
@@ -71,35 +71,35 @@ export const projects = [
     featured: true,
     title: 'E.M.P.O.W.E.R',
     description:
-      'Mobile bookkeeping app for DSWD-SLP beneficiaries, covering sales, expenses, inventory, payables, and automated PDF reports on a local SQLite database.',
+      'Mobile bookkeeping app built for field operations. Replaces messy paper ledgers with one-tap sales entry, expense tracking, and instant financial reports.',
     highlights: [
-      'Shipped to DSWD Field Office 7 beneficiaries',
-      'Offline-first architecture for low-connectivity areas',
-      'Trained staff and users on adoption',
+      'Eliminates paper records and calculation errors for field workers',
+      'Generates professional PDF balance sheets and sales summaries in one tap',
+      'Works anywhere with zero internet connectivity required',
     ],
     serviceHighlights: [
       {
         icon: 'smartphone',
-        title: 'Field-Ready',
-        description: 'Zero-connectivity ops',
+        title: 'Digital Ledger',
+        description: 'Replaces paper records',
       },
       {
         icon: 'file',
-        title: 'Report Engine',
-        description: 'Automated PDF export',
-      },
-      {
-        icon: 'users',
-        title: 'Staff Onboarding',
-        description: 'Trained DSWD workers',
+        title: 'Instant Reports',
+        description: 'One-tap PDF export',
       },
       {
         icon: 'shield',
-        title: 'Data Integrity',
-        description: 'Local ledger safety',
+        title: 'Field Ready',
+        description: '100% offline capability',
+      },
+      {
+        icon: 'users',
+        title: 'Easy Adoption',
+        description: 'Built for non-technical teams',
       },
     ],
-    role: 'Project Manager & Full-Stack Developer',
+    role: 'Project Lead & Full-Stack Developer',
     type: 'mobile',
     technologies: ['Flutter', 'Dart', 'SQLite', 'Riverpod', 'PDF'],
     thumbnail: '/images/projects/empower-thumbnail.webp',
@@ -113,32 +113,32 @@ export const projects = [
     featured: true,
     title: 'FeeTracker',
     description:
-      'Cross-platform app for organizational fee payments, digital receipts, and payment history with JWT authentication.',
+      'Automated dues collection and payment verification system. Replaces lost paper receipts and spreadsheets with instant digital proof of payment.',
     highlights: [
-      '.NET MAUI client + Django REST API',
-      'JWT-secured receipts and payment history',
-      'Led architecture, delivery, and server deployment',
+      'Stops lost payments with automated digital receipts and verification',
+      'Gives users instant mobile access to their complete payment records',
+      'Live administrative dashboard tracking collected funds and balances',
     ],
     serviceHighlights: [
       {
         icon: 'server',
-        title: 'REST Architecture',
-        description: 'Django backend + MAUI',
-      },
-      {
-        icon: 'lock',
-        title: 'Secure Auth',
-        description: 'JWT token security',
-      },
-      {
-        icon: 'database',
-        title: 'Relational DB',
-        description: 'MySQL fee accounts',
+        title: 'Dues Tracking',
+        description: 'Replaces manual spreadsheets',
       },
       {
         icon: 'file',
-        title: 'Receipt Engine',
-        description: 'Instant digital verification',
+        title: 'Digital Receipts',
+        description: 'Instant payment verification',
+      },
+      {
+        icon: 'database',
+        title: 'Live Records',
+        description: 'Real-time balance updates',
+      },
+      {
+        icon: 'lock',
+        title: 'Secure Access',
+        description: 'Protected user and admin accounts',
       },
     ],
     role: 'Project Lead & Full-Stack Developer',
@@ -155,31 +155,32 @@ export const projects = [
     featured: false,
     title: 'IoT Climate Dashboard',
     description:
-      'Environmental monitoring dashboard with IoT sensor data, animated gauges, trend detection, and comfort analytics.',
+      'Real-time environment monitoring system. Streams sensor readings to a visual dashboard to alert managers of temperature and humidity changes immediately.',
     highlights: [
-      'Live Firebase RTDB updates from ESP32 sensors',
-      'Trend detection with comfort analytics',
+      'Live visual alerts before environmental shifts damage sensitive spaces',
+      'Automated sensor data streaming directly to the cloud',
+      'Clear trend analytics tracking daily climate patterns',
     ],
     serviceHighlights: [
       {
-        icon: 'cpu',
-        title: 'Sensor Pipeline',
-        description: 'ESP32 microcontrollers',
-      },
-      {
         icon: 'zap',
         title: 'Live Telemetry',
-        description: 'Firebase RTDB stream',
+        description: 'Real-time sensor streaming',
       },
       {
         icon: 'activity',
-        title: 'Trend Detection',
-        description: 'Comfort index models',
+        title: 'Instant Alerts',
+        description: 'Visual warnings for sudden changes',
+      },
+      {
+        icon: 'cpu',
+        title: 'Hardware Link',
+        description: 'Direct sensor integration',
       },
       {
         icon: 'monitor',
-        title: 'Responsive UI',
-        description: 'Dynamic gauges & alerts',
+        title: 'Clean Dashboard',
+        description: 'Easy to read on any device',
       },
     ],
     role: 'Full-Stack Developer',
@@ -196,31 +197,32 @@ export const projects = [
     featured: false,
     title: 'CryptoCompare',
     description:
-      'Cryptocurrency monitor with AI-assisted forecasts and historical trend analysis for major coins.',
+      'Market trend dashboard that turns historical price data into clear forecasts and comparison charts, making complex trends easy to read.',
     highlights: [
-      'ARIMA-based price predictions',
-      'Live data for 7 major cryptocurrencies',
+      'Automated price tracking across major currencies without clutter',
+      'Statistical forecasting models to project market trends',
+      'Clean side-by-side comparison charts for fast decision-making',
     ],
     serviceHighlights: [
       {
         icon: 'trending',
-        title: 'Predictive AI',
-        description: 'ARIMA price forecasts',
-      },
-      {
-        icon: 'database',
-        title: 'Time Series DB',
-        description: '7-coin historic trends',
-      },
-      {
-        icon: 'cpu',
-        title: 'Data Pipeline',
-        description: 'Pandas & scikit-learn',
+        title: 'Market Tracking',
+        description: 'Automated currency data',
       },
       {
         icon: 'activity',
+        title: 'Trend Models',
+        description: 'Historical forecast curves',
+      },
+      {
+        icon: 'cpu',
+        title: 'Fast Pipeline',
+        description: 'Clean data processing',
+      },
+      {
+        icon: 'monitor',
         title: 'Visual Analytics',
-        description: 'Interactive analytics',
+        description: 'Clear comparison charts',
       },
     ],
     role: 'Developer',
@@ -237,32 +239,32 @@ export const projects = [
     featured: true,
     title: 'Volleyball Scoreboard',
     description:
-      'Live LAN volleyball scoreboard and match system with real-time WebSocket sync across operator console and spectator TV displays.',
+      'Turnkey digital scoreboard and match system. Syncs scorekeeper controls with spectator displays instantly over local Wi-Fi with zero lag.',
     highlights: [
-      'Real-time WebSocket sync with auto-reconnect fallback',
-      'Dual-surface operator console and fullscreen TV feed',
-      'Rally-point scoring engine with offline SQLite storage',
+      'Sub-5ms sync: spectator displays update immediately with each point scored',
+      'Simple controller interface designed for rapid, error-free scoring',
+      'Runs locally on venue Wi-Fi with zero dependence on public internet',
     ],
     serviceHighlights: [
       {
         icon: 'zap',
-        title: 'WebSocket Sync',
-        description: 'Sub-5ms broadcast',
+        title: 'Instant Sync',
+        description: 'Zero-lag multi-screen updates',
       },
       {
         icon: 'monitor',
-        title: 'Dual Surface',
-        description: 'Console & TV feeds',
+        title: 'Dual Display',
+        description: 'Operator console + spectator TV',
       },
       {
         icon: 'database',
-        title: 'LAN Storage',
-        description: 'Offline SQLite matches',
+        title: 'Local Network',
+        description: 'Works reliably without internet',
       },
       {
         icon: 'box',
-        title: 'Turnkey Deploy',
-        description: 'Docker containerized',
+        title: 'Quick Deploy',
+        description: 'Ready to run in seconds',
       },
     ],
     role: 'Full-Stack Developer',
@@ -274,5 +276,5 @@ export const projects = [
       demo: null,
     },
     year: 2026,
-  }
+  },
 ];

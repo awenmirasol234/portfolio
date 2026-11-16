@@ -6,9 +6,9 @@ import SectionHeader from '@/components/ui/SectionHeader';
 
 const PANEL_LAYOUTS = [
   {
-    eyebrow: '01 / APPLICATION & CORE',
-    title: 'Core Stacks & Frameworks',
-    subtitle: 'Frontend architecture, mobile runtimes, and system languages.',
+    eyebrow: '01 / APPLICATIONS',
+    title: 'Mobile & Web Apps',
+    subtitle: 'Custom cross-platform apps for mobile devices and modern web browsers.',
     colSpan: 'lg:col-span-7',
     unit: 'technologies',
     groups: [
@@ -17,25 +17,25 @@ const PANEL_LAYOUTS = [
     ],
   },
   {
-    eyebrow: '02 / DATA & APIS',
-    title: 'Data & APIs',
-    subtitle: 'Relational databases, real-time sync, and REST interfaces.',
+    eyebrow: '02 / DATA & SYNC',
+    title: 'Databases & APIs',
+    subtitle: 'Fast, reliable data storage, real-time sync, and offline persistence.',
     colSpan: 'lg:col-span-5',
     unit: 'technologies',
     groups: [{ category: 'Data & APIs', label: 'Databases & Services' }],
   },
   {
     eyebrow: '03 / INFRASTRUCTURE',
-    title: 'DevOps & Cloud',
-    subtitle: 'Containerization, Linux systems, and automated CI/CD pipelines.',
+    title: 'Cloud & Deployment',
+    subtitle: 'Automated server deployments, secure hosting, and reliable uptime.',
     colSpan: 'lg:col-span-6',
     unit: 'technologies',
     groups: [{ category: 'DevOps', label: 'Systems & Platforms' }],
   },
   {
     eyebrow: '04 / WORKFLOW',
-    title: 'Developer Toolchain',
-    subtitle: 'Version control, API debugging, visual prototyping, and modern IDEs.',
+    title: 'Tools & Toolchain',
+    subtitle: 'Rapid prototyping, automated testing, and design software.',
     colSpan: 'lg:col-span-6',
     unit: 'tools',
     groups: [{ category: 'Tools', label: 'Tools & Environment' }],
@@ -73,11 +73,11 @@ function SkillsSection() {
   return (
     <section id={SECTION_IDS.SKILLS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <SectionHeader
-        eyebrow="Skills"
-        title="Tech Stack & Tools"
+        eyebrow="Capabilities"
+        title="Tools & Technologies"
         rightSlot={
           <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">
-            {TOTAL_SKILLS_COUNT} TECHNOLOGIES & TOOLS
+            {TOTAL_SKILLS_COUNT} TOOLS & TECHNOLOGIES
           </span>
         }
       />

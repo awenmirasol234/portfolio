@@ -49,7 +49,7 @@ function ProjectModal({ project, onClose }) {
         {project.highlights && project.highlights.length > 0 ? (
           <div className="space-y-2.5 pt-4 border-t border-paper-border dark:border-carbon-border">
             <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
-              Key Accomplishments & Architecture
+              Key Results & Capabilities
             </h4>
             <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
               {project.highlights.map((h, i) => (
@@ -64,7 +64,7 @@ function ProjectModal({ project, onClose }) {
 
         <div className="space-y-2.5 pt-4 border-t border-paper-border dark:border-carbon-border">
           <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
-            Technologies Used
+            Tech Stack & Tools
           </h4>
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (

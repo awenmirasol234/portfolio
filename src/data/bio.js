@@ -1,12 +1,12 @@
 export const bio = {
   name: 'Al Duane Mirasol',
-  role: 'Full-Stack Developer',
+  role: 'Systems & Full-Stack Developer',
   handle: 'awenmirasol234',
-  status: 'Available for roles',
+  status: 'Available for projects',
   email: 'alduanecuevasmirasol@gmail.com',
-  bio: 'Turning complex requirements into simple, dependable software.',
+  bio: 'Custom mobile apps, business software, and automated workflows. Built to eliminate manual work, reduce errors, and run smoothly from day one.',
   aboutQuote:
-    'I turn technical requirements into well-structured software, focusing on clean architecture, seamless integration, and long-term maintainability.',
+    'I don’t just write code. I look at how your business runs, remove what slows you down, and build dependable software your team can actually use.',
   avatar: '/images/avatar/avatar.webp',
   resumeUrl: '/resume.pdf',
   location: 'Cebu, Philippines',
@@ -16,13 +16,13 @@ export const bio = {
     x: 'https://x.com/AlDuane86906',
   },
   cta: {
-    eyebrow: 'Inquiries · Free Systems Session',
-    headline: 'Turning complex problems into simple solutions.',
-    tagline: 'No Clutter. No Complexity. Just Results.',
-    quote: 'Efficiency Comes from Better Systems, Not More Effort.',
+    eyebrow: 'Let’s Talk · Free Systems Session',
+    headline: 'Cut the manual work out of your business.',
+    tagline: 'Less Busywork. Fewer Errors. Real Results.',
+    quote: 'Growth comes from better systems, not more hours.',
     description:
-      'Book a free session to diagnose your bottlenecks and map out reliable, automated web and mobile software that simply gets work done.',
-    buttonLabel: 'Book Free Session →',
-    emailSubject: 'Free Systems Session Inquiry',
+      'Book a free 30-minute session. We’ll diagnose your bottlenecks, spot where time is lost, and map out a simple system your team can use right away.',
+    buttonLabel: 'Book a Free Session →',
+    emailSubject: 'Free Systems Session — Project Inquiry',
   },
 };

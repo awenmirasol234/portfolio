@@ -95,7 +95,7 @@ function CertificationsSection() {
 
   return (
     <section id={SECTION_IDS.CERTIFICATIONS} className="space-y-4 sm:space-y-8 scroll-mt-28 md:scroll-mt-32">
-      <SectionHeader eyebrow="Validation" title="Certifications" className="pb-3 sm:pb-4" />
+      <SectionHeader eyebrow="Credentials" title="Certifications" className="pb-3 sm:pb-4" />
 
       <div className="w-full flex flex-col items-center">
         {/* 3D Card Stack Stage - Self-adjusts bounds via CardSwap internal container fitting */}

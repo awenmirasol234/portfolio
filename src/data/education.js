@@ -9,6 +9,6 @@ export const education = [
     endYear: null,
     location: 'Ginatilan, Cebu, Philippines',
     logo: '/logos/ctu-logo.svg',
-    description: 'Focus on software development, databases, and system architecture.',
+    description: 'Focus on practical software development, database design, and reliable system architecture.',
   },
 ]

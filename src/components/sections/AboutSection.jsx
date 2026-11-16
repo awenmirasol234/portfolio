@@ -15,7 +15,7 @@ function AboutSection() {
   const { theme } = useTheme();
   return (
     <section id={SECTION_IDS.ABOUT} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
-      <SectionHeader eyebrow="Profile" title="About the Developer" />
+      <SectionHeader eyebrow="Approach" title="Built for Business" />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start md:items-center">
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
@@ -47,7 +47,7 @@ function AboutSection() {
         <div className="md:col-span-7 lg:col-span-7 space-y-6">
           <div className="space-y-3">
             <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-500">
-              Background & Approach
+              Philosophy & Execution
             </span>
             <h3 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-neutral-800 dark:text-neutral-200 leading-snug">
               “{bio.aboutQuote}”
@@ -61,7 +61,7 @@ function AboutSection() {
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity inline-flex items-center"
             >
-              <span>View Full CV</span>
+              <span>View Full CV / Background</span>
               <ArrowUpRightIcon />
             </a>
           </div>

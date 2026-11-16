@@ -3,20 +3,32 @@ import { bio } from './bio';
 export const faqs = [
   {
     id: 'free-session',
-    question: 'What is the free systems session?',
+    question: 'What is the Free Systems Session?',
     answer:
-      'A focused 1-on-1 strategy session where we diagnose your current operational or product bottlenecks. No fluff, no noise—just pure engineering efficiency to map out software systems that work for you.',
+      'A 30-minute diagnostic call. We review your daily workflow, spot manual bottlenecks, and map out practical software or automation to solve them. No fluff, no pressure.',
+  },
+  {
+    id: 'systems-built',
+    question: 'What kinds of systems do you build?',
+    answer:
+      'Custom mobile apps, inventory and POS systems, internal staff dashboards, customer payment tools, and automated workflows. If your team is wasting time on repetitive manual tasks or broken spreadsheets, we fix it.',
+  },
+  {
+    id: 'offline-first',
+    question: 'Can you build apps that work without reliable internet?',
+    answer:
+      'Yes. Many of our systems are built offline-first. Your team can ring up sales, log data, or manage inventory with zero connection, and everything syncs safely once you’re back online.',
   },
   {
     id: 'problems-into-systems',
-    question: 'How do you turn problems into systems?',
+    question: 'How do you turn business problems into working software?',
     answer:
-      'We audit repetitive manual tasks, data bottlenecks, or UX friction, and engineer clean, automated web or mobile solutions so you can scale without burning hours.',
+      'We identify where your team wastes time—manual data entry, scattered spreadsheets, or paper forms. Then we build a custom app or automated workflow so work gets done in clicks, not hours.',
   },
   {
     id: 'contact',
-    question: 'How can I book a session or get in touch?',
+    question: 'How do we get started?',
     answer:
-      `Email me directly at ${bio.email} with a short summary of what you are dealing with, or connect via socials. The goal isn’t to work harder; it’s to build systems that work for you.`,
+      `Send an email to ${bio.email} with a brief note about your business and what’s slowing you down. We’ll set up a quick call and plan your solution.`,
   },
 ];

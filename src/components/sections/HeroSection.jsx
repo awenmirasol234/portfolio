@@ -1,7 +1,6 @@
 import React from 'react';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
-import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
 function HeroSection({ ready = true }) {
@@ -20,7 +19,7 @@ function HeroSection({ ready = true }) {
           <span>{bio.location}</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-[1.06] tracking-tight text-neutral-900 dark:text-neutral-50 break-words">
-          {bio.role} building software that <span className="italic font-light">delivers</span>.
+          Custom apps and systems that <span className="italic font-light">save time</span>.
         </h1>
         <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-normal leading-relaxed max-w-2xl pt-2">
           {bio.bio}
@@ -44,13 +43,10 @@ function HeroSection({ ready = true }) {
             Explore Work ↓
           </a>
           <a
-            href={bio.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`#${SECTION_IDS.CONTACT}`}
             className="px-5 py-3 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center"
           >
-            <span>Resume (PDF)</span>
-            <ArrowUpRightIcon />
+            <span>Book Free Session →</span>
           </a>
         </div>
       </AnimatedContent>
