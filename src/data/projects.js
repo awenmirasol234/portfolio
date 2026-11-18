@@ -244,6 +244,7 @@ export const projects = [
     thumbnail: '/images/projects/cryptocompare-thumbnail.webp',
     images: [
       '/images/projects/cryptocompare-thumbnail.webp',
+      '/images/projects/cryptocompare-thumbnail-2.webp'
     ],
     links: { github: null, demo: null },
     year: 2024,
@@ -289,6 +290,7 @@ export const projects = [
     thumbnail: '/images/projects/volleyboard-thumbnail.webp',
     images: [
       '/images/projects/volleyboard-thumbnail.webp',
+      '/images/projects/volleyboard-thumbnail-2.webp'
     ],
     links: {
       github: 'https://github.com/awenmirasol234/volleyboard-scoreboard',
