@@ -25,4 +25,45 @@ export const bio = {
     buttonLabel: 'Book a Free Session →',
     emailSubject: 'Free Systems Session — Project Inquiry',
   },
+  collaboration: {
+    eyebrow: 'In Practice · Systems Discovery',
+    headline: 'Discovery happens at the table.',
+    photos: [
+      {
+        src: '/images/engagements/client-meeting-1.webp',
+        alt: 'Sitting down with client partners to talk through how their business works',
+        caption: 'Meeting with the client team',
+        location: 'Cebu, Philippines',
+      },
+      {
+        src: '/images/engagements/client-meeting-2.webp',
+        alt: 'Planning the custom system and software design with the team',
+        caption: 'Planning the new system together',
+        location: 'Cebu, Philippines',
+      },
+      {
+        src: '/images/engagements/client-meeting-3.webp',
+        alt: 'Reviewing project requirements and answering questions with client partners',
+        caption: 'Reviewing the details before building',
+        location: 'Cebu, Philippines',
+      },
+    ],
+    pillars: [
+      {
+        step: '01',
+        title: 'Find What Slows You Down',
+        desc: 'We sit down with your team to see where time is lost and what daily tasks feel slow or messy.',
+      },
+      {
+        step: '02',
+        title: 'Plan the Right System',
+        desc: 'We design a simple, dependable tool made specifically for how your business works.',
+      },
+      {
+        step: '03',
+        title: 'Test with Real People',
+        desc: 'We let the people doing the work use it first and refine it until it runs easily.',
+      },
+    ],
+  },
 };

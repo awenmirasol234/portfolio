@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-images-v2';
+const CACHE_NAME = 'portfolio-images-v3';
 const IMAGE_URL_PATTERN = /\/(images|icons|logos)\/|favicon\.svg/;
 
 self.addEventListener('install', (event) => {
@@ -31,21 +31,32 @@ self.addEventListener('fetch', (event) => {
       caches.open(CACHE_NAME).then(async (cache) => {
         const cachedResponse = await cache.match(request);
 
+        // Guard against corrupt cache entries (e.g. SPA index.html fallback cached as an image)
+        if (cachedResponse) {
+          const cachedType = cachedResponse.headers.get('content-type') || '';
+          if (cachedType.includes('text/html')) {
+            await cache.delete(request);
+          } else {
+            return cachedResponse;
+          }
+        }
+
         const networkFetchPromise = fetch(request)
           .then((networkResponse) => {
             if (networkResponse && networkResponse.status === 200) {
-              cache.put(request, networkResponse.clone());
+              const contentType = networkResponse.headers.get('content-type') || '';
+              const isImage = contentType.startsWith('image/') || contentType.includes('svg');
+              if (isImage) {
+                cache.put(request, networkResponse.clone());
+              }
             }
             return networkResponse;
           })
           .catch((err) => {
-            // If network fails (e.g. offline), fallback to cached copy
             return cachedResponse;
           });
 
-        // Stale-while-revalidate: respond with cached copy immediately if available,
-        // otherwise wait for network fetch
-        return cachedResponse || networkFetchPromise;
+        return networkFetchPromise;
       })
     );
   }
