@@ -4,6 +4,8 @@ import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
 function HeroSection({ ready = true }) {
+  const hero = bio.hero || {};
+
   return (
     <section className="space-y-8">
       <AnimatedContent
@@ -16,10 +18,12 @@ function HeroSection({ ready = true }) {
         className="space-y-6 max-w-4xl"
       >
         <div className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-          <span>{bio.location}</span>
+          <span>{hero.eyebrow || bio.location}</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-[1.06] tracking-tight text-neutral-900 dark:text-neutral-50 break-words">
-          Custom apps and systems that <span className="italic font-light">save time</span>.
+          {hero.headlinePrefix}
+          <span className="italic font-light">{hero.headlineItalic}</span>
+          {hero.headlineSuffix}
         </h1>
         <p className="text-lg sm:text-xl text-neutral-600 dark:text-neutral-400 font-normal leading-relaxed max-w-2xl pt-2">
           {bio.bio}
@@ -40,13 +44,13 @@ function HeroSection({ ready = true }) {
             href={`#${SECTION_IDS.PROJECTS}`}
             className="px-6 py-3 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity"
           >
-            Explore Work ↓
+            {hero.ctaPrimary}
           </a>
           <a
             href={`#${SECTION_IDS.CONTACT}`}
             className="px-5 py-3 rounded-md border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center"
           >
-            <span>Book Free Session →</span>
+            <span>{hero.ctaSecondary}</span>
           </a>
         </div>
       </AnimatedContent>
@@ -55,4 +59,3 @@ function HeroSection({ ready = true }) {
 }
 
 export default React.memo(HeroSection);
-

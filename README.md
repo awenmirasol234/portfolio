@@ -11,7 +11,7 @@ A modern, high-performance developer portfolio built with **React 19**, **Vite 6
 
 - **Single-Root React 19 Architecture**: Modular component hierarchy with zero micro-island overhead and unified state orchestration.
 - **Paper & Carbon Editorial Theme**: Monochromatic light (`Paper: #F8F8F7 / #FFFFFF`) and dark (`Carbon: #0C0C0D / #141416`) theme modes managed via reactive `useTheme()` hook with local storage persistence and dark mode as default.
-- **Curated Bento Skills Matrix**: 4 domain panels (Core Stacks & Frameworks, Data & APIs, DevOps & Cloud, Developer Toolchain) featuring 27 technologies with micro-elevation and icon scaling.
+- **Curated Bento Skills Matrix**: 6 domain categories (Languages, Frameworks, Data & APIs, DevOps, AI & Models, Developer Tools) featuring 48 technologies with micro-elevation and icon scaling.
 - **Outcome-Focused Inquiries**: Free Systems Session contact flow designed to turn client bottlenecks into automated software systems (*No Fluff. No Noise. Just Efficiency.*).
 - **Interactive Visual Primitives**:
   - `ScrollStack`: Layered sticky project cards with deep-dive technical modals.
@@ -45,12 +45,14 @@ portfolio/
 │   ├── mcp_config.json         # shadcn / React Bits MCP server setup
 │   └── skills/                 # Project-local design and discovery skills
 ├── public/                     # Static assets referenced from root (/icons/..., /images/...)
-│   ├── icons/                  # High-resolution technology SVGs
-│   ├── images/                 # Optimized WebP assets (avatar, project mocks)
+│   ├── icons/                  # 48 high-resolution technology SVGs
+│   ├── images/                 # Optimized WebP assets (avatar, project mocks, engagements)
 │   ├── logos/                  # Institutional logos (ctu-logo.svg)
 │   ├── resume.pdf              # Curriculum vitae
 │   ├── sw.js                   # Service Worker for image & asset caching
 │   └── _headers                # Static hosting cache headers
+├── docs/                       # Developer & maintenance documentation
+│   └── ADDING_DATA.md          # Guide for adding portfolio data
 ├── scripts/                    # Certificate preview sync & policy tests
 ├── src/
 │   ├── main.jsx                # Single React root entry point with ThemeProvider
@@ -58,19 +60,20 @@ portfolio/
 │   ├── context/
 │   │   └── ThemeContext.jsx    # Unified reactive theme context & useTheme hook
 │   ├── data/                   # Content definitions as pure ES modules
-│   │   ├── bio.js              # Personal profile, slogan, social links
+│   │   ├── bio.js              # Personal profile, hero copy, social links, meeting photos
 │   │   ├── certifications.js   # Credentials, issuers, and preview assets
 │   │   ├── education.js        # Degree, institution, and background
 │   │   ├── experience.js       # Career chronology and impact milestones
 │   │   ├── faqs.js             # Free Systems Session and consulting FAQs
 │   │   ├── navigation.js       # Synced sectionIds, nav items, anchor links
 │   │   ├── projects.js         # Showcase project cards, tags, and metrics
-│   │   └── skills.js           # 27 categorized technologies and SVG paths
+│   │   └── skills.js           # 48 categorized technologies across 6 categories
 │   ├── hooks/
 │   │   ├── useActiveSection.js # ScrollSpy active section detection
 │   │   └── useScrollLock.js    # Body scroll lock hook for modal dialogs
 │   ├── lib/
-│   │   └── imageCache.js       # Preloads high-res images for modals
+│   │   ├── imageCache.js       # Preloads high-res images for modals
+│   │   └── utils.js            # Minimal zero-dependency cn() class joiner
 │   ├── components/
 │   │   ├── layout/             # Application shell & ambient layers
 │   │   │   ├── BackgroundGradientASCII.jsx # Ambient WebGL ASCII canvas background
@@ -91,10 +94,14 @@ portfolio/
 │   │   └── ui/                 # Reusable UI primitives (aligned with components.json)
 │   │       ├── AnimatedContent.jsx
 │   │       ├── Icons.jsx       # Monochromatic SVG icons
+│   │       ├── ImageCarousel.jsx # Accessible touch & keyboard image carousel
 │   │       ├── Modal.jsx       # Accessible dialog shell with portal mounting
+│   │       ├── SectionHeader.jsx # Editorial eyebrow + serif heading component
+│   │       ├── Timeline.jsx    # Vertical career milestone timeline
 │   │       ├── BorderGlow/
 │   │       ├── CardSwap/
 │   │       ├── GradientASCII/
+│   │       ├── Marquee/
 │   │       ├── ProfileCard/
 │   │       └── ScrollStack/
 │   └── styles/

@@ -10,6 +10,14 @@ export const bio = {
   avatar: '/images/avatar/avatar.webp',
   resumeUrl: '/resume.pdf',
   location: 'Cebu, Philippines',
+  hero: {
+    eyebrow: 'Cebu, Philippines',
+    headlinePrefix: 'Custom apps and systems that ',
+    headlineItalic: 'save time',
+    headlineSuffix: '.',
+    ctaPrimary: 'Explore Work ↓',
+    ctaSecondary: 'Book Free Session →',
+  },
   social: {
     github: 'https://github.com/awenmirasol234',
     linkedin: 'https://www.linkedin.com/in/al-duane-mirasol-868a7731b',

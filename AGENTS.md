@@ -52,10 +52,11 @@ portfolio/
 │   ├── sw.js                   # Service Worker for image & asset cache storage
 │   ├── favicon.svg             # Site favicon
 │   ├── resume.pdf              # Curriculum vitae download
-│   ├── icons/                  # 27 technology SVG badges
+│   ├── icons/                  # 48 technology SVG badges
 │   ├── logos/                  # Institutional logos (ctu-logo.svg)
 │   └── images/
 │       ├── avatar/             # Profile avatar (avatar.webp)
+│       ├── engagements/        # Client meeting photos (*.webp)
 │       ├── projects/           # Showcase project thumbnails (*.webp)
 │       └── certificates/       # High-res certificate images (*.webp)
 │           └── previews/       # Auto-generated 0.5x downscaled thumbnails (*.webp)
@@ -65,11 +66,11 @@ portfolio/
 │   ├── context/
 │   │   └── ThemeContext.jsx    # Reactive theme context ('dark' | 'light') with storage fallback
 │   ├── data/                   # PURE ES MODULES — Single source of truth for all content
-│   │   ├── bio.js              # Profile, name, title, contact socials, resume URL
+│   │   ├── bio.js              # Profile, hero copy, socials, resume URL, meeting photos
 │   │   ├── projects.js         # Showcase project items, slugs, tags, highlights, metrics
 │   │   ├── certifications.js   # Credentials, preview paths, fullImage paths, issuer data
 │   │   ├── experience.js       # Chronological career timeline and responsibilities
-│   │   ├── skills.js           # 27 categorized technologies and SVG paths
+│   │   ├── skills.js           # 48 categorized technologies across 6 categories
 │   │   ├── education.js        # Degrees, institutions, dates, logos
 │   │   ├── faqs.js             # Free Systems Session and consulting FAQs
 │   │   └── navigation.js       # Pill header anchor links and section IDs
@@ -77,7 +78,8 @@ portfolio/
 │   │   ├── useActiveSection.js # ScrollSpy tracking active section based on reading offset
 │   │   └── useScrollLock.js    # Reference-counted body scroll lock for overlays/modals
 │   ├── lib/
-│   │   └── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
+│   │   ├── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
+│   │   └── utils.js            # Zero-dependency class combiner (cn)
 │   ├── components/
 │   │   ├── layout/             # Shell components (Navbar, Footer, SplashScreen, BackgroundGradientASCII)
 │   │   ├── sections/           # Semantic page flow content sections (1:1 with navigation anchors)
@@ -93,13 +95,17 @@ portfolio/
 │   │   │   └── CertModal.jsx    # Lightbox modal for high-res certificates
 │   │   └── ui/                 # Reusable UI primitives
 │   │       ├── AnimatedContent.jsx  # GSAP scroll/mount stagger wrapper
-│   │       ├── Modal.jsx            # Portal-based dialog container
 │   │       ├── Icons.jsx            # Monochromatic SVG utility icons
-│   │       ├── CardSwap/            # Physics-based 3D card deck
-│   │       ├── ProfileCard/         # Holographic 3D tilt card
-│   │       ├── ScrollStack/         # Sticky stacked project cards
+│   │       ├── ImageCarousel.jsx    # Accessible touch & keyboard image carousel
+│   │       ├── Modal.jsx            # Portal-based dialog container
+│   │       ├── SectionHeader.jsx    # Editorial eyebrow + serif heading component
+│   │       ├── Timeline.jsx         # Vertical career milestone timeline
 │   │       ├── BorderGlow/          # Cursor-reactive proximity rim lighting
-│   │       └── GradientASCII/       # WebGL simplex gradient ASCII canvas
+│   │       ├── CardSwap/            # Physics-based 3D card deck
+│   │       ├── GradientASCII/       # WebGL simplex gradient ASCII canvas
+│   │       ├── Marquee/             # Infinite hardware-accelerated logo marquee
+│   │       ├── ProfileCard/         # Holographic 3D tilt card
+│   │       └── ScrollStack/         # Sticky stacked project cards
 │   └── styles/
 │       └── main.css            # Tailwind directives, theme resets, scrollbar styling
 └── scripts/
@@ -131,7 +137,7 @@ When editing or extending code in this repository, **strictly adhere to these pr
 - **Attributes**:
   - **ALWAYS** specify `decoding="async"` on `<img>` tags to keep raster decompression off the main thread.
   - **DO NOT** use `loading="lazy"` on display images (project thumbnails, certificate previews, avatars, modal previews, logos/badges). Keep them `loading="eager"` so they render instantly with zero scroll/modal pop-in.
-- **Service Worker**: Static assets (`/images/`, `/icons/`, `/logos/`, `favicon.svg`) are intercepted by [`public/sw.js`](file:///c:/Users/awen/Projects/portfolio/public/sw.js) using a Stale-While-Revalidate strategy cached under `portfolio-images-v2`.
+- **Service Worker**: Static assets (`/images/`, `/icons/`, `/logos/`, `favicon.svg`) are intercepted by [`public/sw.js`](file:///c:/Users/awen/Projects/portfolio/public/sw.js) using a Stale-While-Revalidate strategy cached under `portfolio-images-v3`.
 - **Preloading**: When introducing modals with high-res media (e.g. `CertModal`), call `preloadImage(cert.fullImage)` on card hover/focus via [`src/lib/imageCache.js`](file:///c:/Users/awen/Projects/portfolio/src/lib/imageCache.js) to guarantee 0ms pop-in.
 
 ### Rule 4: Monochromatic Editorial Design System
