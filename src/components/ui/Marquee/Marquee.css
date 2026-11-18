@@ -25,14 +25,14 @@
 .marquee-track-left {
   display: flex;
   width: max-content;
-  animation: marquee-scroll-left var(--marquee-duration, 35s) linear infinite;
+  animation: marquee-scroll-left var(--marquee-duration, 70s) linear infinite;
   will-change: transform;
 }
 
 .marquee-track-right {
   display: flex;
   width: max-content;
-  animation: marquee-scroll-right var(--marquee-duration, 38s) linear infinite;
+  animation: marquee-scroll-right var(--marquee-duration, 76s) linear infinite;
   will-change: transform;
 }
 

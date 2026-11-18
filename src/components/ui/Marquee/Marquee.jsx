@@ -8,7 +8,7 @@ import './Marquee.css';
 function Marquee({
   children,
   direction = 'left',
-  duration = 35,
+  duration = 70,
   pauseOnHover = true,
   className = '',
   gap = 'gap-3 sm:gap-4',

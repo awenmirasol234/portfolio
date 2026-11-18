@@ -96,7 +96,7 @@ function SkillsSection() {
         className="space-y-3.5 sm:space-y-4"
       >
         {/* Row 1: Leftward Infinite Track */}
-        <Marquee direction="left" duration={42} pauseOnHover={true}>
+        <Marquee direction="left" duration={80} pauseOnHover={true}>
           {row1.map((item) => (
             <MarqueeBadge
               key={item.name}
@@ -108,7 +108,7 @@ function SkillsSection() {
         </Marquee>
 
         {/* Row 2: Rightward Infinite Track */}
-        <Marquee direction="right" duration={46} pauseOnHover={true}>
+        <Marquee direction="right" duration={90} pauseOnHover={true}>
           {row2.map((item) => (
             <MarqueeBadge
               key={item.name}
@@ -120,7 +120,7 @@ function SkillsSection() {
         </Marquee>
 
         {/* Row 3: Leftward Infinite Track */}
-        <Marquee direction="left" duration={38} pauseOnHover={true}>
+        <Marquee direction="left" duration={72} pauseOnHover={true}>
           {row3.map((item) => (
             <MarqueeBadge
               key={item.name}
