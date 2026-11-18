@@ -55,7 +55,14 @@ function SkillsSection() {
     <section id={SECTION_IDS.SKILLS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <SectionHeader
         eyebrow={skillsIntro?.eyebrow || 'Skills'}
-        title={skillsIntro?.title || 'Tools & Technologies I Use'}
+        title={
+          <>
+            <span>{skillsIntro?.title || 'Tools & Technologies'}</span>
+            <span className="block text-2xl sm:text-3xl font-light italic text-neutral-500 dark:text-neutral-400 mt-0.5">
+              {skillsIntro?.subtitle || 'I Use'}
+            </span>
+          </>
+        }
       />
 
       {/* Category Filter Pills */}

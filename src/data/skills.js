@@ -1,6 +1,7 @@
 export const skillsIntro = {
   eyebrow: 'Skills',
-  title: 'Tools & Technologies I Use',
+  title: 'Tools & Technologies',
+  subtitle: 'I Use',
 };
 
 export const skills = [
