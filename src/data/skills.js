@@ -1,3 +1,8 @@
+export const skillsIntro = {
+  eyebrow: 'Skills',
+  title: 'Tools & Technologies I Use',
+};
+
 export const skills = [
   {
     category: 'Languages',

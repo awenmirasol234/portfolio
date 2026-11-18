@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { skills } from '@/data/skills';
+import { skills, skillsIntro } from '@/data/skills';
 import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 import SectionHeader from '@/components/ui/SectionHeader';
@@ -54,13 +54,8 @@ function SkillsSection() {
   return (
     <section id={SECTION_IDS.SKILLS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <SectionHeader
-        eyebrow="Skills"
-        title="Tools & Technologies"
-        rightSlot={
-          <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">
-            {allSkills.length} TOOLS & TECHNOLOGIES
-          </span>
-        }
+        eyebrow={skillsIntro?.eyebrow || 'Skills'}
+        title={skillsIntro?.title || 'Tools & Technologies I Use'}
       />
 
       {/* Category Filter Pills */}

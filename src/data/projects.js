@@ -208,7 +208,7 @@ export const projects = [
     slug: 'cryptocompare',
     status: 'completed',
     featured: false,
-    title: 'CryptoCompare',
+    title: 'Cryptocurrency Forecasting and Prediction',
     description:
       'Market trend dashboard that turns historical price data into clear forecasts and comparison charts, making complex trends easy to read.',
     highlights: [
