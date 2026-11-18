@@ -174,10 +174,19 @@ const ScrollStack = ({
       const slots = Array.from(inner.children).filter(child => child.hasAttribute('data-stack-slot'));
       if (!settings || !slots.length) return;
 
+      // Batch all DOM geometry reads before style writes to avoid forced synchronous reflow
       const viewHeight = windowed ? window.innerHeight : root.clientHeight;
       const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
+      const heights = slots.map(slot => slot.offsetHeight);
+      const currentScroll = readScroll();
+      const innerRect = inner.getBoundingClientRect();
+
       const stackTop = Math.round(resolveOffset(settings.stackPosition, viewHeight));
       const offset = settings.itemStackDistance;
+      const lastPin = stackTop + (slots.length - 1) * offset;
+      const padTop = windowed ? 0 : stackTop;
+      const endHeight =
+        settings.holdDistance + (windowed ? 0 : Math.max(0, viewHeight - lastPin - heights[heights.length - 1]));
 
       // Update sticky slot top positions in exact integer pixels to prevent subpixel jitter
       slots.forEach((slot, index) => {
@@ -187,15 +196,6 @@ const ScrollStack = ({
         });
       });
 
-      cachedCards = slots.map(slot => slot.firstElementChild);
-      cachedShades = cachedCards.map(card => card?.querySelector('.scroll-stack-card__shade') ?? null);
-
-      const heights = slots.map(slot => slot.offsetHeight);
-      const lastPin = stackTop + (slots.length - 1) * offset;
-      const padTop = windowed ? 0 : stackTop;
-      const endHeight =
-        settings.holdDistance + (windowed ? 0 : Math.max(0, viewHeight - lastPin - heights[heights.length - 1]));
-
       write('padTop', padTop, value => {
         inner.style.paddingTop = `${value}px`;
       });
@@ -203,8 +203,9 @@ const ScrollStack = ({
         end.style.height = `${value}px`;
       });
 
-      const currentScroll = readScroll();
-      const innerRect = inner.getBoundingClientRect();
+      cachedCards = slots.map(slot => slot.firstElementChild);
+      cachedShades = cachedCards.map(card => card?.querySelector('.scroll-stack-card__shade') ?? null);
+
       const innerDocTop = (windowed ? innerRect.top + currentScroll : innerRect.top - viewTop + currentScroll) + padTop;
 
       let flow = innerDocTop;

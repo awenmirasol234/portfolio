@@ -72,7 +72,7 @@ function SkillsSection() {
               key={cat.value}
               type="button"
               onClick={() => handleCategoryClick(cat.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-[background-color,border-color,color,box-shadow] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-600 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-600 ${
                 isActive
                   ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 font-semibold shadow-sm'
                   : 'bg-paper-card dark:bg-carbon-card text-neutral-600 dark:text-neutral-400 border border-paper-border dark:border-carbon-border hover:border-neutral-400 dark:hover:border-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100'
@@ -138,7 +138,7 @@ function SkillsSection() {
 const MarqueeBadge = React.memo(function MarqueeBadge({ item, isHighlighted, isDimmed }) {
   return (
     <div
-      className={`group/badge flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-[background-color,border-color,box-shadow,opacity,filter] duration-200 shrink-0 select-none ${
+      className={`group/badge flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-[opacity,background-color,border-color] duration-200 shrink-0 select-none ${
         isHighlighted
           ? 'bg-paper-subtle dark:bg-carbon-subtle border-neutral-900/40 dark:border-neutral-100/40 shadow-md ring-1 ring-neutral-900/10 dark:ring-neutral-100/10 opacity-100'
           : isDimmed

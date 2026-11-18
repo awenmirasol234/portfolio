@@ -128,7 +128,7 @@ export default function SplashScreen({ onReveal, onComplete }) {
       ref={containerRef}
       role="status"
       aria-label="Initializing portfolio"
-      className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-paper-light dark:bg-carbon-dark text-neutral-900 dark:text-neutral-100 select-none overflow-hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-paper-light dark:bg-carbon-dark text-neutral-900 dark:text-neutral-100 select-none overflow-hidden will-change-transform"
     >
       <div
         ref={contentRef}
