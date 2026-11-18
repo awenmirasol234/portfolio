@@ -58,7 +58,7 @@ function SkillsSection() {
         title={
           <>
             <span>{skillsIntro?.title || 'Tools & Technologies'}</span>
-            <span className="block text-2xl sm:text-3xl font-light italic text-neutral-500 dark:text-neutral-400 mt-0.5">
+            <span className="block text-base sm:text-lg font-light italic text-neutral-500 dark:text-neutral-400 mt-1">
               {skillsIntro?.subtitle || 'I Use'}
             </span>
           </>
