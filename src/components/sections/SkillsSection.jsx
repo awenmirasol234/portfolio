@@ -54,7 +54,7 @@ function SkillsSection() {
   return (
     <section id={SECTION_IDS.SKILLS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <SectionHeader
-        eyebrow="Capabilities"
+        eyebrow="Skills"
         title="Tools & Technologies"
         rightSlot={
           <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">
