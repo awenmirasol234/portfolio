@@ -19,7 +19,6 @@ function ProjectModal({ project, onClose }) {
       onClose={onClose}
       maxWidth="max-w-3xl"
       ariaLabel={project.title}
-      closeButtonClassName="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-black/70 hover:bg-black/90 active:scale-95 text-white backdrop-blur-md border border-white/20 shadow-lg transition-[background-color,transform,border-color] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
     >
       <ImageCarousel
         images={projectImages}

@@ -1,4 +1,5 @@
 import React, { memo } from 'react';
+import { cn } from '@/lib/utils';
 
 /**
  * Shared editorial section header with eyebrow label, serif heading,
@@ -12,13 +13,11 @@ function SectionHeader({
   compact = false,
   className = '',
 }) {
-  const containerClasses = [
-    bordered ? 'pb-4 border-b border-paper-border dark:border-carbon-border' : '',
-    rightSlot ? 'flex flex-col sm:flex-row sm:items-end justify-between gap-2' : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const containerClasses = cn(
+    bordered && 'pb-4 border-b border-paper-border dark:border-carbon-border',
+    rightSlot && 'flex flex-col sm:flex-row sm:items-end justify-between gap-2',
+    className
+  );
 
   const headingClasses = compact
     ? 'font-serif text-2xl md:text-3xl font-normal text-neutral-900 dark:text-neutral-50 mt-1'
