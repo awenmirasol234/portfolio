@@ -41,19 +41,16 @@ export const bio = {
         src: '/images/engagements/client-meeting-1.webp',
         alt: 'Sitting down with client partners to talk through how their business works',
         caption: 'Meeting with the client team',
-        location: 'Cebu, Philippines',
       },
       {
         src: '/images/engagements/client-meeting-2.webp',
         alt: 'Planning the custom system and software design with the team',
         caption: 'Planning the new system together',
-        location: 'Cebu, Philippines',
       },
       {
         src: '/images/engagements/client-meeting-3.webp',
         alt: 'Reviewing project requirements and answering questions with client partners',
         caption: 'Reviewing the details before building',
-        location: 'Cebu, Philippines',
       },
     ],
     pillars: [

@@ -30,7 +30,6 @@ function ImageCarousel({
         src: item?.src || '',
         alt: item?.alt || item?.caption || `${title} - Slide ${idx + 1}`,
         caption: item?.caption || '',
-        location: item?.location || '',
       };
     });
   }, [images, title]);

@@ -125,12 +125,6 @@ function AboutSection() {
                       </div>
                     ) : null}
 
-                    {currentItem.location ? (
-                      <span className="hidden sm:inline-block px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-[11px] uppercase tracking-wider text-neutral-300">
-                        {currentItem.location}
-                      </span>
-                    ) : null}
-
                     {count > 1 ? (
                       <span className="px-2 py-0.5 rounded text-[11px] font-mono text-white/90 bg-black/65 backdrop-blur-md border border-white/10">
                         {String(currentIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
