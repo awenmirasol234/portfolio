@@ -66,7 +66,7 @@ function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="p-2.5 rounded-lg border border-paper-border dark:border-carbon-border hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 transition-colors"
+              className="p-2.5 rounded-lg border border-paper-border dark:border-carbon-border hover:bg-[#0A66C2]/10 hover:border-[#0A66C2]/40 transition-colors"
             >
               <LinkedInIcon />
             </a>
