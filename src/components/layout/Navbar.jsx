@@ -123,7 +123,7 @@ function Navbar() {
             className="flex items-center gap-2 pl-2 sm:pl-3 pr-2 py-1 rounded-full hover:bg-neutral-200/40 dark:hover:bg-neutral-800/40 transition-colors group"
           >
             <span className="font-serif text-sm sm:text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:opacity-80 transition-opacity whitespace-nowrap">
-              <span className="sm:inline">{bio.name}</span>
+              {bio.name}
             </span>
           </a>
 

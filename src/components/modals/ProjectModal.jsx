@@ -2,16 +2,12 @@ import React, { memo } from 'react';
 import Modal from '@/components/ui/Modal';
 import ImageCarousel from '@/components/ui/ImageCarousel';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
+import { getProjectImages } from '@/data/projects';
 
 function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
-  const projectImages =
-    Array.isArray(project.images) && project.images.length > 0
-      ? project.images
-      : project.thumbnail
-        ? [project.thumbnail]
-        : [];
+  const projectImages = getProjectImages(project);
 
   return (
     <Modal

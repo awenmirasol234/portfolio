@@ -1,51 +1,39 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { skills, skillsIntro } from '@/data/skills';
 import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Marquee from '@/components/ui/Marquee';
 
+// Flatten static skills data once at module load
+const ALL_SKILLS = skills.flatMap((group) =>
+  (group.items || []).map((item) => ({
+    ...item,
+    category: group.category,
+  }))
+);
+
+const CATEGORIES = [
+  { label: 'All', value: 'all', count: ALL_SKILLS.length },
+  ...skills.map((group) => ({
+    label: group.category,
+    value: group.category,
+    count: group.items?.length || 0,
+  })),
+];
+
+// Distribute skills evenly across three balanced marquee tracks
+const SKILL_ROWS = ALL_SKILLS.reduce(
+  (acc, item, index) => {
+    acc[index % 3].push(item);
+    return acc;
+  },
+  [[], [], []]
+);
+
 function SkillsSection() {
   const [activeCategory, setActiveCategory] = useState('all');
-
-  // Flatten all skills into a unified list with category annotations
-  const allSkills = useMemo(() => {
-    return skills.flatMap((group) =>
-      (group.items || []).map((item) => ({
-        ...item,
-        category: group.category,
-      }))
-    );
-  }, []);
-
-  // Filter categories with total count
-  const categories = useMemo(() => {
-    return [
-      { label: 'All', value: 'all', count: allSkills.length },
-      ...skills.map((group) => ({
-        label: group.category,
-        value: group.category,
-        count: group.items?.length || 0,
-      })),
-    ];
-  }, [allSkills]);
-
-  // Distribute skills evenly across three balanced tracks (9 items per row)
-  const { row1, row2, row3 } = useMemo(() => {
-    const r1 = [];
-    const r2 = [];
-    const r3 = [];
-    allSkills.forEach((item, index) => {
-      if (index % 3 === 0) {
-        r1.push(item);
-      } else if (index % 3 === 1) {
-        r2.push(item);
-      } else {
-        r3.push(item);
-      }
-    });
-    return { row1: r1, row2: r2, row3: r3 };
-  }, [allSkills]);
+  const [row1, row2, row3] = SKILL_ROWS;
 
   const handleCategoryClick = (catValue) => {
     setActiveCategory((prev) => (prev === catValue ? 'all' : catValue));
@@ -67,7 +55,7 @@ function SkillsSection() {
 
       {/* Category Filter Pills */}
       <div className="flex flex-wrap items-center gap-2">
-        {categories.map((cat) => {
+        {CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.value;
           return (
             <button

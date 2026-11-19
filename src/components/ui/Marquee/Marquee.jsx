@@ -17,7 +17,7 @@ function Marquee({
 
   return (
     <div
-      className={`marquee-container relative select-none ${pauseOnHover ? 'group/marquee' : ''} ${className}`}
+      className={`marquee-container relative select-none ${pauseOnHover ? 'marquee-pause-on-hover' : ''} ${className}`}
       style={{ '--marquee-duration': `${duration}s` }}
     >
       <div className={`${trackClass} flex items-center shrink-0`}>

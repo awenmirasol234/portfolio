@@ -76,20 +76,13 @@ function AboutSection() {
       {/* Bottom Tier: In-Practice Client Discovery Showcase */}
       {collaboration ? (
         <div className="pt-8 sm:pt-12 border-t border-paper-border dark:border-carbon-border space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-                {collaboration.eyebrow}
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 mt-1">
-                {collaboration.headline}
-              </h3>
-            </div>
-            {collaboration.description ? (
-              <p className="text-xs sm:text-sm font-sans text-neutral-600 dark:text-neutral-400 max-w-md leading-relaxed">
-                {collaboration.description}
-              </p>
-            ) : null}
+          <div>
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
+              {collaboration.eyebrow}
+            </span>
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 mt-1">
+              {collaboration.headline}
+            </h3>
           </div>
 
           {/* Client Meeting Feature Photo Gallery (Single or Multi-slide) */}

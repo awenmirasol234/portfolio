@@ -22,6 +22,7 @@ public/
 ├── images/
 │   ├── avatar/            # Profile photo (avatar.webp)
 │   ├── certificates/      # High-res cert images & previews/
+│   ├── engagements/       # Client discovery meeting photos
 │   └── projects/          # Project thumbnail WebP images
 ├── logos/                 # Institutional/university logos
 └── resume.pdf             # Direct resume download asset
@@ -43,7 +44,7 @@ Asset Path: `public/images/projects/<slug>-thumbnail.webp`
   id: 7, // Unique numeric ID (increment from previous highest)
   slug: 'my-new-app', // URL-friendly lowercase string
   status: 'completed', // 'completed' | 'in-development' | 'archived'
-  featured: true, // true = prominent card in ScrollStack; false = secondary
+  featured: true, // true displays the "Featured" badge on the ScrollStack card
   title: 'My New App',
   description: '1-2 concise sentences highlighting the problem solved and core capabilities.',
   highlights: [
@@ -70,7 +71,7 @@ Asset Path: `public/images/projects/<slug>-thumbnail.webp`
 1. Prepare a project screenshot or mock thumbnail. Convert to **`.webp`** format (recommended dimensions: `1200x675` or `800x450`, ~50–120 KB).
 2. Save the file to `public/images/projects/<slug>-thumbnail.webp`.
 3. Open `src/data/projects.js` and prepend or append the project object.
-4. If `featured: true`, it automatically renders in the interactive 3D **ScrollStack** and opens a detailed **ProjectModal** when clicked.
+4. All projects render in the interactive **ScrollStack** and open a detailed **ProjectModal** when clicked; setting `featured: true` adds the `"Featured"` badge to the card.
 
 ---
 
@@ -114,7 +115,7 @@ Preview Asset: `public/images/certificates/previews/<cert-name>.webp`
 ### Data Schema
 ```javascript
 {
-  id: 7,
+  id: 8,
   title: 'AWS Certified Solutions Architect – Associate',
   issuer: 'Amazon Web Services',
   issuedYear: 2026,
@@ -151,7 +152,7 @@ Icon Path: `public/icons/<tech-name>.svg`
 1. Download a clean monochrome/brand SVG icon (from [Simple Icons](https://simpleicons.org) or official docs).
 2. Place it into `public/icons/<tech-name>.svg`.
 3. Add the `{ name, icon }` object to the matching category array in `src/data/skills.js`.
-4. **New Category**: `SkillsSection` renders four fixed cards: `Languages`, `Frameworks`, `Data & APIs`, `DevOps`, and `Tools`. A new category needs its own card in `src/components/sections/SkillsSection.jsx`.
+4. **New Category**: `SkillsSection` dynamically derives filter pills and distributes all skills across 3 infinite marquee tracks from `src/data/skills.js` (currently `Languages`, `Frameworks`, `Data & APIs`, `DevOps`, `AI & Models`, and `Tools`). Adding a new category object in `src/data/skills.js` requires no JSX changes.
 
 ---
 
@@ -205,17 +206,23 @@ Files: `public/resume.pdf` & `public/images/avatar/avatar.webp`
   ```javascript
   export const bio = {
     name: 'Al Duane Mirasol',
-    role: 'Full-Stack Developer',
+    role: 'Systems & Full-Stack Developer',
+    handle: 'awenmirasol234',
+    status: 'Available for projects',
     email: 'alduanecuevasmirasol@gmail.com',
     bio: 'Your updated bio tagline here...',
+    aboutQuote: 'Your philosophy quote here...',
     avatar: '/images/avatar/avatar.webp',
     resumeUrl: '/resume.pdf',
     location: 'Cebu, Philippines',
+    hero: { /* eyebrow, headlinePrefix, headlineItalic, headlineSuffix, ctaPrimary, ctaSecondary */ },
     social: {
       github: 'https://github.com/awenmirasol234',
       linkedin: 'https://www.linkedin.com/in/al-duane-mirasol-868a7731b',
       x: 'https://x.com/AlDuane86906',
     },
+    cta: { /* eyebrow, headline, tagline, quote, description, buttonLabel, emailSubject */ },
+    collaboration: { /* eyebrow, headline, photos, pillars */ },
   };
   ```
 
@@ -226,10 +233,10 @@ Files: `public/resume.pdf` & `public/images/avatar/avatar.webp`
 If you ever want to add a brand-new section (e.g., `#testimonials` or `#blog`):
 
 1. **Create the section component**: `src/components/sections/TestimonialsSection.jsx`
-   - Make sure its top-level element has `id="testimonials"` and the standard padding (`py-20 md:py-28 px-4`).
-2. **Add to Navigation**: Open `src/data/navigation.js` and add:
+   - Make sure its top-level `<section>` uses `id={SECTION_IDS.TESTIMONIALS}` and `className="space-y-8 scroll-mt-28 md:scroll-mt-32"` (vertical spacing between sections is managed centrally by `<main>` in `src/App.jsx`).
+2. **Add to Navigation**: Open `src/data/navigation.js`, add `TESTIMONIALS: 'testimonials'` to `SECTION_IDS`, and add the item to `navItems`:
    ```javascript
-   { href: '#testimonials', label: 'Testimonials' }
+   { href: `#${SECTION_IDS.TESTIMONIALS}`, label: 'Testimonials', id: SECTION_IDS.TESTIMONIALS }
    ```
 3. **Mount in Page**: In `src/App.jsx`, import and insert `<TestimonialsSection />` at your desired position.
 4. **Scroll & Active Tracking**: Because `useActiveSection.js` dynamically pulls all links from `navigation.js`, the pill navbar will **automatically** track scroll position and smooth-scroll to your new section with zero extra configuration!

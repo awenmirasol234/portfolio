@@ -12,7 +12,7 @@ A modern, high-performance developer portfolio built with **React 19**, **Vite 6
 - **Single-Root React 19 Architecture**: Modular component hierarchy with zero micro-island overhead and unified state orchestration.
 - **Paper & Carbon Editorial Theme**: Monochromatic light (`Paper: #F8F8F7 / #FFFFFF`) and dark (`Carbon: #0C0C0D / #141416`) theme modes managed via reactive `useTheme()` hook with local storage persistence and dark mode as default.
 - **Interactive Skills Marquee**: 6 domain categories (Languages, Frameworks, Data & APIs, DevOps, AI & Models, Tools) featuring 48 technologies across 3 hardware-accelerated infinite marquee tracks with category filter pills.
-- **Outcome-Focused Inquiries**: Free Systems Session contact flow designed to turn client bottlenecks into automated software systems (*No Fluff. No Noise. Just Efficiency.*).
+- **Outcome-Focused Inquiries**: Free Systems Session contact flow designed to turn client bottlenecks into automated software systems (*Less Busywork. Fewer Errors. Real Results.*).
 - **Interactive Visual Primitives**:
   - `ScrollStack`: Layered sticky project cards with deep-dive technical modals.
   - `ProfileCard`: Holographic 3D tilt card with ambient glare and reactive coordinates.

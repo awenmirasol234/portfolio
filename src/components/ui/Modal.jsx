@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, memo } from 'react';
 import { createPortal } from 'react-dom';
-import { CloseIcon } from './Icons';
+import { CloseIcon } from '@/components/ui/Icons';
 import { useScrollLock } from '@/hooks/useScrollLock';
 
 /**
@@ -32,7 +32,7 @@ function Modal({
     if (!isOpen) return undefined;
 
     const previousFocus = document.activeElement;
-    const appRoot = document.getElementById('app');
+    const appRoot = document.getElementById('app') || document.getElementById('root');
     appRoot?.setAttribute('inert', '');
 
     const getFocusable = () =>

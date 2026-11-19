@@ -3,19 +3,17 @@ import { cn } from '@/lib/utils';
 
 /**
  * Shared editorial section header with eyebrow label, serif heading,
- * optional bottom divider, and optional right-aligned metadata slot.
+ * and optional bottom divider.
  */
 function SectionHeader({
   eyebrow,
   title,
-  rightSlot = null,
   bordered = true,
   compact = false,
   className = '',
 }) {
   const containerClasses = cn(
     bordered && 'pb-4 border-b border-paper-border dark:border-carbon-border',
-    rightSlot && 'flex flex-col sm:flex-row sm:items-end justify-between gap-2',
     className
   );
 
@@ -31,7 +29,6 @@ function SectionHeader({
         </span>
         <h2 className={headingClasses}>{title}</h2>
       </div>
-      {rightSlot}
     </div>
   );
 }

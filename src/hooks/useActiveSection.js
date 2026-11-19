@@ -12,11 +12,12 @@ const paddingTopCache = new WeakMap();
  * Uses a WeakMap cache to eliminate repetitive window.getComputedStyle calls during scroll.
  *
  * @param {HTMLElement} el
+ * @param {boolean} [forceRefresh=false]
  * @returns {number}
  */
-export function getSectionHeadingTop(el) {
+export function getSectionHeadingTop(el, forceRefresh = false) {
   const rect = el.getBoundingClientRect();
-  let paddingTop = paddingTopCache.get(el);
+  let paddingTop = forceRefresh ? undefined : paddingTopCache.get(el);
   if (paddingTop === undefined) {
     paddingTop = parseFloat(window.getComputedStyle(el).paddingTop) || 0;
     paddingTopCache.set(el, paddingTop);
@@ -64,7 +65,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
     let cachedNavBottom = 72;
     let cachedHeadingDocTops = [];
 
-    const queryElements = () => {
+    const queryElements = (forceRefresh = false) => {
       navDock = document.querySelector('[data-navigation-dock]');
       sectionElements = sectionIds.map((id) => document.getElementById(id));
       cachedMaxScroll = Math.max(
@@ -74,7 +75,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       cachedNavBottom = navDock ? navDock.getBoundingClientRect().bottom : 72;
       const scrollY = window.scrollY;
       cachedHeadingDocTops = sectionElements.map((el) =>
-        el ? getSectionHeadingTop(el) + scrollY : Infinity
+        el ? getSectionHeadingTop(el, forceRefresh) + scrollY : Infinity
       );
     };
 
@@ -142,7 +143,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
     };
 
     const handleResize = () => {
-      queryElements();
+      queryElements(true);
       scheduleEvaluate();
     };
 
@@ -168,7 +169,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       if (rafId !== null) cancelAnimationFrame(rafId);
       if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
       window.removeEventListener('scroll', scheduleEvaluate);
-      window.removeEventListener('resize', scheduleEvaluate);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('wheel', clearLockOnManualInput);
       window.removeEventListener('touchmove', clearLockOnManualInput);
       resizeObserver?.disconnect();

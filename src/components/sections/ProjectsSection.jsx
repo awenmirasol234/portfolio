@@ -1,7 +1,7 @@
 import React, { useState, useCallback, Suspense, lazy } from 'react';
 import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { projects, defaultServiceHighlights } from '@/data/projects';
+import { projects, defaultServiceHighlights, getProjectImages } from '@/data/projects';
 import { SECTION_IDS } from '@/data/navigation';
 import { ServiceIcon } from '@/components/ui/Icons';
 import { preloadImage } from '@/lib/imageCache';
@@ -12,11 +12,7 @@ const preloadProjectModal = () => import('@/components/modals/ProjectModal');
 
 function handleWarmProject(project) {
   preloadProjectModal();
-  if (Array.isArray(project?.images) && project.images.length > 0) {
-    project.images.forEach(preloadImage);
-  } else if (project?.thumbnail) {
-    preloadImage(project.thumbnail);
-  }
+  getProjectImages(project).forEach(preloadImage);
 }
 
 function ProjectsSection() {

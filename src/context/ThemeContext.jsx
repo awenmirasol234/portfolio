@@ -1,11 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 
-const ThemeContext = createContext({
-  theme: 'dark',
-  isDark: true,
-  toggleTheme: () => {},
-  setTheme: () => {},
-});
+const ThemeContext = createContext(null);
 
 /**
  * Provides reactive theme state ('dark' | 'light') with localStorage persistence.

@@ -299,3 +299,13 @@ export const projects = [
     year: 2026,
   },
 ];
+
+/**
+ * Returns the normalized array of image paths for a project, falling back to its thumbnail.
+ */
+export function getProjectImages(project) {
+  if (Array.isArray(project?.images) && project.images.length > 0) {
+    return project.images;
+  }
+  return project?.thumbnail ? [project.thumbnail] : [];
+}

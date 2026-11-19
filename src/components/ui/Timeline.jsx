@@ -1,4 +1,4 @@
-import React, { createContext, useContext, forwardRef, memo } from 'react';
+import React, { createContext, useContext, useMemo, forwardRef, memo } from 'react';
 
 const TimelineContext = createContext({
   defaultValue: 1,
@@ -8,8 +8,13 @@ const TimelineContext = createContext({
 export const Timeline = memo(
   forwardRef(
     ({ defaultValue = 1, orientation = 'vertical', className = '', children, ...props }, ref) => {
+      const contextValue = useMemo(
+        () => ({ defaultValue, orientation }),
+        [defaultValue, orientation]
+      );
+
       return (
-        <TimelineContext.Provider value={{ defaultValue, orientation }}>
+        <TimelineContext.Provider value={contextValue}>
           <div
             ref={ref}
             data-slot="timeline"
@@ -70,7 +75,7 @@ export const TimelineSeparator = memo(
         ref={ref}
         aria-hidden="true"
         data-slot="timeline-separator"
-        className={`absolute -left-6 top-3 sm:top-2.5 bottom-0 w-px bg-paper-border dark:bg-carbon-border group-last/timeline-item:hidden sm:group-data-[orientation=vertical]/timeline:-left-8 group-data-completed/timeline-item:bg-neutral-900/40 dark:group-data-completed/timeline-item:bg-neutral-100/40 ${className}`}
+        className={`absolute -left-6 top-3 sm:top-2.5 bottom-0 w-px bg-paper-border dark:bg-carbon-border group-last/timeline-item:hidden sm:group-data-[orientation=vertical]/timeline:-left-8 group-data-[completed]/timeline-item:bg-neutral-900/40 dark:group-data-[completed]/timeline-item:bg-neutral-100/40 ${className}`}
         {...props}
       />
     );
@@ -85,7 +90,7 @@ export const TimelineIndicator = memo(
         ref={ref}
         aria-hidden="true"
         data-slot="timeline-indicator"
-        className={`absolute -left-6 top-1.5 sm:top-1 -translate-x-1/2 flex items-center justify-center w-3 h-3 rounded-full border-2 border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card sm:group-data-[orientation=vertical]/timeline:-left-8 group-data-completed/timeline-item:border-neutral-900 group-data-completed/timeline-item:bg-neutral-900 dark:group-data-completed/timeline-item:border-neutral-100 dark:group-data-completed/timeline-item:bg-neutral-100 ${className}`}
+        className={`absolute -left-6 top-1.5 sm:top-1 -translate-x-1/2 flex items-center justify-center w-3 h-3 rounded-full border-2 border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card sm:group-data-[orientation=vertical]/timeline:-left-8 group-data-[completed]/timeline-item:border-neutral-900 group-data-[completed]/timeline-item:bg-neutral-900 dark:group-data-[completed]/timeline-item:border-neutral-100 dark:group-data-[completed]/timeline-item:bg-neutral-100 ${className}`}
         {...props}
       >
         {children}
