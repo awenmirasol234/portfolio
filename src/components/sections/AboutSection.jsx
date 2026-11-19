@@ -54,7 +54,7 @@ function AboutSection() {
             <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-500">
               Philosophy & Execution
             </span>
-            <h3 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-neutral-800 dark:text-neutral-200 leading-snug">
+            <h3 className="font-sans text-xl sm:text-2xl font-normal tracking-tight text-neutral-800 dark:text-neutral-200 leading-snug">
               “{bio.aboutQuote}”
             </h3>
           </div>
