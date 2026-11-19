@@ -49,7 +49,7 @@ export default function App() {
       <Navbar />
 
       <div className="relative z-10 w-full min-h-screen">
-        <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-32 space-y-36 md:space-y-48 lg:space-y-56">
+        <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-36 space-y-36 md:space-y-48 lg:space-y-56">
           <HeroSection ready={heroReady} />
           <ProjectsSection />
           <AboutSection />
@@ -57,8 +57,8 @@ export default function App() {
           <SkillsSection />
           <CertificationsSection />
           <EducationFaqSection />
-          <Footer />
         </main>
+        <Footer />
       </div>
     </>
   );
