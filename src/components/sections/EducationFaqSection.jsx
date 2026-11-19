@@ -51,6 +51,11 @@ const EducationCard = memo(function EducationCard({ edu, isDark }) {
           <p className="font-medium text-neutral-800 dark:text-neutral-200">
             {edu.degree} in {edu.field}
           </p>
+          {edu.major ? (
+            <p className="text-xs font-medium text-neutral-600 dark:text-neutral-400 mt-0.5">
+              {edu.major}
+            </p>
+          ) : null}
           <p className="text-xs font-mono text-neutral-500 mt-1">
             {edu.startYear} — {edu.endYear || 'Present'} ({edu.status})
           </p>

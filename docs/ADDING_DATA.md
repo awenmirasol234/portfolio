@@ -167,6 +167,7 @@ Logo Path: `public/logos/<institution-logo>.svg`
   institution: 'Institution Name',
   degree: 'Master of Science',
   field: 'Computer Science',
+  major: 'Major in Distributed Systems', // optional
   status: 'ongoing', // 'completed' | 'ongoing'
   startYear: 2026,
   endYear: null,     // null or year (e.g. 2028)

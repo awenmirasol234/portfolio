@@ -4,6 +4,7 @@ export const education = [
     institution: 'Cebu Technological University - Ginatilan Campus',
     degree: 'Bachelor of Science',
     field: 'Information Technology',
+    major: 'Major in Programming',
     status: 'ongoing',
     startYear: 2022,
     endYear: null,
