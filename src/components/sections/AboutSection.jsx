@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import SectionHeader from '@/components/ui/SectionHeader';
-import ImageCarousel from '@/components/ui/ImageCarousel';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { useTheme } from '@/context/ThemeContext';
@@ -14,8 +13,12 @@ const handleContactClick = () => {
 
 function AboutSection() {
   const { theme } = useTheme();
+  const [activeStep, setActiveStep] = useState(0);
   const collaboration = bio.collaboration;
   const photos = collaboration?.photos || [];
+  const pillars = collaboration?.pillars || [];
+  const activePhotoIndex = photos.length > 0 ? Math.min(activeStep, photos.length - 1) : 0;
+  const activePhoto = photos[activePhotoIndex];
 
   return (
     <section id={SECTION_IDS.ABOUT} className="space-y-12 sm:space-y-16 scroll-mt-28 md:scroll-mt-32">
@@ -85,73 +88,104 @@ function AboutSection() {
             </h3>
           </div>
 
-          {/* Client Meeting Feature Photo Gallery (Single or Multi-slide) */}
-          {photos.length > 0 ? (
-            <ImageCarousel
-              images={photos}
-              title="Client meeting photo gallery"
-              aspectRatio="aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9]"
-              className="rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-600"
-              showScrim={true}
-              hideNavOnDesktopUnlessHover={true}
-              renderBottomBar={({ currentItem, currentIndex, count, goTo }) => (
-                <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs font-mono text-white/95 pointer-events-none">
-                  <span className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-md border border-white/10 shadow-sm transition-opacity duration-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                    <span className="truncate max-w-[220px] sm:max-w-md">{currentItem.caption}</span>
-                  </span>
-
-                  <div className="flex items-center gap-2 self-end sm:self-auto pointer-events-auto">
-                    {count > 1 ? (
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10">
-                        {photos.map((_, i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            onClick={(e) => goTo(i, e)}
-                            aria-label={`Go to slide ${i + 1}`}
-                            className={`h-1.5 rounded-full transition-[background-color,width] duration-200 ${
-                              i === currentIndex ? 'w-4 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'
+          {/* Step-Synced Split Dossier: Discovery Pillars & Meeting Visuals */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            {/* Left: Interactive 01-03 Discovery Index */}
+            {pillars.length > 0 ? (
+              <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+                {pillars.map((pillar, idx) => {
+                  const isActive = idx === activeStep;
+                  return (
+                    <button
+                      key={pillar.step}
+                      type="button"
+                      onClick={() => setActiveStep(idx)}
+                      aria-pressed={isActive}
+                      className={`group text-left w-full p-4 sm:p-5 rounded-xl border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-600 ${
+                        isActive
+                          ? 'bg-paper-card dark:bg-carbon-card border-neutral-900 dark:border-neutral-100 shadow-sm'
+                          : 'bg-paper-subtle/50 dark:bg-carbon-subtle/40 border-paper-border dark:border-carbon-border hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-paper-card/70 dark:hover:bg-carbon-card/70'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-3 mb-1.5">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className={`text-xs font-mono font-semibold px-1.5 py-0.5 rounded transition-colors ${
+                              isActive
+                                ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900'
+                                : 'bg-neutral-200/70 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400'
                             }`}
-                          />
-                        ))}
+                          >
+                            {pillar.step}
+                          </span>
+                          <h4
+                            className={`font-mono text-xs font-semibold uppercase tracking-wider truncate transition-colors ${
+                              isActive
+                                ? 'text-neutral-900 dark:text-neutral-100'
+                                : 'text-neutral-700 dark:text-neutral-300 group-hover:text-neutral-900 dark:group-hover:text-neutral-100'
+                            }`}
+                          >
+                            {pillar.title}
+                          </h4>
+                        </div>
+                        <span
+                          aria-hidden="true"
+                          className={`text-xs font-mono transition-opacity ${
+                            isActive
+                              ? 'opacity-100 text-neutral-900 dark:text-neutral-100'
+                              : 'opacity-0 group-hover:opacity-60 text-neutral-500'
+                          }`}
+                        >
+                          →
+                        </span>
                       </div>
-                    ) : null}
+                      <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
+                        {pillar.desc}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
 
-                    {count > 1 ? (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-mono text-white/90 bg-black/65 backdrop-blur-md border border-white/10">
-                        {String(currentIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              )}
-            />
-          ) : null}
+            {/* Right: Synced Framed Photo & Editorial Field Caption */}
+            {photos.length > 0 ? (
+              <div className="lg:col-span-7 flex flex-col">
+                <div className="relative flex-1 min-h-[260px] sm:min-h-[340px] lg:min-h-full aspect-[4/3] lg:aspect-auto rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card overflow-hidden shadow-md">
+                  {photos.map((photo, idx) => {
+                    const isVisible = idx === activePhotoIndex;
+                    return (
+                      <img
+                        key={photo.src}
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="eager"
+                        decoding="async"
+                        aria-hidden={!isVisible}
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                          isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                        }`}
+                      />
+                    );
+                  })}
 
-          {/* 3 Pillars of Discovery */}
-          {Array.isArray(collaboration.pillars) && collaboration.pillars.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              {collaboration.pillars.map((pillar) => (
-                <div
-                  key={pillar.step}
-                  className="p-4 rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card space-y-1.5 shadow-sm"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-neutral-400 dark:text-neutral-500">
-                      {pillar.step}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent pointer-events-none"
+                  />
+
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-10 flex items-center justify-between gap-3 text-xs font-mono text-white/95">
+                    <span className="px-2.5 py-1 rounded-md bg-black/65 backdrop-blur-md border border-white/10 truncate">
+                      {activePhoto?.caption}
                     </span>
-                    <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-neutral-100">
-                      {pillar.title}
-                    </h4>
+                    <span className="px-2 py-1 rounded-md bg-black/65 backdrop-blur-md border border-white/10 shrink-0 tabular-nums">
+                      {String(activePhotoIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
+                    </span>
                   </div>
-                  <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans">
-                    {pillar.desc}
-                  </p>
                 </div>
-              ))}
-            </div>
-          ) : null}
+              </div>
+            ) : null}
+          </div>
         </div>
       ) : null}
     </section>
