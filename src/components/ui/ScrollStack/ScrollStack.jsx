@@ -252,6 +252,7 @@ const ScrollStack = ({
 
     let intersectionObserver = null;
     if (typeof IntersectionObserver !== 'undefined') {
+      root.setAttribute('data-stack-active', '');
       intersectionObserver = new IntersectionObserver(
         entries => {
           const nextActive = entries[entries.length - 1]?.isIntersecting ?? true;

@@ -23,10 +23,9 @@ function FaqPanel() {
   return (
     <AnimatedContent
       trigger="scroll"
-      distance={30}
-      duration={0.5}
-      delay={0.05}
-      threshold={0.02}
+      distance={16}
+      duration={0.35}
+      threshold={0}
       className="lg:col-span-7 space-y-6"
     >
       <SectionHeader eyebrow="Queries" title="Frequently Asked Questions" bordered={false} compact />

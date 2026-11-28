@@ -71,9 +71,9 @@ function EducationPanel() {
   return (
     <AnimatedContent
       trigger="scroll"
-      distance={30}
-      duration={0.5}
-      threshold={0.02}
+      distance={16}
+      duration={0.35}
+      threshold={0}
       className="lg:col-span-5 space-y-6"
     >
       <SectionHeader eyebrow="Academic" title="Education" bordered={false} compact />

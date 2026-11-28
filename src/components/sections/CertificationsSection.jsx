@@ -124,6 +124,7 @@ function CertificationsSection() {
             autoplay={true}
             pauseOnHover={true}
             draggable={true}
+            intro={false}
             theme={theme}
             onChange={handleCardChange}
             onSelectActiveCard={handleSelectActiveCard}

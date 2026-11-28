@@ -34,7 +34,7 @@ const AnimatedContent = ({
   rotate = 0,
   tilt = 0,
   wipe = 'none',
-  threshold = 0.04,
+  threshold = 0,
   delay = 0,
   stagger = 0,
   staggerFrom = 'start',
@@ -89,8 +89,6 @@ const AnimatedContent = ({
         ? `translate3d(${offset}px, 0, 0) scale(${scale})`
         : `translate3d(0, ${offset}px, 0) scale(${scale})`;
       const fromOpacity = animateOpacity ? initialOpacity : 1;
-
-      el.style.visibility = 'visible';
 
       if (reduce) {
         targets.forEach((node) => {
@@ -164,6 +162,11 @@ const AnimatedContent = ({
           node.style.transform = fromTransform;
         });
 
+        // Compensate for downward pre-translation when observing the target itself so intersection is never delayed
+        const verticalPreOffset =
+          !horizontal && !reverse && stagger === 0 ? Math.max(0, distance) : 0;
+        const bottomMargin = Math.max(80, verticalPreOffset + 60);
+
         observer = new IntersectionObserver(
           (entries) => {
             const entry = entries[0];
@@ -176,7 +179,7 @@ const AnimatedContent = ({
           {
             root: scroller instanceof HTMLElement ? scroller : null,
             threshold: Math.max(0, Math.min(1, threshold)),
-            rootMargin: '0px 0px -30px 0px'
+            rootMargin: `0px 0px ${bottomMargin}px 0px`
           }
         );
         observer.observe(el);
@@ -198,8 +201,6 @@ const AnimatedContent = ({
       const axis = horizontal ? 'x' : 'y';
       const sign = reverse ? -1 : 1;
       const mask = WIPES[wipe];
-
-      gsap.set(el, { visibility: 'visible' });
 
       if (reduce) {
         callbacksRef.current.onComplete?.();
@@ -287,7 +288,7 @@ const AnimatedContent = ({
         return;
       }
 
-      const start = `top ${(1 - threshold) * 100}%`;
+      const start = threshold <= 0 ? 'top 100%' : `top ${(1 - threshold) * 100}%`;
 
       if (scrub) {
         ScrollTrigger.create({
@@ -345,7 +346,7 @@ const AnimatedContent = ({
   ]);
 
   return (
-    <div ref={ref} className={className} style={{ visibility: 'hidden', ...style }} {...props}>
+    <div ref={ref} className={className} style={style} {...props}>
       {children}
     </div>
   );

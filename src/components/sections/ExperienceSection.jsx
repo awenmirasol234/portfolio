@@ -42,10 +42,9 @@ function ExperienceSection() {
 
       <AnimatedContent
         trigger="scroll"
-        distance={25}
-        duration={0.5}
-        stagger={0.06}
-        threshold={0.02}
+        distance={16}
+        duration={0.35}
+        threshold={0}
         className="w-full max-w-4xl pt-4"
       >
         <Timeline defaultValue={1} className="w-full">

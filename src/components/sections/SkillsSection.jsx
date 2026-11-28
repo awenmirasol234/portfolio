@@ -80,9 +80,9 @@ function SkillsSection() {
       {/* Direct Infinite Logo Marquee without gradients or wrappers */}
       <AnimatedContent
         trigger="scroll"
-        distance={25}
-        duration={0.5}
-        threshold={0.05}
+        distance={16}
+        duration={0.35}
+        threshold={0}
         className="space-y-3.5 sm:space-y-4"
       >
         {/* Row 1: Leftward Infinite Track */}
