@@ -28,7 +28,7 @@ function ProjectsSection() {
 
   return (
     <section id={SECTION_IDS.PROJECTS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
-      <SectionHeader eyebrow="Case Studies" title="Selected Systems" />
+      <SectionHeader eyebrow="Case Studies" title="What I’ve Built" />
 
       {(!projects || projects.length === 0) ? (
         <div className="w-full h-72 flex items-center justify-center rounded-2xl border border-dashed border-paper-border dark:border-carbon-border text-neutral-500 text-xs font-mono">

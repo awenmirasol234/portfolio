@@ -38,7 +38,7 @@ function formatPeriod(startDate, endDate, current) {
 function ExperienceSection() {
   return (
     <section id={SECTION_IDS.EXPERIENCE} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
-      <SectionHeader eyebrow="Track Record" title="Experience" />
+      <SectionHeader eyebrow="Background" title="Experience" />
 
       <AnimatedContent
         trigger="scroll"

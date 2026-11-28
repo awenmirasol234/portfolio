@@ -2,7 +2,7 @@ export const experience = [
   {
     id: 1,
     company: 'Family Business',
-    role: 'Lead Product & Systems Developer',
+    role: 'Application Developer',
     type: 'self-employed',
     location: 'Oslob, Cebu, Philippines',
     locationType: 'remote',
@@ -19,7 +19,7 @@ export const experience = [
   {
     id: 2,
     company: 'DSWD Field Office 7',
-    role: 'Project Lead & Mobile Developer',
+    role: 'Technical Lead & Full-Stack Developer',
     type: 'volunteer',
     location: 'Cebu, Philippines',
     locationType: 'hybrid',
@@ -36,7 +36,7 @@ export const experience = [
   {
     id: 3,
     company: 'Cebu Technological University - Ginatilan Campus',
-    role: 'Systems & DevOps Engineer',
+    role: 'Junior DevOps Engineer',
     type: 'project-based',
     location: 'Ginatilan, Cebu, Philippines',
     locationType: 'onsite',

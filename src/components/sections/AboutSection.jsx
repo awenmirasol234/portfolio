@@ -22,7 +22,7 @@ function AboutSection() {
 
   return (
     <section id={SECTION_IDS.ABOUT} className="space-y-12 sm:space-y-16 scroll-mt-28 md:scroll-mt-32">
-      <SectionHeader eyebrow="Approach" title="Built for Business" />
+      <SectionHeader eyebrow="About Me" title="How I Work" />
 
       {/* Top Tier: Profile Card & Core Philosophy */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start md:items-center">
@@ -32,8 +32,7 @@ function AboutSection() {
               name={bio.name}
               title={bio.role}
               handle={bio.handle}
-              status={bio.status}
-              statusColor="#22c55e"
+              status=""
               contactText="Email"
               avatarUrl={bio.avatar}
               iconPattern={true}
@@ -69,7 +68,7 @@ function AboutSection() {
               rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity inline-flex items-center"
             >
-              <span>View Full CV / Background</span>
+              <span>View Resume</span>
               <ArrowUpRightIcon />
             </a>
           </div>

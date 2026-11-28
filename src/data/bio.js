@@ -1,12 +1,12 @@
 export const bio = {
   name: 'Al Duane Mirasol',
-  role: 'Systems & Full-Stack Developer',
+  role: 'Full Stack Developer',
   handle: 'awenmirasol234',
   status: 'Available for projects',
   email: 'alduanecuevasmirasol@gmail.com',
   bio: 'Custom apps, business software, and automated workflows that keep your operations running smoothly.',
   aboutQuote:
-    'I don’t just write code. I look at how your business runs, eliminate what slows you down, and build dependable systems that keep your operations running smoothly and efficiently.',
+    'Good software should make running your business easier. I focus on how your daily operations work by removing slow steps, preventing errors, and saving hours every week.',
   avatar: '/images/avatar/avatar.webp',
   resumeUrl: '/resume.pdf',
   location: 'Cebu, Philippines',
@@ -34,7 +34,7 @@ export const bio = {
     emailSubject: 'Free Systems Session — Project Inquiry',
   },
   collaboration: {
-    eyebrow: 'In Practice · Systems Discovery',
+    eyebrow: 'Before We Build',
     headline: 'Discovery happens at the table.',
     photos: [
       {
