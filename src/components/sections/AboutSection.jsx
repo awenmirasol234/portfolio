@@ -131,7 +131,7 @@ function AboutSection() {
 
                     {/* Foreground Content */}
                     <div className="relative z-10 h-full w-full p-4 sm:p-5 md:p-6 flex flex-col justify-between">
-                      {/* Top Bar: Step Number & Caption / Expand Hint */}
+                      {/* Top Bar: Step Number */}
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`text-xs font-mono font-semibold px-2 py-0.5 rounded border transition-colors ${
@@ -142,12 +142,6 @@ function AboutSection() {
                         >
                           {pillar.step}
                         </span>
-
-                        {isActive && photo?.caption ? (
-                          <span className="text-[11px] font-mono text-white/85 px-2.5 py-0.5 rounded bg-black/50 border border-white/15 backdrop-blur-sm truncate max-w-[240px] sm:max-w-xs">
-                            {photo.caption}
-                          </span>
-                        ) : null}
                       </div>
 
                       {/* Bottom Copy */}
