@@ -12,10 +12,11 @@ function Footer() {
   return (
     <footer
       id={SECTION_IDS.CONTACT}
-      className="border-t border-paper-border dark:border-carbon-border scroll-mt-28 md:scroll-mt-32"
+      className="scroll-mt-28 md:scroll-mt-32"
     >
-      <div className="max-w-6xl mx-auto px-6 pt-20 md:pt-28 pb-12 space-y-14 md:space-y-16">
-        {/* Tier 1: Contact / CTA Band */}
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="border-t border-paper-border dark:border-carbon-border pt-20 md:pt-28 pb-12 space-y-14 md:space-y-16">
+          {/* Tier 1: Contact / CTA Band */}
         <div className="max-w-3xl space-y-5">
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             {bio.cta.eyebrow}
@@ -107,6 +108,7 @@ function Footer() {
               Back to top ↑
             </a>
           </div>
+        </div>
         </div>
       </div>
     </footer>
