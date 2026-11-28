@@ -4,7 +4,7 @@ export const bio = {
   handle: 'awenmirasol234',
   status: 'Available for projects',
   email: 'alduanecuevasmirasol@gmail.com',
-  bio: 'Custom mobile apps, business software, and automated workflows. Built to eliminate operational bottlenecks, reduce costly errors, and keep your business running smoothly from day one.',
+  bio: 'Custom apps, business software, and automated workflows that keep your operations running smoothly.',
   aboutQuote:
     'I don’t just write code. I look at how your business runs, eliminate what slows you down, and build dependable systems that keep your operations running smoothly and efficiently.',
   avatar: '/images/avatar/avatar.webp',
@@ -12,9 +12,9 @@ export const bio = {
   location: 'Cebu, Philippines',
   hero: {
     eyebrow: 'Cebu, Philippines',
-    headlinePrefix: 'Custom apps and systems that ',
-    headlineItalic: 'save time',
-    headlineSuffix: '.',
+    headlinePrefix: 'Software that works the way your ',
+    headlineItalic: 'business',
+    headlineSuffix: ' does.',
     ctaPrimary: 'Explore Work ↓',
     ctaSecondary: 'Book Free Session →',
   },
