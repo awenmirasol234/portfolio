@@ -29,11 +29,11 @@ export const projects = [
     featured: true,
     title: 'Stockwise',
     description:
-      'Retail POS and inventory app built for high-traffic stores. Rings up sales, scans barcodes, prints thermal receipts, and works 100% offline so your store never stops.',
+      'A point-of-sale and stock tracking app for busy retail stores. It rings up sales, scans barcodes, prints receipts, and keeps working even if the internet goes down.',
     highlights: [
-      'Zero downtime: rings up sales and manages stock without internet connection',
-      'Fast checkout: instant barcode scanning, cash sessions, and thermal receipts',
-      'Complete visibility: tracks customer credit, installments, and daily store expenses',
+      'Keep selling without internet: ring up sales and update stock counts offline',
+      'Faster checkout: scan item barcodes and print customer receipts right away',
+      'Track every peso: record customer credit, installment payments, and daily store expenses',
     ],
     serviceHighlights: [
       {
@@ -75,11 +75,11 @@ export const projects = [
     featured: true,
     title: 'E.M.P.O.W.E.R',
     description:
-      'Mobile bookkeeping app built for field operations. Replaces messy paper ledgers with one-tap sales entry, expense tracking, and instant financial reports.',
+      'A simple bookkeeping app for field teams and small community businesses. It replaces paper notebooks with quick sales entry, expense tracking, and ready-to-share reports.',
     highlights: [
-      'Eliminates paper records and calculation errors for field workers',
-      'Generates professional PDF balance sheets and sales summaries in one tap',
-      'Works anywhere with zero internet connectivity required',
+      'No more lost or messy paper ledgers and manual math mistakes',
+      'Create clean PDF sales and balance reports in one tap',
+      'Works in remote areas even when there is no internet signal',
     ],
     serviceHighlights: [
       {
@@ -120,11 +120,11 @@ export const projects = [
     featured: true,
     title: 'FeeTracker',
     description:
-      'Automated dues collection and payment verification system. Replaces lost paper receipts and spreadsheets with instant digital proof of payment.',
+      'A fee collection and payment tracking system for schools and organizations. It replaces paper receipts and spreadsheets with digital payment records everyone can check.',
     highlights: [
-      'Stops lost payments with automated digital receipts and verification',
-      'Gives users instant mobile access to their complete payment records',
-      'Live administrative dashboard tracking collected funds and balances',
+      'Stops lost or missing payments with instant digital receipts',
+      'Lets members check their own payment history and balance anytime on their phone',
+      'Gives staff a live view of total collected fees and unpaid balances',
     ],
     serviceHighlights: [
       {
@@ -165,11 +165,11 @@ export const projects = [
     featured: false,
     title: 'IoT Climate Dashboard',
     description:
-      'Real-time environment monitoring system. Streams sensor readings to a visual dashboard to alert managers of temperature and humidity changes immediately.',
+      'A live temperature and humidity monitor for storage rooms and work spaces. It watches sensors in real time and warns staff early if conditions become unsafe.',
     highlights: [
-      'Live visual alerts before environmental shifts damage sensitive spaces',
-      'Automated sensor data streaming directly to the cloud',
-      'Clear trend analytics tracking daily climate patterns',
+      'Spots sudden heat or humidity spikes before goods or equipment get damaged',
+      'Saves sensor readings automatically so staff do not have to check by hand',
+      'Shows easy-to-read daily charts to track room conditions over time',
     ],
     serviceHighlights: [
       {
@@ -210,11 +210,11 @@ export const projects = [
     featured: false,
     title: 'Cryptocurrency Forecasting and Prediction',
     description:
-      'Market trend dashboard that turns historical price data into clear forecasts and comparison charts, making complex trends easy to read.',
+      'A price tracking and trend tool for investors and analysts. It turns past market prices into simple charts so users can compare coins and spot patterns quickly.',
     highlights: [
-      'Automated price tracking across major currencies without clutter',
-      'Statistical forecasting models to project market trends',
-      'Clean side-by-side comparison charts for fast decision-making',
+      'Tracks major coin prices automatically in one clean view',
+      'Uses past price history to show where market trends may head next',
+      'Side-by-side comparison charts make it easier to review options fast',
     ],
     serviceHighlights: [
       {
@@ -256,11 +256,11 @@ export const projects = [
     featured: true,
     title: 'Volleyball Scoreboard',
     description:
-      'Turnkey digital scoreboard and match system. Syncs scorekeeper controls with spectator displays instantly over local Wi-Fi with zero lag.',
+      'A digital scoreboard system for sports events and local gyms. When the scorekeeper updates a point, every spectator screen updates right away over local Wi-Fi.',
     highlights: [
-      'Sub-5ms sync: spectator displays update immediately with each point scored',
-      'Simple controller interface designed for rapid, error-free scoring',
-      'Runs locally on venue Wi-Fi with zero dependence on public internet',
+      'Crowd screens update instantly the moment the scorekeeper taps a point',
+      'Simple buttons help volunteers run matches without scoring mistakes',
+      'Runs on local venue Wi-Fi so it works reliably without public internet',
     ],
     serviceHighlights: [
       {
