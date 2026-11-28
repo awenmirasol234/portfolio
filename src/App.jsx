@@ -45,6 +45,8 @@ export default function App() {
         />
       )}
 
+      <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 bg-editorial-grid" />
+
       <Navbar />
 
       <div className="relative z-10 w-full min-h-screen">
