@@ -1,4 +1,4 @@
-import React, { useState, useCallback, Suspense, lazy } from 'react';
+import React, { useState, useCallback } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import Navbar from '@/components/layout/Navbar';
@@ -11,9 +11,6 @@ import ExperienceSection from '@/components/sections/ExperienceSection';
 import SkillsSection from '@/components/sections/SkillsSection';
 import CertificationsSection from '@/components/sections/CertificationsSection';
 import EducationFaqSection from '@/components/sections/EducationFaqSection';
-
-// Lazy load WebGL background shader to prioritize initial page render
-const BackgroundGradientASCII = lazy(() => import('@/components/layout/BackgroundGradientASCII'));
 
 export default function App() {
   const isSplashSkipped = typeof window !== 'undefined' && (() => {
@@ -47,12 +44,6 @@ export default function App() {
           onComplete={handleSplashComplete}
         />
       )}
-
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <Suspense fallback={null}>
-          <BackgroundGradientASCII paused={!heroReady} />
-        </Suspense>
-      </div>
 
       <Navbar />
 
