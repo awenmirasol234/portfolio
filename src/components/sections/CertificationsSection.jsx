@@ -98,13 +98,23 @@ function CertificationsSection() {
       <SectionHeader eyebrow="Credentials" title="Certifications" className="pb-3 sm:pb-4" />
 
       <div className="w-full flex flex-col items-center">
-        {/* 3D Card Stack Stage - Self-adjusts bounds via CardSwap internal container fitting */}
+        {/* 3D Card Stack Stage with Flanking Desktop Controls */}
         <div
           className="w-full h-[395px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden"
           onMouseEnter={handlePreloadActiveCert}
           onFocus={handlePreloadActiveCert}
           onPointerDown={handlePreloadActiveCert}
         >
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous certificate"
+            title="Previous (Arrow Left)"
+            className="hidden md:inline-flex items-center justify-center absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-paper-border dark:border-carbon-border bg-paper-card/85 dark:bg-carbon-card/85 backdrop-blur-sm text-neutral-700 dark:text-neutral-300 hover:border-neutral-900 hover:text-neutral-900 dark:hover:border-neutral-100 dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-600"
+          >
+            <ChevronLeftIcon className="w-4 h-4" />
+          </button>
+
           <CardSwap
             ref={cardSwapRef}
             width={580}
@@ -131,54 +141,41 @@ function CertificationsSection() {
           >
             {certCards}
           </CardSwap>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next certificate"
+            title="Next (Arrow Right)"
+            className="hidden md:inline-flex items-center justify-center absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-paper-border dark:border-carbon-border bg-paper-card/85 dark:bg-carbon-card/85 backdrop-blur-sm text-neutral-700 dark:text-neutral-300 hover:border-neutral-900 hover:text-neutral-900 dark:hover:border-neutral-100 dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-600"
+          >
+            <ChevronRightIcon className="w-4 h-4" />
+          </button>
         </div>
 
-        <div className="w-full max-w-[700px] mt-2 sm:mt-4 px-3 py-3 rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
-          <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
-            <span className="px-2 py-1 text-xs font-mono font-semibold uppercase rounded bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 flex-shrink-0">
-              {String(activeIndex + 1).padStart(2, '0')} / {String(certifications.length).padStart(2, '0')}
-            </span>
-            <div className="min-w-0">
-              <p className="font-serif text-sm font-normal text-neutral-900 dark:text-neutral-100 truncate">
-                {activeCert?.title}
-              </p>
-              <p className="text-[11px] font-mono text-neutral-600 dark:text-neutral-400 truncate">
-                {activeCert?.issuer} ({activeCert?.issuedYear})
-              </p>
-            </div>
-          </div>
+        {/* Minimal Counter + Mobile Prev/Next Controls */}
+        <div className="mt-2 sm:mt-3 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous certificate"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card text-neutral-700 dark:text-neutral-300 hover:border-neutral-900 dark:hover:border-neutral-100 transition-colors"
+          >
+            <ChevronLeftIcon className="w-4 h-4" />
+          </button>
 
-          <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto">
-            <button
-              type="button"
-              onClick={() => setSelectedCert(activeCert)}
-              onMouseEnter={handlePreloadActiveCert}
-              onFocus={handlePreloadActiveCert}
-              className="px-3 py-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-xs font-mono text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-              title="Open certificate in full-screen lightbox"
-            >
-              Expand ↗
-            </button>
-            <div className="h-4 w-px bg-neutral-300 dark:bg-neutral-700 mx-1" />
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="p-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-              aria-label="Previous certificate"
-              title="Previous (Arrow Left)"
-            >
-              <ChevronLeftIcon className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              className="p-1.5 rounded-lg border border-paper-border dark:border-carbon-border text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-              aria-label="Next certificate"
-              title="Next (Arrow Right)"
-            >
-              <ChevronRightIcon className="w-4 h-4" />
-            </button>
-          </div>
+          <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400 tabular-nums tracking-wider select-none">
+            {String(activeIndex + 1).padStart(2, '0')} / {String(certifications.length).padStart(2, '0')}
+          </span>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next certificate"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card text-neutral-700 dark:text-neutral-300 hover:border-neutral-900 dark:hover:border-neutral-100 transition-colors"
+          >
+            <ChevronRightIcon className="w-4 h-4" />
+          </button>
         </div>
       </div>
 
