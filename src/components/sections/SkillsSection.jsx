@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { skills, skillsIntro } from '@/data/skills';
 import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
@@ -13,15 +13,6 @@ const ALL_SKILLS = skills.flatMap((group) =>
   }))
 );
 
-const CATEGORIES = [
-  { label: 'All', value: 'all', count: ALL_SKILLS.length },
-  ...skills.map((group) => ({
-    label: group.category,
-    value: group.category,
-    count: group.items?.length || 0,
-  })),
-];
-
 // Distribute skills evenly across three balanced marquee tracks
 const SKILL_ROWS = ALL_SKILLS.reduce(
   (acc, item, index) => {
@@ -32,12 +23,7 @@ const SKILL_ROWS = ALL_SKILLS.reduce(
 );
 
 function SkillsSection() {
-  const [activeCategory, setActiveCategory] = useState('all');
   const [row1, row2, row3] = SKILL_ROWS;
-
-  const handleCategoryClick = (catValue) => {
-    setActiveCategory((prev) => (prev === catValue ? 'all' : catValue));
-  };
 
   return (
     <section id={SECTION_IDS.SKILLS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
@@ -53,31 +39,7 @@ function SkillsSection() {
         }
       />
 
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
-        {CATEGORIES.map((cat) => {
-          const isActive = activeCategory === cat.value;
-          return (
-            <button
-              key={cat.value}
-              type="button"
-              onClick={() => handleCategoryClick(cat.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-neutral-600 ${
-                isActive
-                  ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 font-semibold shadow-sm'
-                  : 'bg-paper-card dark:bg-carbon-card text-neutral-600 dark:text-neutral-400 border border-paper-border dark:border-carbon-border hover:border-neutral-400 dark:hover:border-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100'
-              }`}
-            >
-              <span>{cat.label}</span>
-              <span className={`ml-1.5 text-[11px] ${isActive ? 'opacity-80' : 'text-neutral-400 dark:text-neutral-500'}`}>
-                ({cat.count})
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Direct Infinite Logo Marquee without gradients or wrappers */}
+      {/* Direct Infinite Logo Marquee */}
       <AnimatedContent
         trigger="scroll"
         distance={16}
@@ -88,36 +50,21 @@ function SkillsSection() {
         {/* Row 1: Leftward Infinite Track */}
         <Marquee direction="left" duration={80} pauseOnHover={true}>
           {row1.map((item) => (
-            <MarqueeBadge
-              key={item.name}
-              item={item}
-              isHighlighted={activeCategory === item.category}
-              isDimmed={activeCategory !== 'all' && activeCategory !== item.category}
-            />
+            <MarqueeBadge key={item.name} item={item} />
           ))}
         </Marquee>
 
         {/* Row 2: Rightward Infinite Track */}
         <Marquee direction="right" duration={90} pauseOnHover={true}>
           {row2.map((item) => (
-            <MarqueeBadge
-              key={item.name}
-              item={item}
-              isHighlighted={activeCategory === item.category}
-              isDimmed={activeCategory !== 'all' && activeCategory !== item.category}
-            />
+            <MarqueeBadge key={item.name} item={item} />
           ))}
         </Marquee>
 
         {/* Row 3: Leftward Infinite Track */}
         <Marquee direction="left" duration={72} pauseOnHover={true}>
           {row3.map((item) => (
-            <MarqueeBadge
-              key={item.name}
-              item={item}
-              isHighlighted={activeCategory === item.category}
-              isDimmed={activeCategory !== 'all' && activeCategory !== item.category}
-            />
+            <MarqueeBadge key={item.name} item={item} />
           ))}
         </Marquee>
       </AnimatedContent>
@@ -125,17 +72,9 @@ function SkillsSection() {
   );
 }
 
-const MarqueeBadge = React.memo(function MarqueeBadge({ item, isHighlighted, isDimmed }) {
+const MarqueeBadge = React.memo(function MarqueeBadge({ item }) {
   return (
-    <div
-      className={`group/badge flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-[opacity,background-color,border-color] duration-200 shrink-0 select-none ${
-        isHighlighted
-          ? 'bg-paper-subtle dark:bg-carbon-subtle border-neutral-900/40 dark:border-neutral-100/40 shadow-md ring-1 ring-neutral-900/10 dark:ring-neutral-100/10 opacity-100'
-          : isDimmed
-            ? 'bg-paper-subtle/30 dark:bg-carbon-subtle/30 border-paper-border/40 dark:border-carbon-border/40 opacity-25 grayscale'
-            : 'bg-paper-subtle/80 dark:bg-carbon-subtle/80 border-paper-border dark:border-carbon-border hover:bg-paper-card dark:hover:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-500 shadow-sm opacity-100'
-      }`}
-    >
+    <div className="group/badge flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-[background-color,border-color] duration-200 shrink-0 select-none bg-paper-subtle/80 dark:bg-carbon-subtle/80 border-paper-border dark:border-carbon-border hover:bg-paper-card dark:hover:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-500 shadow-sm">
       <div className="w-5 h-5 flex items-center justify-center shrink-0">
         <img
           src={item.icon}
