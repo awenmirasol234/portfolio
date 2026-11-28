@@ -11,19 +11,19 @@ export const faqs = [
     id: 'systems-built',
     question: 'What kinds of systems do you build?',
     answer:
-      'Custom mobile apps, inventory and POS systems, internal staff dashboards, customer payment tools, and automated workflows. If your team is wasting time on repetitive manual tasks or broken spreadsheets, we fix it.',
+      'Custom mobile apps, inventory and POS systems, internal operational dashboards, customer payment tools, and automated workflows. If your business is losing hours to repetitive manual tasks or messy spreadsheets, we eliminate the friction.',
   },
   {
     id: 'offline-first',
     question: 'Can you build apps that work without reliable internet?',
     answer:
-      'Yes. Many of our systems are built offline-first. Your team can ring up sales, log data, or manage inventory with zero connection, and everything syncs safely once you’re back online.',
+      'Yes. Many of our systems are built offline-first. You can ring up sales, log operational records, or manage inventory with zero connection, and everything syncs safely once you’re back online.',
   },
   {
     id: 'problems-into-systems',
     question: 'How do you turn business problems into working software?',
     answer:
-      'We identify where your team wastes time—manual data entry, scattered spreadsheets, or paper forms. Then we build a custom app or automated workflow so work gets done in clicks, not hours.',
+      'We identify where your business bleeds time—manual data entry, scattered spreadsheets, or paper forms. Then we build a custom app or automated workflow so operations get done in clicks, not hours.',
   },
   {
     id: 'contact',

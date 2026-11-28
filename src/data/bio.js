@@ -4,9 +4,9 @@ export const bio = {
   handle: 'awenmirasol234',
   status: 'Available for projects',
   email: 'alduanecuevasmirasol@gmail.com',
-  bio: 'Custom mobile apps, business software, and automated workflows. Built to eliminate manual work, reduce errors, and run smoothly from day one.',
+  bio: 'Custom mobile apps, business software, and automated workflows. Built to eliminate operational bottlenecks, reduce costly errors, and keep your business running smoothly from day one.',
   aboutQuote:
-    'I don’t just write code. I look at how your business runs, remove what slows you down, and build dependable software your team can actually use.',
+    'I don’t just write code. I look at how your business runs, eliminate what slows you down, and build dependable systems that keep your operations running smoothly and efficiently.',
   avatar: '/images/avatar/avatar.webp',
   resumeUrl: '/resume.pdf',
   location: 'Cebu, Philippines',
@@ -29,7 +29,7 @@ export const bio = {
     tagline: 'Less Busywork. Fewer Errors. Real Results.',
     quote: 'Growth comes from better systems, not more hours.',
     description:
-      'Book a free 30-minute session. We’ll diagnose your bottlenecks, spot where time is lost, and map out a simple system your team can use right away.',
+      'Book a free 30-minute session. We’ll diagnose your operational bottlenecks, spot where time is lost, and map out a practical system you can put to work immediately.',
     buttonLabel: 'Book a Free Session →',
     emailSubject: 'Free Systems Session — Project Inquiry',
   },
@@ -39,17 +39,17 @@ export const bio = {
     photos: [
       {
         src: '/images/engagements/client-meeting-1.webp',
-        alt: 'Sitting down with client partners to talk through how their business works',
-        caption: 'Meeting with the client team',
+        alt: 'Sitting down with business leaders to evaluate operational workflows',
+        caption: 'Consulting with business leadership',
       },
       {
         src: '/images/engagements/client-meeting-2.webp',
-        alt: 'Planning the custom system and software design with the team',
+        alt: 'Designing custom systems and architecture tailored to core business processes',
         caption: 'Planning the new system together',
       },
       {
         src: '/images/engagements/client-meeting-3.webp',
-        alt: 'Reviewing project requirements and answering questions with client partners',
+        alt: 'Reviewing project requirements and operational workflows before building',
         caption: 'Reviewing the details before building',
       },
     ],
@@ -57,17 +57,17 @@ export const bio = {
       {
         step: '01',
         title: 'Find What Slows You Down',
-        desc: 'We sit down with your team to see where time is lost and what daily tasks feel slow or messy.',
+        desc: 'We sit down with you to pinpoint where operational time is lost and what daily processes feel slow or messy.',
       },
       {
         step: '02',
         title: 'Plan the Right System',
-        desc: 'We design a simple, dependable tool made specifically for how your business works.',
+        desc: 'We design a simple, dependable tool engineered specifically around how your business operates.',
       },
       {
         step: '03',
-        title: 'Test with Real People',
-        desc: 'We let the people doing the work use it first and refine it until it runs easily.',
+        title: 'Validate in Real Operations',
+        desc: 'We test the system against real-world daily workflows and refine it until operations run seamlessly.',
       },
     ],
   },

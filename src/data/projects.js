@@ -100,7 +100,7 @@ export const projects = [
       {
         icon: 'users',
         title: 'Easy Adoption',
-        description: 'Built for non-technical teams',
+        description: 'Zero learning curve for daily operations',
       },
     ],
     role: 'Project Lead & Full-Stack Developer',
