@@ -46,12 +46,32 @@ export default function SplashScreen({ onReveal, onComplete }) {
     const prefersReducedMotion =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-    if (prefersReducedMotion) {
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem('portfolio_splash_seen') === 'true';
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (prefersReducedMotion || alreadySeen) {
       setIsVisible(false);
       callbacksRef.current.onReveal?.();
       callbacksRef.current.onComplete?.();
       return;
     }
+
+    let skipHandled = false;
+    const handleInstantSkip = () => {
+      if (skipHandled) return;
+      skipHandled = true;
+      try {
+        sessionStorage.setItem('portfolio_splash_seen', 'true');
+      } catch {}
+      ctx?.revert();
+      setIsVisible(false);
+      callbacksRef.current.onReveal?.();
+      callbacksRef.current.onComplete?.();
+    };
 
     const progressObj = { value: 0 };
     let lastProgressInt = -1;
@@ -61,15 +81,15 @@ export default function SplashScreen({ onReveal, onComplete }) {
     const ctx = gsap.context(() => {
       const masterTl = gsap.timeline();
 
-      // Progressive character decryption and progress interpolation via direct DOM mutation
+      // Punchy character decryption and progress interpolation
       masterTl.to(progressObj, {
         value: 100,
-        duration: 1.15,
+        duration: 0.45,
         ease: 'power2.out',
         onUpdate: () => {
           const curVal = Math.floor(progressObj.value);
           const now = performance.now();
-          if (displayTextRef.current && (curVal === 100 || now - lastScrambleAt >= 45)) {
+          if (displayTextRef.current && (curVal === 100 || now - lastScrambleAt >= 35)) {
             lastScrambleAt = now;
             displayTextRef.current.textContent = getDecryptedText(curVal);
           }
@@ -88,37 +108,52 @@ export default function SplashScreen({ onReveal, onComplete }) {
         }
       });
 
-      // Brief hold at 100% when fully decrypted
-      masterTl.to({}, { duration: 0.12 });
+      // Brief hold at 100%
+      masterTl.to({}, { duration: 0.08 });
 
-      // Subtle fade of center terminal content
+      // Fast fade of center terminal content, triggering hero reveal early
       masterTl.to(contentRef.current, {
         opacity: 0,
-        y: -14,
-        duration: 0.3,
+        y: -10,
+        duration: 0.18,
         ease: 'power2.in',
         onStart: () => {
           callbacksRef.current.onReveal?.();
         }
       });
 
-      // Smooth curtain lift reveal
+      // Snappy curtain lift reveal
       masterTl.to(
         containerRef.current,
         {
           yPercent: -100,
-          duration: 0.75,
+          duration: 0.35,
           ease: 'power4.inOut',
           onComplete: () => {
+            try {
+              sessionStorage.setItem('portfolio_splash_seen', 'true');
+            } catch {}
             setIsVisible(false);
             callbacksRef.current.onComplete?.();
           }
         },
-        '-=0.1'
+        '-=0.08'
       );
     }, containerRef);
 
-    return () => ctx.revert();
+    // Instant skip listeners so user interaction immediately unlocks the page
+    window.addEventListener('wheel', handleInstantSkip, { passive: true, once: true });
+    window.addEventListener('touchmove', handleInstantSkip, { passive: true, once: true });
+    window.addEventListener('pointerdown', handleInstantSkip, { passive: true, once: true });
+    window.addEventListener('keydown', handleInstantSkip, { passive: true, once: true });
+
+    return () => {
+      window.removeEventListener('wheel', handleInstantSkip);
+      window.removeEventListener('touchmove', handleInstantSkip);
+      window.removeEventListener('pointerdown', handleInstantSkip);
+      window.removeEventListener('keydown', handleInstantSkip);
+      ctx.revert();
+    };
   }, []);
 
   if (!isVisible) return null;

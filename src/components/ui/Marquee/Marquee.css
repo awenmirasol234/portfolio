@@ -37,7 +37,9 @@
 }
 
 .marquee-container.marquee-pause-on-hover:hover .marquee-track-left,
-.marquee-container.marquee-pause-on-hover:hover .marquee-track-right {
+.marquee-container.marquee-pause-on-hover:hover .marquee-track-right,
+.marquee-container[data-offscreen] .marquee-track-left,
+.marquee-container[data-offscreen] .marquee-track-right {
   animation-play-state: paused;
 }
 

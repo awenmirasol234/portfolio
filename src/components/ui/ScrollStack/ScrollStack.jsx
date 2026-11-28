@@ -138,10 +138,10 @@ const ScrollStack = ({
           : hasTilt
           ? (depth < 0.0005
               ? ''
-              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`)
+              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`)
           : (depth < 0.0005
               ? ''
-              : `scale(${scale.toFixed(4)})`);
+              : `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`);
 
         write(`transform${i}`, transform, value => {
           card.style.transform = value;

@@ -142,9 +142,26 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       });
     };
 
+    let lastWindowWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
+    let lastScrollHeight = typeof document !== 'undefined' ? document.documentElement.scrollHeight : 0;
+    let resizeRafId = null;
+
     const handleResize = () => {
-      queryElements(true);
-      scheduleEvaluate();
+      const curWidth = window.innerWidth;
+      const curScrollHeight = document.documentElement.scrollHeight;
+      // Guard against minor layout shifts during scroll (e.g. mobile address bar)
+      if (curWidth === lastWindowWidth && Math.abs(curScrollHeight - lastScrollHeight) < 60) {
+        return;
+      }
+      lastWindowWidth = curWidth;
+      lastScrollHeight = curScrollHeight;
+
+      if (resizeRafId !== null) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = null;
+        queryElements(true);
+        scheduleEvaluate();
+      });
     };
 
     const scheduleEvaluate = () => {
@@ -167,6 +184,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
+      if (resizeRafId !== null) cancelAnimationFrame(resizeRafId);
       if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
       window.removeEventListener('scroll', scheduleEvaluate);
       window.removeEventListener('resize', handleResize);

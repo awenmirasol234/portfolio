@@ -65,8 +65,7 @@ const AnimatedContent = ({
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-    const canUseWaapiMount =
-      trigger === 'mount' &&
+    const isSimpleWaapiCandidate =
       !scrub &&
       wipe === 'none' &&
       blur <= 0 &&
@@ -74,7 +73,14 @@ const AnimatedContent = ({
       !tilt &&
       disappearAfter <= 0;
 
-    if (canUseWaapiMount) {
+    const canUseWaapiMount = trigger === 'mount' && isSimpleWaapiCandidate;
+    const canUseWaapiScroll =
+      trigger === 'scroll' &&
+      once &&
+      isSimpleWaapiCandidate &&
+      typeof IntersectionObserver !== 'undefined';
+
+    if (canUseWaapiMount || canUseWaapiScroll) {
       const targets = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
       const horizontal = direction === 'horizontal';
       const sign = reverse ? -1 : 1;
@@ -104,48 +110,81 @@ const AnimatedContent = ({
         return undefined;
       }
 
-      callbacksRef.current.onStart?.();
-      const baseDelayMs = Math.max(0, delay) * 1000;
-      const durationMs = Math.max(1, duration * 1000);
-      const staggerMs = Math.max(0, stagger) * 1000;
-      const count = targets.length;
       let cancelled = false;
+      let observer = null;
+      let animations = [];
 
-      const animations = targets.map((node, index) => {
-        const orderIndex =
-          staggerFrom === 'end'
-            ? count - 1 - index
-            : staggerFrom === 'center'
-              ? Math.abs(index - (count - 1) / 2)
-              : index;
-        node.style.willChange = 'transform, opacity';
-        node.style.opacity = '';
-        node.style.transform = '';
-        return node.animate(
-          [
-            { transform: fromTransform, opacity: fromOpacity },
-            { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
-          ],
+      const runAnimations = () => {
+        callbacksRef.current.onStart?.();
+        const baseDelayMs = Math.max(0, delay) * 1000;
+        const durationMs = Math.max(1, duration * 1000);
+        const staggerMs = Math.max(0, stagger) * 1000;
+        const count = targets.length;
+
+        animations = targets.map((node, index) => {
+          const orderIndex =
+            staggerFrom === 'end'
+              ? count - 1 - index
+              : staggerFrom === 'center'
+                ? Math.abs(index - (count - 1) / 2)
+                : index;
+          node.style.willChange = 'transform, opacity';
+          node.style.opacity = '';
+          node.style.transform = '';
+          return node.animate(
+            [
+              { transform: fromTransform, opacity: fromOpacity },
+              { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+            ],
+            {
+              duration: durationMs,
+              delay: baseDelayMs + orderIndex * staggerMs,
+              easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+              fill: 'both'
+            }
+          );
+        });
+
+        Promise.all(animations.map((anim) => anim.finished.catch(() => {}))).then(() => {
+          if (cancelled) return;
+          targets.forEach((node) => {
+            node.style.willChange = '';
+          });
+          animations.forEach((anim) => anim.cancel());
+          callbacksRef.current.onComplete?.();
+        });
+      };
+
+      if (canUseWaapiMount) {
+        runAnimations();
+      } else {
+        // Initial state before intersection
+        targets.forEach((node) => {
+          node.style.opacity = String(fromOpacity);
+          node.style.transform = fromTransform;
+        });
+
+        observer = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0];
+            if (entry && entry.isIntersecting) {
+              observer.disconnect();
+              observer = null;
+              runAnimations();
+            }
+          },
           {
-            duration: durationMs,
-            delay: baseDelayMs + orderIndex * staggerMs,
-            easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
-            fill: 'both'
+            root: scroller instanceof HTMLElement ? scroller : null,
+            threshold: Math.max(0, Math.min(1, threshold)),
+            rootMargin: '0px 0px -30px 0px'
           }
         );
-      });
-
-      Promise.all(animations.map((anim) => anim.finished.catch(() => {}))).then(() => {
-        if (cancelled) return;
-        targets.forEach((node) => {
-          node.style.willChange = '';
-        });
-        animations.forEach((anim) => anim.cancel());
-        callbacksRef.current.onComplete?.();
-      });
+        observer.observe(el);
+      }
 
       return () => {
         cancelled = true;
+        observer?.disconnect();
         animations.forEach((anim) => anim.cancel());
         targets.forEach((node) => {
           node.style.willChange = '';

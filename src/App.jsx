@@ -16,8 +16,16 @@ import EducationFaqSection from '@/components/sections/EducationFaqSection';
 const BackgroundGradientASCII = lazy(() => import('@/components/layout/BackgroundGradientASCII'));
 
 export default function App() {
-  const [heroReady, setHeroReady] = useState(false);
-  const [splashComplete, setSplashComplete] = useState(false);
+  const isSplashSkipped = typeof window !== 'undefined' && (() => {
+    try {
+      return sessionStorage.getItem('portfolio_splash_seen') === 'true';
+    } catch {
+      return false;
+    }
+  })();
+
+  const [heroReady, setHeroReady] = useState(() => isSplashSkipped);
+  const [splashComplete, setSplashComplete] = useState(() => isSplashSkipped);
 
   const handleRevealHero = useCallback(() => setHeroReady(true), []);
   const handleSplashComplete = useCallback(() => {

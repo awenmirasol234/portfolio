@@ -9,6 +9,7 @@ const MOBILE_QUERY = '(pointer: coarse), (max-width: 768px)';
 
 function BackgroundGradientASCII({ paused = false }) {
   const { isDark } = useTheme();
+  const [isScrolling, setIsScrolling] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia(MOBILE_QUERY).matches
@@ -22,6 +23,26 @@ function BackgroundGradientASCII({ paused = false }) {
     setIsMobile(mql.matches);
     mql.addEventListener('change', handleChange);
     return () => mql.removeEventListener('change', handleChange);
+  }, []);
+
+  // Throttle WebGL simplex canvas rendering during rapid scrolling to preserve 100% compositor FPS
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+
+    let scrollTimeout = null;
+    const onScroll = () => {
+      setIsScrolling(true);
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        setIsScrolling(false);
+      }, 140);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+    };
   }, []);
 
   const colors = isDark ? DARK_PALETTE : LIGHT_PALETTE;
@@ -52,7 +73,7 @@ function BackgroundGradientASCII({ paused = false }) {
         lightMode={!isDark}
         dpr={isMobile ? 1 : undefined}
         targetFps={isMobile ? 24 : 30}
-        paused={paused}
+        paused={paused || isScrolling}
         fontFamily='"JetBrains Mono", "Geist Mono", ui-monospace, monospace'
       />
     </div>

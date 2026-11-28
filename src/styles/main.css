@@ -49,6 +49,14 @@ body {
   max-width: 100%;
 }
 
+/* Off-screen rendering optimization for deep below-the-fold sections */
+#skills,
+#certifications,
+#education {
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
+}
+
 @keyframes modal-backdrop-in {
   from {
     opacity: 0;
