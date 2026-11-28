@@ -28,7 +28,7 @@ function FaqPanel() {
       threshold={0}
       className="lg:col-span-7 space-y-6"
     >
-      <SectionHeader eyebrow="Queries" title="Frequently Asked Questions" bordered={false} compact />
+      <SectionHeader eyebrow="Good to Know" title="Frequently Asked Questions" bordered={false} compact />
 
       <div className="space-y-3">
         {faqs.map((faq) => (

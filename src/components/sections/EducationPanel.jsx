@@ -22,43 +22,39 @@ const EducationCard = memo(function EducationCard({ edu, isDark }) {
       colors={isDark ? DARK_BORDER_COLORS : LIGHT_BORDER_COLORS}
       className="w-full transition-colors"
     >
-      <div className="p-6 space-y-3">
-        <div className="flex items-start sm:items-center space-x-4">
+      <div className="p-6 space-y-4">
+        <div className="flex items-start gap-3.5">
           <img
             src={edu.logo}
             alt={edu.institution}
-            width="64"
-            height="64"
-            className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-1.5 border border-neutral-300 dark:border-neutral-700 shadow-sm flex-shrink-0 object-contain"
+            width="56"
+            height="56"
+            className="w-14 h-14 flex-shrink-0 object-contain mt-0.5"
             loading="eager"
             decoding="async"
             fetchPriority="low"
           />
-          <div className="min-w-0">
+          <div className="min-w-0 space-y-1">
             <h3 className="font-serif text-lg font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
               {edu.institution}
             </h3>
-            <p className="text-xs font-mono text-neutral-600 dark:text-neutral-400 mt-0.5">
-              {edu.location}
-            </p>
+            {edu.location ? (
+              <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+                {edu.location}
+              </p>
+            ) : null}
           </div>
         </div>
 
-        <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 text-sm">
-          <p className="font-medium text-neutral-800 dark:text-neutral-200">
+        <div className="pt-3.5 border-t border-paper-border dark:border-carbon-border space-y-1">
+          <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100 leading-snug">
             {edu.degree} in {edu.field}
           </p>
           {edu.major ? (
-            <p className="text-xs font-medium text-neutral-600 dark:text-neutral-400 mt-0.5">
+            <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
               {edu.major}
             </p>
           ) : null}
-          <p className="text-xs font-mono text-neutral-500 mt-1">
-            {edu.startYear} — {edu.endYear || 'Present'} ({edu.status})
-          </p>
-          <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
-            {edu.description}
-          </p>
         </div>
       </div>
     </BorderGlow>

@@ -24,12 +24,10 @@ export const bio = {
     x: 'https://x.com/AlDuane86906',
   },
   cta: {
-    eyebrow: 'Let’s Talk · Free Systems Session',
-    headline: 'Cut the manual work out of your business.',
-    tagline: 'Less Busywork. Fewer Errors. Real Results.',
-    quote: 'Growth comes from better systems, not more hours.',
+    eyebrow: 'Let’s Talk',
+    headline: 'Let’s make your daily operations easier.',
     description:
-      'Book a free 30-minute session. We’ll diagnose your operational bottlenecks, spot where time is lost, and map out a practical system you can put to work immediately.',
+      'Book a free 30-minute call to talk through what slows your business down and plan a practical next step.',
     buttonLabel: 'Book a Free Session →',
     emailSubject: 'Free Systems Session — Project Inquiry',
   },
