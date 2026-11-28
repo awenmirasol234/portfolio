@@ -92,13 +92,6 @@ function ProjectsSection() {
                             {project.description}
                           </p>
                         </div>
-
-                        <div className="pt-2">
-                          <div className="flex items-center text-xs font-mono text-neutral-800 dark:text-neutral-200 group-hover:text-neutral-950 dark:group-hover:text-white transition-colors">
-                            <span>View project details</span>
-                            <span className="ml-1.5 transition-transform group-hover:translate-x-1">→</span>
-                          </div>
-                        </div>
                       </div>
 
                       <div className="w-full md:w-5/12 h-36 sm:h-44 md:h-full rounded-xl overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
