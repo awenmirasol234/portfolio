@@ -1,12 +1,8 @@
 import './styles/main.css';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ThemeProvider } from './context/ThemeContext';
 import App from './App';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const container = document.getElementById('app') || document.getElementById('root');
 if (container) {

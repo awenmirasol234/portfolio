@@ -14,7 +14,6 @@ function HeroSection({ ready = true }) {
         distance={30}
         duration={0.9}
         stagger={0.12}
-        ease="power3.out"
         className="space-y-6 max-w-4xl"
       >
         <div className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
@@ -36,7 +35,6 @@ function HeroSection({ ready = true }) {
         distance={25}
         duration={0.8}
         delay={0.35}
-        ease="power3.out"
       >
         <div className="flex flex-wrap items-center gap-3 pt-4">
           <a
