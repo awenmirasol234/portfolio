@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { cn } from '@/lib/utils';
 
 function SectionHeader({
   eyebrow,
@@ -8,15 +7,15 @@ function SectionHeader({
   compact = false,
   className = '',
 }) {
-  const containerClasses = cn(
+  const containerClasses = [
     bordered && 'pb-4 border-b border-paper-border dark:border-carbon-border',
-    className
-  );
+    className,
+  ].filter(Boolean).join(' ');
 
-  const headingClasses = cn(
+  const headingClasses = [
     'font-serif font-normal text-neutral-900 dark:text-neutral-50 mt-1',
-    compact ? 'text-2xl md:text-3xl' : 'text-3xl md:text-4xl'
-  );
+    compact ? 'text-2xl md:text-3xl' : 'text-3xl md:text-4xl',
+  ].join(' ');
 
   return (
     <div className={containerClasses || undefined}>

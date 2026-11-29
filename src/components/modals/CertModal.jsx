@@ -6,7 +6,7 @@ function CertModal({ cert, onClose }) {
 
   return (
     <Modal
-      isOpen={Boolean(cert)}
+      isOpen={true}
       onClose={onClose}
       maxWidth="max-w-4xl lg:max-w-5xl"
       ariaLabel={cert.title}

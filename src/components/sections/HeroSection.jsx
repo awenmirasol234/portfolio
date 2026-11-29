@@ -3,14 +3,13 @@ import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 
-function HeroSection({ ready = true }) {
+function HeroSection() {
   const hero = bio.hero || {};
 
   return (
     <section className="space-y-8">
       <AnimatedContent
         trigger="mount"
-        active={ready}
         distance={30}
         duration={0.9}
         stagger={0.12}
@@ -31,7 +30,6 @@ function HeroSection({ ready = true }) {
 
       <AnimatedContent
         trigger="mount"
-        active={ready}
         distance={25}
         duration={0.8}
         delay={0.35}

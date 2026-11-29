@@ -4,7 +4,6 @@ const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'dark';
     try {
       const stored = localStorage.getItem('theme');
       return stored === 'light' || stored === 'dark' ? stored : 'dark';
@@ -31,7 +30,6 @@ export function ThemeProvider({ children }) {
     theme,
     isDark: theme === 'dark',
     toggleTheme,
-    setTheme,
   }), [theme, toggleTheme]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

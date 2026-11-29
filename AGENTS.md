@@ -78,10 +78,9 @@ portfolio/
 │   │   ├── useActiveSection.js # ScrollSpy tracking active section based on reading offset
 │   │   └── useScrollLock.js    # Reference-counted body scroll lock for overlays/modals
 │   ├── lib/
-│   │   ├── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
-│   │   └── utils.js            # Zero-dependency class combiner (cn)
+│   │   └── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
 │   ├── components/
-│   │   ├── layout/             # Shell components (Navbar, Footer, SplashScreen, BackgroundGradientASCII)
+│   │   ├── layout/             # Shell components (Navbar, Footer)
 │   │   ├── sections/           # Semantic page flow content sections (1:1 with navigation anchors)
 │   │   │   ├── HeroSection.jsx
 │   │   │   ├── ProjectsSection.jsx
@@ -99,10 +98,8 @@ portfolio/
 │   │       ├── ImageCarousel.jsx    # Accessible touch & keyboard image carousel
 │   │       ├── Modal.jsx            # Portal-based dialog container
 │   │       ├── SectionHeader.jsx    # Editorial eyebrow + serif heading component
-│   │       ├── Timeline.jsx         # Vertical career milestone timeline
 │   │       ├── BorderGlow/          # Cursor-reactive proximity rim lighting
 │   │       ├── CardSwap/            # Physics-based 3D card deck
-│   │       ├── GradientASCII/       # WebGL simplex gradient ASCII canvas
 │   │       ├── Marquee/             # Infinite hardware-accelerated logo marquee
 │   │       ├── ProfileCard/         # Holographic 3D tilt card
 │   │       └── ScrollStack/         # Sticky stacked project cards
@@ -164,7 +161,7 @@ When editing or extending code in this repository, **strictly adhere to these pr
 
 ### Rule 7: UI Primitive & Component Conventions
 - **Single-File Primitives**: Zero-dependency UI primitives (such as `AnimatedContent.jsx`, `Modal.jsx`, `Icons.jsx`) live as flat files directly under `src/components/ui/`.
-- **Multi-File Interactive Widgets**: Interactive components requiring companion CSS stylesheets (e.g. `BorderGlow`, `CardSwap`, `GradientASCII`, `ProfileCard`, `ScrollStack`) reside in a dedicated folder containing `[Component].jsx`, `[Component].css`, and an `index.js` barrel export.
+- **Multi-File Interactive Widgets**: Interactive components requiring companion CSS stylesheets (e.g. `BorderGlow`, `CardSwap`, `ProfileCard`, `ScrollStack`) reside in a dedicated folder containing `[Component].jsx`, `[Component].css`, and an `index.js` barrel export.
 - **Icon Unification**: All utility and domain UI icons are centralized in `src/components/ui/Icons.jsx` as monochromatic inline SVGs matching the Paper & Carbon aesthetic. Static technology badges live in `public/icons/`. Do not introduce external icon package dependencies.
 
 ---

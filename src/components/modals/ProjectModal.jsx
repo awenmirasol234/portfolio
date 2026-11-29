@@ -11,7 +11,7 @@ function ProjectModal({ project, onClose }) {
 
   return (
     <Modal
-      isOpen={Boolean(project)}
+      isOpen={true}
       onClose={onClose}
       maxWidth="max-w-3xl"
       ariaLabel={project.title}
