@@ -5,7 +5,6 @@ import AnimatedContent from '@/components/ui/AnimatedContent';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Marquee from '@/components/ui/Marquee';
 
-// Flatten static skills data once at module load
 const ALL_SKILLS = skills.flatMap((group) =>
   (group.items || []).map((item) => ({
     ...item,
@@ -13,7 +12,6 @@ const ALL_SKILLS = skills.flatMap((group) =>
   }))
 );
 
-// Distribute skills evenly across three balanced marquee tracks
 const SKILL_ROWS = ALL_SKILLS.reduce(
   (acc, item, index) => {
     acc[index % 3].push(item);
@@ -39,7 +37,6 @@ function SkillsSection() {
         }
       />
 
-      {/* Direct Infinite Logo Marquee */}
       <AnimatedContent
         trigger="scroll"
         distance={16}
@@ -47,21 +44,18 @@ function SkillsSection() {
         threshold={0}
         className="space-y-3.5 sm:space-y-4"
       >
-        {/* Row 1: Leftward Infinite Track */}
         <Marquee direction="left" duration={80} pauseOnHover={true}>
           {row1.map((item) => (
             <MarqueeBadge key={item.name} item={item} />
           ))}
         </Marquee>
 
-        {/* Row 2: Rightward Infinite Track */}
         <Marquee direction="right" duration={90} pauseOnHover={true}>
           {row2.map((item) => (
             <MarqueeBadge key={item.name} item={item} />
           ))}
         </Marquee>
 
-        {/* Row 3: Leftward Infinite Track */}
         <Marquee direction="left" duration={72} pauseOnHover={true}>
           {row3.map((item) => (
             <MarqueeBadge key={item.name} item={item} />

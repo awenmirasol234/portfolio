@@ -6,10 +6,6 @@ const TARGET_TEXT = (bio.name || 'AL DUANE MIRASOL').toUpperCase();
 const TARGET_TEXT_CHARS = TARGET_TEXT.split('');
 const ASCII_GLYPHS = '=+xX0S8#@!/\\{}[]*~:;?%&';
 
-/**
- * Returns text with resolved characters up to current progress,
- * and scrambled ASCII glyphs for the remaining characters.
- */
 function getDecryptedText(progress) {
   if (progress >= 100) return TARGET_TEXT;
 
@@ -23,14 +19,6 @@ function getDecryptedText(progress) {
     .join('');
 }
 
-/**
- * ASCII Decryption & Terminal Boot Splash Screen
- * Features a dynamic character-by-character text resolver that synergizes
- * with the ambient background ASCII canvas before lifting smoothly into the portfolio.
- *
- * @param {Function} onReveal - Called when the curtain begins lifting to synchronize hero animation.
- * @param {Function} onComplete - Called when the curtain lift completes and the component unmounts.
- */
 export default function SplashScreen({ onReveal, onComplete }) {
   const [isVisible, setIsVisible] = useState(true);
   const containerRef = useRef(null);
@@ -81,7 +69,6 @@ export default function SplashScreen({ onReveal, onComplete }) {
     const ctx = gsap.context(() => {
       const masterTl = gsap.timeline();
 
-      // Punchy character decryption and progress interpolation
       masterTl.to(progressObj, {
         value: 100,
         duration: 0.45,
@@ -108,10 +95,8 @@ export default function SplashScreen({ onReveal, onComplete }) {
         }
       });
 
-      // Brief hold at 100%
       masterTl.to({}, { duration: 0.08 });
 
-      // Fast fade of center terminal content, triggering hero reveal early
       masterTl.to(contentRef.current, {
         opacity: 0,
         y: -10,
@@ -122,7 +107,6 @@ export default function SplashScreen({ onReveal, onComplete }) {
         }
       });
 
-      // Snappy curtain lift reveal
       masterTl.to(
         containerRef.current,
         {
@@ -141,7 +125,6 @@ export default function SplashScreen({ onReveal, onComplete }) {
       );
     }, containerRef);
 
-    // Instant skip listeners so user interaction immediately unlocks the page
     window.addEventListener('wheel', handleInstantSkip, { passive: true, once: true });
     window.addEventListener('touchmove', handleInstantSkip, { passive: true, once: true });
     window.addEventListener('pointerdown', handleInstantSkip, { passive: true, once: true });

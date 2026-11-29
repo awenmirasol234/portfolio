@@ -1,14 +1,9 @@
-/**
- * GSAP-powered entrance stagger and scroll trigger wrapper.
- * Coordinates entrance distance, direction, opacity, blur, and wipe animations
- * either on component mount or as elements enter the viewport.
- */
-
 import { useEffect, useLayoutEffect, useRef, memo } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
 const WIPES = {
   up: 'linear-gradient(to top, #000 calc(var(--ac-wipe) * 140% - 40%), transparent calc(var(--ac-wipe) * 140%))',
@@ -64,6 +59,19 @@ const AnimatedContent = ({
     if (typeof scroller === 'string') scroller = document.querySelector(scroller);
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const targets = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
+    const horizontal = direction === 'horizontal';
+    const sign = reverse ? -1 : 1;
+
+    if (reduce) {
+      targets.forEach((node) => {
+        node.style.opacity = '';
+        node.style.transform = '';
+        node.style.willChange = '';
+      });
+      if (active) callbacksRef.current.onComplete?.();
+      return undefined;
+    }
 
     const isSimpleWaapiCandidate =
       !scrub &&
@@ -81,24 +89,11 @@ const AnimatedContent = ({
       typeof IntersectionObserver !== 'undefined';
 
     if (canUseWaapiMount || canUseWaapiScroll) {
-      const targets = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
-      const horizontal = direction === 'horizontal';
-      const sign = reverse ? -1 : 1;
       const offset = distance * sign;
       const fromTransform = horizontal
         ? `translate3d(${offset}px, 0, 0) scale(${scale})`
         : `translate3d(0, ${offset}px, 0) scale(${scale})`;
       const fromOpacity = animateOpacity ? initialOpacity : 1;
-
-      if (reduce) {
-        targets.forEach((node) => {
-          node.style.opacity = '';
-          node.style.transform = '';
-          node.style.willChange = '';
-        });
-        if (active) callbacksRef.current.onComplete?.();
-        return undefined;
-      }
 
       if (!active) {
         targets.forEach((node) => {
@@ -156,7 +151,6 @@ const AnimatedContent = ({
       if (canUseWaapiMount) {
         runAnimations();
       } else {
-        // Initial state before intersection
         targets.forEach((node) => {
           node.style.opacity = String(fromOpacity);
           node.style.transform = fromTransform;
@@ -196,16 +190,8 @@ const AnimatedContent = ({
     }
 
     const ctx = gsap.context(() => {
-      const targets = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
-      const horizontal = direction === 'horizontal';
       const axis = horizontal ? 'x' : 'y';
-      const sign = reverse ? -1 : 1;
       const mask = WIPES[wipe];
-
-      if (reduce) {
-        callbacksRef.current.onComplete?.();
-        return;
-      }
 
       const safeBlur = Math.min(Math.max(0, blur), 16);
       const from = {

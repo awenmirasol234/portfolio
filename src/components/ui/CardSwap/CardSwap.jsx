@@ -45,7 +45,6 @@ const THEMES = {
 const PERSPECTIVE = 900;
 const TAU = Math.PI * 2;
 const STEP = 1 / 240;
-const PAD = 32;
 const AXES = ['x', 'y', 'z', 'r', 'p'];
 const DOWN = { x: 0, y: 1 };
 
@@ -684,7 +683,7 @@ const CardSwap = forwardRef(
         const dy = (event.clientY - drag.startY) / state.scale;
         if (!drag.active) {
           const dragThreshold = event.pointerType === 'touch' ? 12 : 5;
-        if (Math.hypot(dx, dy) < dragThreshold) return;
+          if (Math.hypot(dx, dy) < dragThreshold) return;
           drag.active = true;
           state.dragged = true;
           const card = deck[drag.index];

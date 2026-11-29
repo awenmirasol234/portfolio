@@ -17,6 +17,7 @@ function ProjectModal({ project, onClose }) {
       ariaLabel={project.title}
     >
       <ImageCarousel
+        key={project.slug}
         images={projectImages}
         title={project.title}
         aspectRatio="aspect-[16/9]"

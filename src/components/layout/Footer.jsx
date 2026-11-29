@@ -3,12 +3,9 @@ import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
 
-// Static year computed once at module load
 const CURRENT_YEAR = new Date().getFullYear();
 
 function Footer() {
-  const xLink = bio.social.x;
-
   return (
     <footer
       id={SECTION_IDS.CONTACT}
@@ -16,7 +13,6 @@ function Footer() {
     >
       <div className="max-w-6xl mx-auto px-6">
         <div className="border-t border-paper-border dark:border-carbon-border pt-20 md:pt-28 pb-12 space-y-14 md:space-y-16">
-          {/* Tier 1: Contact / CTA Band */}
         <div className="max-w-3xl space-y-5">
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
             {bio.cta.eyebrow}
@@ -47,7 +43,6 @@ function Footer() {
           </div>
         </div>
 
-        {/* Tier 2: Compact Brand, Links & Metadata */}
         <div className="pt-10 border-t border-paper-border dark:border-carbon-border space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
@@ -79,7 +74,7 @@ function Footer() {
                 <LinkedInIcon />
               </a>
               <a
-                href={xLink}
+                href={bio.social.x}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X / Twitter"

@@ -7,10 +7,6 @@ import { useEffect } from 'react';
 let lockCount = 0;
 let originalOverflow = '';
 
-/**
- * Custom hook to lock body scrolling when a modal or overlay is open.
- * Safely restores original overflow style only when all active locks have unmounted.
- */
 export function useScrollLock(isLocked) {
   useEffect(() => {
     if (!isLocked || typeof document === 'undefined') return;

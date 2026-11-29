@@ -24,7 +24,6 @@ function AboutSection() {
     <section id={SECTION_IDS.ABOUT} className="space-y-12 sm:space-y-16 scroll-mt-28 md:scroll-mt-32">
       <SectionHeader eyebrow="About Me" title="How I Work" />
 
-      {/* Top Tier: Profile Card & Core Philosophy */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start md:items-center">
         <div className="md:col-span-5 lg:col-span-5 flex justify-center md:justify-start w-full">
           <div className="w-full max-w-[340px] overflow-hidden rounded-2xl">
@@ -75,7 +74,6 @@ function AboutSection() {
         </div>
       </div>
 
-      {/* Bottom Tier: In-Practice Client Discovery Showcase */}
       {collaboration ? (
         <div className="pt-8 sm:pt-12 border-t border-paper-border dark:border-carbon-border space-y-6">
           <div>
@@ -87,7 +85,6 @@ function AboutSection() {
             </h3>
           </div>
 
-          {/* Expandable Horizontal Accordion Strip (Desktop) / Vertical Accordion (Mobile) */}
           {pillars.length > 0 ? (
             <div className="rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card overflow-hidden shadow-md flex flex-col md:flex-row md:h-[420px] lg:h-[460px] divide-y md:divide-y-0 md:divide-x divide-white/15">
               {pillars.map((pillar, idx) => {
@@ -128,9 +125,7 @@ function AboutSection() {
                       }`}
                     />
 
-                    {/* Foreground Content */}
                     <div className="relative z-10 h-full w-full p-4 sm:p-5 md:p-6 flex flex-col justify-between">
-                      {/* Top Bar: Step Number */}
                       <div className="flex items-center justify-between gap-2">
                         <span
                           className={`text-xs font-mono font-semibold px-2 py-0.5 rounded border transition-colors ${
@@ -143,7 +138,6 @@ function AboutSection() {
                         </span>
                       </div>
 
-                      {/* Bottom Copy */}
                       <div className={isActive ? 'space-y-1.5 max-w-lg' : 'hidden md:block'}>
                         <h4
                           className={`font-serif font-normal text-white leading-snug ${
@@ -159,7 +153,6 @@ function AboutSection() {
                         ) : null}
                       </div>
 
-                      {/* Mobile Collapsed Title Row */}
                       {!isActive ? (
                         <div className="md:hidden absolute inset-y-0 left-16 right-10 flex items-center">
                           <h4 className="font-serif text-base font-normal text-white/90 truncate">

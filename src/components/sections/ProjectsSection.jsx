@@ -7,7 +7,6 @@ import { ArrowUpRightIcon, ServiceIcon } from '@/components/ui/Icons';
 import { preloadImage } from '@/lib/imageCache';
 
 const ProjectModal = lazy(() => import('@/components/modals/ProjectModal'));
-// Preload project modal chunk on hover/focus to improve perceived speed
 const preloadProjectModal = () => import('@/components/modals/ProjectModal');
 
 function handleWarmProject(project) {
@@ -66,7 +65,6 @@ function ProjectsSection() {
                     }}
                     aria-label={`View details for ${project.title}`}
                   >
-                    {/* Top: Main Project Content */}
                     <div className="flex-1 min-h-0 flex flex-col md:flex-row items-stretch gap-5 md:gap-8 justify-between">
                       <div className="flex-1 flex flex-col justify-between space-y-3 min-h-0">
                         <div className="space-y-2">
@@ -111,10 +109,8 @@ function ProjectsSection() {
                       </div>
                     </div>
 
-                    {/* Horizontal Divider */}
                     <div className="border-t border-paper-border dark:border-carbon-border my-3 sm:my-3.5" />
 
-                    {/* Bottom: Four Service Highlights with Subtle Vertical Separators */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2.5 sm:gap-y-0 sm:divide-x sm:divide-paper-border sm:dark:divide-carbon-border">
                       {highlights.map((item, idx) => (
                         <div

@@ -390,3 +390,9 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .profile-card__contact {
+    transition: none;
+  }
+}
+

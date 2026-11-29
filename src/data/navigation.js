@@ -18,7 +18,4 @@ export const navItems = [
   { href: `#${SECTION_IDS.CONTACT}`, label: 'Contact', id: SECTION_IDS.CONTACT },
 ];
 
-/**
- * Derived single-source-of-truth section IDs matching navigation item hrefs.
- */
 export const sectionIds = navItems.map((item) => item.id);

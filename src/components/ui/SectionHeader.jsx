@@ -1,10 +1,6 @@
-import React, { memo } from 'react';
+import { memo } from 'react';
 import { cn } from '@/lib/utils';
 
-/**
- * Shared editorial section header with eyebrow label, serif heading,
- * and optional bottom divider.
- */
 function SectionHeader({
   eyebrow,
   title,
@@ -17,18 +13,17 @@ function SectionHeader({
     className
   );
 
-  const headingClasses = compact
-    ? 'font-serif text-2xl md:text-3xl font-normal text-neutral-900 dark:text-neutral-50 mt-1'
-    : 'font-serif text-3xl md:text-4xl font-normal text-neutral-900 dark:text-neutral-50 mt-1';
+  const headingClasses = cn(
+    'font-serif font-normal text-neutral-900 dark:text-neutral-50 mt-1',
+    compact ? 'text-2xl md:text-3xl' : 'text-3xl md:text-4xl'
+  );
 
   return (
     <div className={containerClasses || undefined}>
-      <div>
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-          {eyebrow}
-        </span>
-        <h2 className={headingClasses}>{title}</h2>
-      </div>
+      <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
+        {eyebrow}
+      </span>
+      <h2 className={headingClasses}>{title}</h2>
     </div>
   );
 }

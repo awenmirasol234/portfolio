@@ -30,7 +30,6 @@ function HeroSection({ ready = true }) {
         </p>
       </AnimatedContent>
 
-      {/* Quick Action Row */}
       <AnimatedContent
         trigger="mount"
         active={ready}

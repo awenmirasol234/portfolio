@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import GradientASCII from '@/components/ui/GradientASCII';
 import { useTheme } from '@/context/ThemeContext';
 
-// Static monochromatic color ramps for ASCII canvas shading
 const DARK_PALETTE = ['#0C0C0D', '#141416', '#232326', '#52525B', '#A1A1AA', '#E6E6E4'];
 const LIGHT_PALETTE = ['#F8F8F7', '#F0F0EE', '#D4D4D8', '#A1A1AA', '#52525B', '#18181B'];
 const MOBILE_QUERY = '(pointer: coarse), (max-width: 768px)';
@@ -20,7 +19,6 @@ function BackgroundGradientASCII({ paused = false }) {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
     const mql = window.matchMedia(MOBILE_QUERY);
     const handleChange = (e) => setIsMobile(e.matches);
-    setIsMobile(mql.matches);
     mql.addEventListener('change', handleChange);
     return () => mql.removeEventListener('change', handleChange);
   }, []);

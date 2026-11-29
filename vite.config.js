@@ -5,31 +5,8 @@ import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-// Automatically capture production deployment timestamp converted to Philippine Time (PHT, UTC+8)
-const now = new Date()
-const datePart = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  year: 'numeric',
-  timeZone: 'Asia/Manila',
-}).format(now)
-
-const timePart = new Intl.DateTimeFormat('en-US', {
-  hour: 'numeric',
-  minute: '2-digit',
-  hour12: true,
-  timeZone: 'Asia/Manila',
-}).format(now)
-
-const deployTimePHT = `${datePart}, ${timePart} PHT`
-const deployTimeISO = now.toISOString()
-
 export default defineConfig({
   plugins: [react()],
-  define: {
-    'import.meta.env.VITE_DEPLOY_TIME_PHT': JSON.stringify(deployTimePHT),
-    'import.meta.env.VITE_DEPLOY_TIME_ISO': JSON.stringify(deployTimeISO),
-  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

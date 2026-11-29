@@ -1,7 +1,6 @@
 import React, { useRef, useCallback, useEffect, useMemo } from 'react';
 import './BorderGlow.css';
 
-// Default fallback glow colors
 const DEFAULT_GLOW_COLORS = ['#c084fc', '#f472b6', '#38bdf8'];
 
 function parseHSL(hslStr) {
@@ -13,8 +12,8 @@ function parseHSL(hslStr) {
 function buildGlowVars(glowColor, intensity) {
   const { h, s, l } = parseHSL(glowColor);
   const base = `${h}deg ${s}% ${l}%`;
-  const opacities = [100, 60, 50, 40, 30, 20, 10];
-  const keys = ['', '-60', '-50', '-40', '-30', '-20', '-10'];
+  const opacities = [100, 50, 30];
+  const keys = ['', '-50', '-30'];
   const vars = {};
   for (let i = 0; i < opacities.length; i++) {
     vars[`--glow-color${keys[i]}`] = `hsl(${base} / ${Math.min(opacities[i] * intensity, 100)}%)`;
@@ -158,7 +157,6 @@ const BorderGlow = ({
 
   const handlePointerMove = useCallback((e) => {
     if (e.pointerType === 'touch') return;
-    // Skip per-frame recalculations if reduced motion is requested
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -198,6 +196,9 @@ const BorderGlow = ({
 
   useEffect(() => {
     if (!animated || !cardRef.current) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
     const card = cardRef.current;
     const angleStart = 110;
     const angleEnd = 465;
@@ -234,7 +235,7 @@ const BorderGlow = ({
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`border-glow-card${lightSurface ? ' border-glow-card--light' : ''} ${className}`}
+      className={['border-glow-card', lightSurface && 'border-glow-card--light', className].filter(Boolean).join(' ')}
       style={{
         '--card-bg': backgroundColor,
         '--edge-sensitivity': edgeSensitivity,

@@ -33,14 +33,15 @@ function Modal({
 
     const previousFocus = document.activeElement;
     const appRoot = document.getElementById('app') || document.getElementById('root');
+    const appRootWasInert = appRoot?.hasAttribute('inert') ?? false;
     appRoot?.setAttribute('inert', '');
 
     const getFocusable = () =>
       Array.from(
         dialogRef.current?.querySelectorAll(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'a[href], area[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [contenteditable="true"], [tabindex]:not([tabindex="-1"])'
         ) ?? []
-      );
+      ).filter((element) => element.getClientRects().length > 0);
 
     (getFocusable()[0] ?? dialogRef.current)?.focus();
 
@@ -72,7 +73,7 @@ function Modal({
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      appRoot?.removeAttribute('inert');
+      if (!appRootWasInert) appRoot?.removeAttribute('inert');
       if (previousFocus instanceof HTMLElement) previousFocus.focus();
     };
   }, [isOpen]);

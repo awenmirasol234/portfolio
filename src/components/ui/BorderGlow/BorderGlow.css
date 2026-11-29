@@ -28,6 +28,9 @@
   border: 1px solid rgb(255 255 255 / 15%);
   background: var(--card-bg, #120F17);
   overflow: visible;
+  box-shadow:
+    rgba(0, 0, 0, 0.12) 0px 2px 6px,
+    rgba(0, 0, 0, 0.22) 0px 16px 36px -8px;
 }
 
 @media (max-width: 768px) {
@@ -35,12 +38,6 @@
     --glow-padding: 0px;
     overflow: clip;
   }
-}
-
-.border-glow-card {
-  box-shadow:
-    rgba(0, 0, 0, 0.12) 0px 2px 6px,
-    rgba(0, 0, 0, 0.22) 0px 16px 36px -8px;
 }
 
 .border-glow-card--light {
@@ -83,7 +80,6 @@
   transition: opacity 0.75s ease-in-out;
 }
 
-/* colored mesh-gradient border */
 .border-glow-card::before {
   border: 1px solid transparent;
   background:
@@ -110,7 +106,6 @@
     );
 }
 
-/* colored mesh-gradient background fill near edges */
 .border-glow-card::after {
   border: 1px solid transparent;
   background:
@@ -137,7 +132,6 @@
   mix-blend-mode: soft-light;
 }
 
-/* outer glow layer */
 .border-glow-card > .edge-light {
   inset: calc(var(--glow-padding) * -1);
   pointer-events: none;
@@ -179,5 +173,13 @@
   .border-glow-card::after,
   .border-glow-card > .edge-light {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-glow-card::before,
+  .border-glow-card::after,
+  .border-glow-card > .edge-light {
+    transition: none;
   }
 }

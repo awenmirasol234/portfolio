@@ -1,12 +1,7 @@
-import React, { useState, useCallback, useEffect, useRef, useMemo, memo } from 'react';
+import { useState, useCallback, useEffect, useRef, useMemo, memo } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
 import { preloadImage } from '@/lib/imageCache';
 
-/**
- * High-performance, touch-responsive, and accessible image carousel
- * designed for modal dialogs, project showcases, and editorial galleries.
- * Supports both simple image URL arrays and rich slide objects with captions.
- */
 function ImageCarousel({
   images = [],
   title = '',
@@ -20,7 +15,6 @@ function ImageCarousel({
   const touchStartXRef = useRef(0);
   const touchEndXRef = useRef(0);
 
-  // Normalize images to uniform objects
   const slides = useMemo(() => {
     return (images || []).map((item, idx) => {
       if (typeof item === 'string') {
@@ -36,6 +30,7 @@ function ImageCarousel({
 
   const count = slides.length;
   const hasMultiple = count > 1;
+  const safeIndex = count > 0 ? Math.min(currentIndex, count - 1) : 0;
 
   const handlePrev = useCallback((e) => {
     e?.stopPropagation?.();
@@ -52,16 +47,14 @@ function ImageCarousel({
     setCurrentIndex(idx);
   }, []);
 
-  // Preload adjacent images to guarantee zero-latency slide transitions
   useEffect(() => {
     if (!hasMultiple) return;
-    const nextIdx = (currentIndex + 1) % count;
-    const prevIdx = (currentIndex - 1 + count) % count;
+    const nextIdx = (safeIndex + 1) % count;
+    const prevIdx = (safeIndex - 1 + count) % count;
     if (slides[nextIdx]?.src) preloadImage(slides[nextIdx].src);
     if (slides[prevIdx]?.src) preloadImage(slides[prevIdx].src);
-  }, [currentIndex, count, hasMultiple, slides]);
+  }, [safeIndex, count, hasMultiple, slides]);
 
-  // Keyboard arrow navigation
   const handleKeyDown = useCallback((e) => {
     if (!hasMultiple) return;
     if (e.key === 'ArrowLeft') {
@@ -73,7 +66,6 @@ function ImageCarousel({
     }
   }, [hasMultiple, handlePrev, handleNext]);
 
-  // Touch swipe gesture handling
   const handleTouchStart = (e) => {
     touchStartXRef.current = e.touches[0].clientX;
     touchEndXRef.current = e.touches[0].clientX;
@@ -93,13 +85,15 @@ function ImageCarousel({
 
   if (!slides.length) return null;
 
-  const currentSlide = slides[currentIndex] || slides[0];
+  const currentSlide = slides[safeIndex] || slides[0];
   const navHoverClass = hideNavOnDesktopUnlessHover
     ? 'sm:opacity-0 sm:group-hover:opacity-100 sm:transition-opacity duration-200'
     : '';
 
   return (
     <div
+      role="region"
+      aria-roledescription="carousel"
       tabIndex={hasMultiple ? 0 : undefined}
       onKeyDown={hasMultiple ? handleKeyDown : undefined}
       onTouchStart={hasMultiple ? handleTouchStart : undefined}
@@ -108,10 +102,9 @@ function ImageCarousel({
       className={`relative w-full ${aspectRatio} overflow-hidden select-none group touch-pan-y ${className}`}
       aria-label={title || 'Image carousel'}
     >
-      {/* Sliding Track */}
       <div
-        className="flex w-full h-full transition-transform duration-500 ease-out transform-gpu will-change-transform"
-        style={{ transform: `translate3d(-${currentIndex * 100}%, 0, 0)` }}
+        className="flex w-full h-full transition-transform duration-500 ease-out transform-gpu will-change-transform motion-reduce:transition-none"
+        style={{ transform: `translate3d(-${safeIndex * 100}%, 0, 0)` }}
       >
         {slides.map((slide, idx) => (
           <div key={slide.src || idx} className="w-full h-full shrink-0 relative">
@@ -127,12 +120,10 @@ function ImageCarousel({
         ))}
       </div>
 
-      {/* Optional ambient scrim overlay */}
       {showScrim ? (
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
       ) : null}
 
-      {/* Navigation Controls for Multiple Photos */}
       {hasMultiple ? (
         <>
           <button
@@ -155,17 +146,15 @@ function ImageCarousel({
         </>
       ) : null}
 
-      {/* Bottom Floating Bar */}
       {renderBottomBar ? (
         renderBottomBar({
           currentItem: currentSlide,
-          currentIndex,
+          currentIndex: safeIndex,
           count,
           goTo,
         })
       ) : hasMultiple ? (
         <>
-          {/* Default Indicator Dots */}
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
             {slides.map((_, i) => (
               <button
@@ -173,16 +162,15 @@ function ImageCarousel({
                 type="button"
                 onClick={(e) => goTo(i, e)}
                 aria-label={`Go to slide ${i + 1}`}
-                className={`h-1.5 rounded-full transition-[background-color,width] duration-200 ${
-                  i === currentIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'
+                className={`h-1.5 rounded-full transition-[background-color,width] duration-200 motion-reduce:transition-none ${
+                  i === safeIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/40 hover:bg-white/70'
                 }`}
               />
             ))}
           </div>
 
-          {/* Fractional Counter Pill */}
           <div className="absolute bottom-3 right-3 z-20 px-2 py-0.5 rounded text-[11px] font-mono text-white/90 bg-black/60 backdrop-blur-md border border-white/10">
-            {currentIndex + 1} / {count}
+            {safeIndex + 1} / {count}
           </div>
         </>
       ) : null}

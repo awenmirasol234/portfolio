@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, forwardRef, memo } from 'react';
+import { createContext, useContext, useMemo, forwardRef, memo } from 'react';
 
 const TimelineContext = createContext({
   defaultValue: 1,

@@ -8,7 +8,6 @@ import { useTheme } from '@/context/ThemeContext';
 import { preloadImage } from '@/lib/imageCache';
 
 const CertModal = lazy(() => import('@/components/modals/CertModal'));
-// Preload lightbox chunk on user hover or focus
 const preloadCertModal = () => import('@/components/modals/CertModal');
 
 function CertificationsSection() {
@@ -98,7 +97,6 @@ function CertificationsSection() {
       <SectionHeader eyebrow="Credentials" title="Certifications" className="pb-3 sm:pb-4" />
 
       <div className="w-full flex flex-col items-center">
-        {/* 3D Card Stack Stage with Flanking Desktop Controls */}
         <div
           className="w-full h-[395px] sm:h-[490px] md:h-[620px] relative flex items-center justify-center overflow-hidden"
           onMouseEnter={handlePreloadActiveCert}
@@ -153,7 +151,6 @@ function CertificationsSection() {
           </button>
         </div>
 
-        {/* Minimal Counter + Mobile Prev/Next Controls */}
         <div className="mt-2 sm:mt-3 flex items-center justify-center gap-4">
           <button
             type="button"

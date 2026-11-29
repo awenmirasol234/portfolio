@@ -3,7 +3,6 @@ import { useState, useEffect, useCallback, useRef, startTransition } from 'react
 // Stable empty array reference for default parameter
 const DEFAULT_SECTION_IDS = [];
 
-// WeakMap cache for section top padding to eliminate style recalculation thrashing during scroll
 const paddingTopCache = new WeakMap();
 
 /**
@@ -25,14 +24,6 @@ export function getSectionHeadingTop(el, forceRefresh = false) {
   return rect.top + paddingTop;
 }
 
-/**
- * Tracks which section is currently active based on viewport scroll position
- * and keeps the navigation header synchronized with visible section titles.
- *
- * @param {string[]} sectionIds - Array of section element IDs in DOM order.
- * @param {number} topOffset - Minimum offset in pixels below the navigation dock.
- * @returns {{ activeSection: string, setProgrammaticTarget: (id: string, targetScrollY?: number) => void }}
- */
 export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 16) {
   const [activeSection, setActiveSection] = useState('');
   const lockRef = useRef(null);
@@ -44,7 +35,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       targetScrollY,
       inFlight: true,
     };
-    setActiveSection((prev) => (prev === id ? prev : id));
+    setActiveSection(id);
 
     if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
     lockTimerRef.current = setTimeout(() => {
@@ -59,15 +50,13 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
 
     const lastSectionId = sectionIds[sectionIds.length - 1];
     let rafId = null;
-    let navDock = null;
-    let sectionElements = null;
     let cachedMaxScroll = 0;
     let cachedNavBottom = 72;
     let cachedHeadingDocTops = [];
 
     const queryElements = (forceRefresh = false) => {
-      navDock = document.querySelector('[data-navigation-dock]');
-      sectionElements = sectionIds.map((id) => document.getElementById(id));
+      const navDock = document.querySelector('[data-navigation-dock]');
+      const sectionElements = sectionIds.map((id) => document.getElementById(id));
       cachedMaxScroll = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight
@@ -98,7 +87,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         if (lock.targetScrollY !== null && Math.abs(scrollY - lock.targetScrollY) <= 4) {
           lock.inFlight = false;
           startTransition(() => {
-            setActiveSection((prev) => (prev === lock.id ? prev : lock.id));
+            setActiveSection(lock.id);
           });
           return;
         }
@@ -112,12 +101,11 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       // Activate trailing section (e.g. Contact / Footer) when scrolled to bottom of page
       if (cachedMaxScroll > 0 && scrollY >= cachedMaxScroll - 24 && lastSectionId) {
         startTransition(() => {
-          setActiveSection((prev) => (prev === lastSectionId ? prev : lastSectionId));
+          setActiveSection(lastSectionId);
         });
         return;
       }
 
-      if (!navDock || !sectionElements) queryElements();
       const readingOffset = Math.max(
         topOffset + 16,
         Math.min(160, Math.round(window.innerHeight * 0.2))
@@ -138,12 +126,12 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       }
 
       startTransition(() => {
-        setActiveSection((prev) => (prev === current ? prev : current));
+        setActiveSection(current);
       });
     };
 
-    let lastWindowWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
-    let lastScrollHeight = typeof document !== 'undefined' ? document.documentElement.scrollHeight : 0;
+    let lastWindowWidth = window.innerWidth;
+    let lastScrollHeight = document.documentElement.scrollHeight;
     let resizeRafId = null;
 
     const handleResize = () => {

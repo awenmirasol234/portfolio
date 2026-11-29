@@ -242,10 +242,6 @@ const ScrollStack = ({
       if (!scrollFrame) scrollFrame = requestAnimationFrame(applyScroll);
     };
 
-    const onScroll = () => {
-      scheduleScroll();
-    };
-
     const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(root);
     observer.observe(inner);
@@ -273,7 +269,7 @@ const ScrollStack = ({
       root.setAttribute('data-stack-active', '');
     }
 
-    target.addEventListener('scroll', onScroll, { passive: true });
+    target.addEventListener('scroll', scheduleScroll, { passive: true });
     window.addEventListener('resize', scheduleMeasure);
     scheduleRef.current = scheduleMeasure;
     measureLayout();
@@ -283,7 +279,7 @@ const ScrollStack = ({
       cancelAnimationFrame(scrollFrame);
       observer.disconnect();
       intersectionObserver?.disconnect();
-      target.removeEventListener('scroll', onScroll);
+      target.removeEventListener('scroll', scheduleScroll);
       window.removeEventListener('resize', scheduleMeasure);
       scheduleRef.current = null;
     };

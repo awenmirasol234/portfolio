@@ -19,7 +19,6 @@ if (container) {
   );
 }
 
-// Register service worker for image & asset caching in production during idle time
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const register = () => {

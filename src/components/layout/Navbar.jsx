@@ -63,10 +63,7 @@ function Navbar() {
       if (!target) return;
 
       const navDock = navDockRef.current;
-      let headerOffset = 88;
-      if (navDock) {
-        headerOffset = navDock.getBoundingClientRect().bottom + 16;
-      }
+      const headerOffset = navDock ? navDock.getBoundingClientRect().bottom + 16 : 88;
 
       const headingTop = getSectionHeadingTop(target);
       const targetTop = headingTop + window.scrollY - headerOffset;
@@ -81,10 +78,8 @@ function Navbar() {
     [setProgrammaticTarget]
   );
 
-  // Lock background scroll when mobile menu is open
   useScrollLock(mobileMenuOpen);
 
-  // Close mobile menu when expanding to desktop viewport
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mql = window.matchMedia('(min-width: 768px)');
@@ -97,7 +92,6 @@ function Navbar() {
     return () => mql.removeEventListener('change', handleMediaChange);
   }, []);
 
-  // Dismiss mobile menu on Escape key press
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const handleKeyDown = (e) => {
@@ -175,7 +169,6 @@ function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Dropdown Panel */}
         <div
           inert={!mobileMenuOpen || undefined}
           aria-hidden={!mobileMenuOpen}
@@ -221,7 +214,6 @@ function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Backdrop Overlay to dismiss on outside click */}
       <div
         className={`fixed inset-0 z-30 bg-black/45 dark:bg-black/70 md:hidden transition-opacity duration-200 ease-out ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'

@@ -1,11 +1,6 @@
 import React, { memo, useRef, useEffect, useState } from 'react';
 import './Marquee.css';
 
-/**
- * High-performance, hardware-accelerated infinite logo and content marquee.
- * Animates composite-only translate3d on the browser GPU compositor thread.
- * Pauses rendering when off-screen to conserve GPU and battery resources.
- */
 function Marquee({
   children,
   direction = 'left',
@@ -36,12 +31,13 @@ function Marquee({
   return (
     <div
       ref={containerRef}
-      className={`marquee-container relative select-none ${pauseOnHover ? 'marquee-pause-on-hover' : ''} ${className}`}
+      className={['marquee-container relative select-none', pauseOnHover && 'marquee-pause-on-hover', className]
+        .filter(Boolean)
+        .join(' ')}
       data-offscreen={!isInView || undefined}
       style={{ '--marquee-duration': `${duration}s` }}
     >
       <div className={`${trackClass} flex items-center shrink-0`}>
-        {/* Original Content Set */}
         <div className={`flex items-center shrink-0 ${gap} pr-3 sm:pr-4`}>
           {children}
         </div>

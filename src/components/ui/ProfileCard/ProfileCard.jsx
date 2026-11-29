@@ -29,8 +29,6 @@ const THEMES = {
     '--pc-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
     '--pc-ink': '#f4f4f5',
     '--pc-muted': 'rgba(244, 244, 245, 0.6)',
-    '--pc-hover': 'brightness(1.12)',
-    '--pc-press': 'brightness(0.8)',
     '--pc-shade': 'rgba(0, 0, 0, 0.5)'
   },
   light: {
@@ -45,8 +43,6 @@ const THEMES = {
     '--pc-tile-shadow': '0 4px 10px -5px rgba(24, 24, 27, 0.25)',
     '--pc-ink': '#27272a',
     '--pc-muted': 'rgba(39, 39, 42, 0.6)',
-    '--pc-hover': 'brightness(0.97)',
-    '--pc-press': 'brightness(0.92)',
     '--pc-shade': 'rgba(24, 24, 27, 0.12)'
   }
 };
@@ -322,7 +318,7 @@ const ProfileCard = ({
     });
     observer.observe(root);
 
-    engineRef.current = { aim, release, write };
+    engineRef.current = write;
     write();
 
     let intersectionObserver = null;
@@ -368,7 +364,7 @@ const ProfileCard = ({
   }, []);
 
   useEffect(() => {
-    engineRef.current?.write();
+    engineRef.current?.();
   }, [enableTilt, tiltStrength, parallax, glare]);
 
   const palette = theme === 'light' ? 'light' : 'dark';

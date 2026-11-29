@@ -15,7 +15,6 @@
   }
 }
 
-/* Custom scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(120, 120, 120, 0.25) transparent;
@@ -40,10 +39,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  overflow-x: clip;
-  max-width: 100%;
 }
 
+html,
 body {
   overflow-x: clip;
   max-width: 100%;
@@ -87,7 +85,6 @@ body {
   }
 }
 
-/* Subtle monochromatic architectural grid with radial edge fade */
 .bg-editorial-grid {
   background-image:
     linear-gradient(to right, rgba(24, 24, 27, 0.05) 1px, transparent 1px),
@@ -102,6 +99,3 @@ body {
     linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
-
-
-

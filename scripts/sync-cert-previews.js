@@ -7,12 +7,17 @@
 import { spawn } from 'child_process';
 import fs from 'fs';
 import path from 'path';
-import http from 'http';
 import os from 'os';
 import { SUPPORTED_EXTS, previewFileName, needsPreview, removeOrphanPreviews } from './cert-preview-policy.js';
 
 const CERT_DIR = path.resolve('public/images/certificates');
 const PREVIEWS_DIR = path.resolve('public/images/certificates/previews');
+const MIME_TYPES = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+};
 
 function findBrowser() {
   if (process.env.CHROME_BIN && fs.existsSync(process.env.CHROME_BIN)) {
@@ -42,33 +47,11 @@ function wait(milliseconds) {
 }
 
 async function getJson(url) {
-  return new Promise((resolve, reject) => {
-    const request = http.get(url, (res) => {
-      if (res.statusCode < 200 || res.statusCode >= 300) {
-        res.resume();
-        reject(new Error(`Browser debugging endpoint returned HTTP ${res.statusCode}`));
-        return;
-      }
-
-      let data = '';
-      res.setEncoding('utf8');
-      res.on('data', (chunk) => {
-        data += chunk;
-      });
-      res.on('end', () => {
-        try {
-          resolve(JSON.parse(data));
-        } catch (error) {
-          reject(error);
-        }
-      });
-    });
-
-    request.setTimeout(1000, () => {
-      request.destroy(new Error('Timed out waiting for browser debugging endpoint'));
-    });
-    request.on('error', reject);
-  });
+  const res = await fetch(url, { signal: AbortSignal.timeout(1000) });
+  if (!res.ok) {
+    throw new Error(`Browser debugging endpoint returned HTTP ${res.status}`);
+  }
+  return res.json();
 }
 
 async function getPageTarget(port) {
@@ -100,7 +83,6 @@ async function main() {
     fs.mkdirSync(PREVIEWS_DIR, { recursive: true });
   }
 
-  // Scan for certificate images (excluding subdirectories)
   const allEntries = fs.readdirSync(CERT_DIR, { withFileTypes: true });
   const certFiles = allEntries
     .filter((entry) => entry.isFile() && SUPPORTED_EXTS.includes(path.extname(entry.name).toLowerCase()))
@@ -116,7 +98,6 @@ async function main() {
     return;
   }
 
-  // Identify files that need preview generation
   const toProcess = [];
 
   for (const file of certFiles) {
@@ -166,14 +147,19 @@ async function main() {
       ws.onerror = reject;
     });
 
+    let nextCdpId = 1;
     const sendCDP = (method, params = {}) =>
-      new Promise((resolve) => {
-        const id = Math.floor(Math.random() * 1000000);
+      new Promise((resolve, reject) => {
+        const id = nextCdpId++;
         const onMsg = (event) => {
           const data = JSON.parse(event.data);
           if (data.id === id) {
             ws.removeEventListener('message', onMsg);
-            resolve(data.result);
+            if (data.error) {
+              reject(new Error(data.error.message));
+            } else {
+              resolve(data.result);
+            }
           }
         };
         ws.addEventListener('message', onMsg);
@@ -185,7 +171,7 @@ async function main() {
     for (const item of toProcess) {
       const b64 = fs.readFileSync(item.srcPath).toString('base64');
       const ext = path.extname(item.file).toLowerCase();
-      const mime = ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'image/webp';
+      const mime = MIME_TYPES[ext] || 'image/webp';
 
       const evalRes = await sendCDP('Runtime.evaluate', {
         expression: `

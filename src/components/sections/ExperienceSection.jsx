@@ -44,16 +44,13 @@ function ExperienceSection() {
 
             return (
               <div key={exp.id} className="group flex items-stretch">
-                {/* Desktop Left Date Rail */}
                 <div className="hidden sm:block w-36 md:w-40 shrink-0 pr-5 pt-6 text-right">
                   <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400 tabular-nums">
                     {period}
                   </span>
                 </div>
 
-                {/* Vertical Trunk + Horizontal Branch Arm + Card */}
                 <div className={`relative flex-1 pl-7 sm:pl-9 ${isLast ? 'pb-0' : 'pb-6 sm:pb-8'}`}>
-                  {/* Vertical Trunk Line */}
                   <span
                     aria-hidden="true"
                     className={`absolute left-0 top-0 w-px bg-paper-border dark:bg-carbon-border ${
@@ -61,13 +58,11 @@ function ExperienceSection() {
                     }`}
                   />
 
-                  {/* Horizontal Branch Arm */}
                   <span
                     aria-hidden="true"
                     className="absolute left-0 top-7 w-7 sm:w-9 h-px bg-paper-border dark:bg-carbon-border"
                   />
 
-                  {/* Trunk Node */}
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[4.5px] top-[23.5px] w-2.5 h-2.5 rounded-full transition-colors ${
@@ -77,7 +72,6 @@ function ExperienceSection() {
                     }`}
                   />
 
-                  {/* Branched Role Card */}
                   <article className="rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card p-5 sm:p-6 space-y-4 shadow-sm transition-colors group-hover:border-neutral-400/80 dark:group-hover:border-neutral-600/80">
                     <div className="space-y-1.5">
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
@@ -108,7 +102,6 @@ function ExperienceSection() {
                         </div>
                       </div>
 
-                      {/* Mobile Period Label */}
                       <p className="sm:hidden text-xs font-mono text-neutral-500 dark:text-neutral-400 pt-0.5 tabular-nums">
                         {period}
                       </p>
