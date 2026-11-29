@@ -3,7 +3,7 @@ import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { projects, defaultServiceHighlights, getProjectImages } from '@/data/projects';
 import { SECTION_IDS } from '@/data/navigation';
-import { ServiceIcon } from '@/components/ui/Icons';
+import { ArrowUpRightIcon, ServiceIcon } from '@/components/ui/Icons';
 import { preloadImage } from '@/lib/imageCache';
 
 const ProjectModal = lazy(() => import('@/components/modals/ProjectModal'));
@@ -102,6 +102,12 @@ function ProjectsSection() {
                           loading="eager"
                           decoding="async"
                         />
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-white/90 grid place-items-center transition-transform duration-200 group-hover:scale-105"
+                        >
+                          <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
                       </div>
                     </div>
 
