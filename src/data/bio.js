@@ -6,7 +6,7 @@ export const bio = {
   email: 'alduanecuevasmirasol@gmail.com',
   bio: 'Custom apps, business software, and automated workflows that keep your operations running smoothly.',
   aboutQuote:
-    'Good software should make running your business easier. I focus on how your daily operations work by removing slow steps, preventing errors, and saving hours every week.',
+    'Good software starts by understanding your workflow, removing bottlenecks, automating repetitive work, and delivering a system you can actually use.',
   avatar: '/images/avatar/avatar.webp',
   resumeUrl: '/resume.pdf',
   location: 'Cebu, Philippines',
