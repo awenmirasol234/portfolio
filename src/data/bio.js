@@ -33,7 +33,7 @@ export const bio = {
   },
   collaboration: {
     eyebrow: 'Before We Build',
-    headline: 'Discovery happens at the table.',
+    headline: 'It starts with a conversation.',
     photos: [
       {
         src: '/images/engagements/client-meeting-1.webp',
