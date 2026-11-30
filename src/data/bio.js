@@ -29,6 +29,7 @@ export const bio = {
     description:
       'Book a free 30-minute call to talk through what slows your business down and plan a practical next step.',
     buttonLabel: 'Book a Free Session →',
+    bookingUrl: '',
     emailSubject: 'Free Systems Session — Project Inquiry',
   },
   collaboration: {
