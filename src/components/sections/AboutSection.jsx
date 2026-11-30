@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { bio } from '@/data/bio';
@@ -6,6 +6,8 @@ import { SECTION_IDS } from '@/data/navigation';
 import { useTheme } from '@/context/ThemeContext';
 import { useNearViewport } from '@/hooks/useNearViewport';
 import ProfileCard from '@/components/ui/ProfileCard';
+
+const AUTO_ADVANCE_DELAY_MS = 4500;
 
 // Stable contact handler to avoid ProfileCard re-renders
 const handleContactClick = () => {
@@ -15,12 +17,61 @@ const handleContactClick = () => {
 function AboutSection() {
   const { theme } = useTheme();
   const [activeStep, setActiveStep] = useState(0);
+  const [resetTick, setResetTick] = useState(0);
+  const [isInView, setIsInView] = useState(() => typeof IntersectionObserver === 'undefined');
+  const [isPaused, setIsPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  );
+  const accordionRef = useRef(null);
+  const wasInViewRef = useRef(false);
   const [photosRef, loadPhotos] = useNearViewport();
   const collaboration = bio.collaboration;
   const photos = collaboration?.photos || [];
   const pillars = collaboration?.pillars || [];
   const activePhotoIndex = photos.length > 0 ? Math.min(activeStep, photos.length - 1) : 0;
   const activePhoto = photos[activePhotoIndex];
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!mediaQuery) return undefined;
+    const onChange = (e) => setPrefersReducedMotion(e.matches);
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = accordionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const nextInView = entry?.isIntersecting ?? false;
+        setIsInView(nextInView);
+        if (nextInView && !wasInViewRef.current) setActiveStep(0);
+        wasInViewRef.current = nextInView;
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (pillars.length <= 1 || !isInView || prefersReducedMotion || isPaused) return undefined;
+
+    const timer = window.setTimeout(() => {
+      setActiveStep((prev) => (prev + 1) % pillars.length);
+    }, AUTO_ADVANCE_DELAY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [activeStep, resetTick, isInView, prefersReducedMotion, isPaused, pillars.length]);
+
+  const handleStepSelect = (idx) => {
+    setActiveStep(idx);
+    setResetTick((t) => t + 1);
+  };
 
   return (
     <section id={SECTION_IDS.ABOUT} className="space-y-12 sm:space-y-16 scroll-mt-28 md:scroll-mt-32">
@@ -88,7 +139,14 @@ function AboutSection() {
           </div>
 
           {pillars.length > 0 ? (
-            <div className="rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card overflow-hidden shadow-md flex flex-col md:flex-row md:h-[420px] lg:h-[460px] divide-y md:divide-y-0 md:divide-x divide-white/15">
+            <div
+              ref={accordionRef}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocus={(e) => e.target.matches?.(':focus-visible') && setIsPaused(true)}
+              onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setIsPaused(false)}
+              className="rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card overflow-hidden shadow-md flex flex-col md:flex-row md:h-[420px] lg:h-[460px] divide-y md:divide-y-0 md:divide-x divide-white/15"
+            >
               {pillars.map((pillar, idx) => {
                 const isActive = idx === activeStep;
                 const photo = photos[idx] || activePhoto;
@@ -97,7 +155,7 @@ function AboutSection() {
                   <button
                     key={pillar.step}
                     type="button"
-                    onClick={() => setActiveStep(idx)}
+                    onClick={() => handleStepSelect(idx)}
                     aria-expanded={isActive}
                     className={`group relative text-left overflow-hidden transition-[flex-grow,height] motion-reduce:transition-none duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 ${
                       isActive
