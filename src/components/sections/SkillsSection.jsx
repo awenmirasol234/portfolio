@@ -3,6 +3,7 @@ import { skills, skillsIntro } from '@/data/skills';
 import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 import SectionHeader from '@/components/ui/SectionHeader';
+import { useNearViewport } from '@/hooks/useNearViewport';
 import Marquee from '@/components/ui/Marquee';
 
 const ALL_SKILLS = skills.flatMap((group) =>
@@ -21,10 +22,11 @@ const SKILL_ROWS = ALL_SKILLS.reduce(
 );
 
 function SkillsSection() {
+  const [sectionRef, ready] = useNearViewport();
   const [row1, row2, row3] = SKILL_ROWS;
 
   return (
-    <section id={SECTION_IDS.SKILLS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
+    <section ref={sectionRef} id={SECTION_IDS.SKILLS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <SectionHeader
         eyebrow={skillsIntro?.eyebrow || 'Skills'}
         title={
@@ -44,21 +46,21 @@ function SkillsSection() {
         threshold={0}
         className="space-y-3.5 sm:space-y-4"
       >
-        <Marquee direction="left" duration={80} pauseOnHover={true}>
+        <Marquee ready={ready} direction="left" duration={80} pauseOnHover={true}>
           {row1.map((item) => (
-            <MarqueeBadge key={item.name} item={item} />
+            <MarqueeBadge key={item.name} item={item} ready={ready} />
           ))}
         </Marquee>
 
-        <Marquee direction="right" duration={90} pauseOnHover={true}>
+        <Marquee ready={ready} direction="right" duration={90} pauseOnHover={true}>
           {row2.map((item) => (
-            <MarqueeBadge key={item.name} item={item} />
+            <MarqueeBadge key={item.name} item={item} ready={ready} />
           ))}
         </Marquee>
 
-        <Marquee direction="left" duration={72} pauseOnHover={true}>
+        <Marquee ready={ready} direction="left" duration={72} pauseOnHover={true}>
           {row3.map((item) => (
-            <MarqueeBadge key={item.name} item={item} />
+            <MarqueeBadge key={item.name} item={item} ready={ready} />
           ))}
         </Marquee>
       </AnimatedContent>
@@ -66,19 +68,19 @@ function SkillsSection() {
   );
 }
 
-const MarqueeBadge = React.memo(function MarqueeBadge({ item }) {
+const MarqueeBadge = React.memo(function MarqueeBadge({ item, ready }) {
   return (
     <div className="group/badge flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-[background-color,border-color] duration-200 shrink-0 select-none bg-paper-subtle/80 dark:bg-carbon-subtle/80 border-paper-border dark:border-carbon-border hover:bg-paper-card dark:hover:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-500 shadow-sm">
       <div className="w-5 h-5 flex items-center justify-center shrink-0">
-        <img
+        {ready && <img
           src={item.icon}
-          alt={item.name}
+          alt=""
           width="20"
           height="20"
           className="w-5 h-5 object-contain transition-transform duration-200 group-hover/badge:scale-110"
           loading="eager"
           decoding="async"
-        />
+        />}
       </div>
       <div className="flex flex-col text-left">
         <span className="text-xs sm:text-sm font-mono font-medium text-neutral-900 dark:text-neutral-100 leading-tight">

@@ -1,6 +1,5 @@
-import { useState, useCallback, useEffect, useRef, useMemo, memo } from 'react';
+import { useState, useCallback, useRef, useMemo, memo } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
-import { preloadImage } from '@/lib/imageCache';
 
 function ImageCarousel({
   images = [],
@@ -46,14 +45,6 @@ function ImageCarousel({
     e?.stopPropagation?.();
     setCurrentIndex(idx);
   }, []);
-
-  useEffect(() => {
-    if (!hasMultiple) return;
-    const nextIdx = (safeIndex + 1) % count;
-    const prevIdx = (safeIndex - 1 + count) % count;
-    if (slides[nextIdx]?.src) preloadImage(slides[nextIdx].src);
-    if (slides[prevIdx]?.src) preloadImage(slides[prevIdx].src);
-  }, [safeIndex, count, hasMultiple, slides]);
 
   const handleKeyDown = useCallback((e) => {
     if (!hasMultiple) return;

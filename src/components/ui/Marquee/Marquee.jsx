@@ -3,6 +3,7 @@ import './Marquee.css';
 
 function Marquee({
   children,
+  ready = true,
   direction = 'left',
   duration = 70,
   pauseOnHover = true,
@@ -34,7 +35,7 @@ function Marquee({
       className={['marquee-container relative select-none', pauseOnHover && 'marquee-pause-on-hover', className]
         .filter(Boolean)
         .join(' ')}
-      data-offscreen={!isInView || undefined}
+      data-offscreen={!ready || !isInView || undefined}
       style={{ '--marquee-duration': `${duration}s` }}
     >
       <div className={`${trackClass} flex items-center shrink-0`}>
@@ -43,9 +44,9 @@ function Marquee({
         </div>
 
         {/* Single Duplicate Set for seamless 50% translation loop */}
-        <div className={`flex items-center shrink-0 ${gap} pr-3 sm:pr-4`} aria-hidden="true">
+        {ready && <div className={`flex items-center shrink-0 ${gap} pr-3 sm:pr-4`} aria-hidden="true">
           {children}
-        </div>
+        </div>}
       </div>
     </div>
   );

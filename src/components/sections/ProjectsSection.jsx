@@ -11,7 +11,7 @@ const preloadProjectModal = () => import('@/components/modals/ProjectModal');
 
 function handleWarmProject(project) {
   preloadProjectModal();
-  getProjectImages(project).forEach(preloadImage);
+  preloadImage(getProjectImages(project)[0]);
 }
 
 function ProjectsSection() {
@@ -63,7 +63,6 @@ function ProjectsSection() {
                         handleOpenProject(project);
                       }
                     }}
-                    aria-label={`View details for ${project.title}`}
                   >
                     <div className="flex-1 min-h-0 flex flex-col md:flex-row items-stretch gap-5 md:gap-8 justify-between">
                       <div className="flex-1 flex flex-col justify-between space-y-3 min-h-0">

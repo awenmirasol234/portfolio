@@ -4,6 +4,7 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { useTheme } from '@/context/ThemeContext';
+import { useNearViewport } from '@/hooks/useNearViewport';
 import ProfileCard from '@/components/ui/ProfileCard';
 
 // Stable contact handler to avoid ProfileCard re-renders
@@ -14,6 +15,7 @@ const handleContactClick = () => {
 function AboutSection() {
   const { theme } = useTheme();
   const [activeStep, setActiveStep] = useState(0);
+  const [photosRef, loadPhotos] = useNearViewport();
   const collaboration = bio.collaboration;
   const photos = collaboration?.photos || [];
   const pillars = collaboration?.pillars || [];
@@ -52,7 +54,7 @@ function AboutSection() {
 
         <div className="md:col-span-7 lg:col-span-7 space-y-6">
           <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-500">
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
               Philosophy & Execution
             </span>
             <h3 className="font-sans text-xl sm:text-2xl font-normal tracking-tight text-neutral-800 dark:text-neutral-200 leading-snug">
@@ -75,7 +77,7 @@ function AboutSection() {
       </div>
 
       {collaboration ? (
-        <div className="pt-8 sm:pt-12 border-t border-paper-border dark:border-carbon-border space-y-6">
+        <div ref={photosRef} className="pt-8 sm:pt-12 border-t border-paper-border dark:border-carbon-border space-y-6">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
               {collaboration.eyebrow}
@@ -97,13 +99,13 @@ function AboutSection() {
                     type="button"
                     onClick={() => setActiveStep(idx)}
                     aria-expanded={isActive}
-                    className={`group relative text-left overflow-hidden transition-[flex-grow,height] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 ${
+                    className={`group relative text-left overflow-hidden transition-[flex-grow,height] motion-reduce:transition-none duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 ${
                       isActive
                         ? 'h-[300px] sm:h-[340px] md:h-auto md:flex-[3.2]'
                         : 'h-[76px] md:h-auto md:flex-1 cursor-pointer'
                     }`}
                   >
-                    {photo ? (
+                    {photo && loadPhotos ? (
                       <img
                         src={photo.src}
                         alt={photo.alt}
