@@ -33,7 +33,7 @@ function CertificateDeck() {
               </span>
             </div>
 
-            <div className="relative flex-1 my-2.5 sm:my-3 overflow-hidden rounded-lg bg-neutral-900/60 border border-[var(--swap-media-edge)]">
+            <div className="relative flex-1 my-2.5 sm:my-3 overflow-hidden rounded-[max(0px,calc(var(--swap-radius)-theme(spacing.4)))] sm:rounded-[max(0px,calc(var(--swap-radius)-theme(spacing.5)))] bg-neutral-900/60 border border-[var(--swap-media-edge)]">
               <img
                 src={cert.thumbnail}
                 alt={cert.title}

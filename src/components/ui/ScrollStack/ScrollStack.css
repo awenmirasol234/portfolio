@@ -89,7 +89,6 @@
 .scroll-stack-card__shade {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   background: #000;
   opacity: var(--scroll-stack-dim, 0);
   pointer-events: none;

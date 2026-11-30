@@ -15,7 +15,7 @@ function CertModal({ cert, onClose }) {
         <img
           src={cert.fullImage || cert.thumbnail}
           alt={cert.title}
-          className="w-full h-auto max-h-[70vh] object-contain rounded shadow-2xl"
+          className="w-full h-auto max-h-[70vh] object-contain rounded rounded-t-[calc(theme(borderRadius.2xl)-theme(spacing.2)-1px)] sm:rounded-t-none shadow-2xl"
           loading="eager"
           decoding="async"
         />

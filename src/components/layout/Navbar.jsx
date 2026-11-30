@@ -29,7 +29,7 @@ const MobileNavItem = React.memo(function MobileNavItem({ item, isActive, onNavi
       href={item.href}
       onClick={(event) => onNavigate(event, item.href)}
       aria-current={isActive ? 'page' : undefined}
-      className={`px-3.5 py-2.5 rounded-2xl flex items-center transition-colors ${
+      className={`px-3.5 py-2.5 rounded-[calc(theme(borderRadius.3xl)-theme(spacing.4)-1px)] flex items-center transition-colors ${
         isActive
           ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
           : 'hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'

@@ -91,7 +91,7 @@ function ProjectsSection() {
                         </div>
                       </div>
 
-                      <div className="w-full md:w-5/12 h-36 sm:h-44 md:h-full rounded-xl overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
+                      <div className="w-full md:w-5/12 h-36 sm:h-44 md:h-full rounded-xl md:rounded-tr-none overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
                         <img
                           src={project.thumbnail}
                           alt={project.title}
