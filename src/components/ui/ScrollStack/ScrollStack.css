@@ -46,7 +46,7 @@
 }
 
 .scroll-stack[data-stack-active] .scroll-stack-card {
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 @media (max-width: 768px) {

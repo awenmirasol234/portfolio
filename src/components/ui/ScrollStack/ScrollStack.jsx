@@ -4,6 +4,7 @@
  */
 
 import { Children, Fragment, isValidElement, useLayoutEffect, useRef, memo } from 'react';
+import { calculateStackDepths } from './scroll-stack-math';
 import './ScrollStack.css';
 
 const resolveOffset = (value, size) => {
@@ -89,7 +90,10 @@ const ScrollStack = ({
     let cachedOffset = 24;
     let lastWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
     let lastMeasuredHeight = typeof window !== 'undefined' ? window.innerHeight : 0;
+    let lastAppliedScroll = Number.NaN;
     let isActive = true;
+    const reduceMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const readScroll = () => (windowed ? window.scrollY : root.scrollTop);
 
@@ -107,17 +111,11 @@ const ScrollStack = ({
       if (!settings || !count || !cachedPoints.length) return;
 
       const currentScroll = readScroll();
-      const depths = new Array(count).fill(0);
-      let lastCover = 0;
-      for (let j = 1; j < count; j++) {
-        const span = Math.max(1, (cachedHeights[j - 1] ?? 400) - cachedOffset);
-        const cover = Math.min(1, Math.max(0, (currentScroll - (cachedPoints[j] - span)) / span));
-        for (let i = 0; i < j; i++) depths[i] += cover;
-        lastCover = cover;
-      }
+      if (currentScroll === lastAppliedScroll) return;
+      lastAppliedScroll = currentScroll;
 
-      const reduceMotion =
-        typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const depths = calculateStackDepths(currentScroll, cachedPoints, cachedHeights, cachedOffset);
+      const lastCover = depths[count - 2] ?? 0;
       const dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
       const hasTilt = !reduceMotion && (settings.tiltAmount !== 0 || settings.rotationAmount !== 0);
 
@@ -217,6 +215,7 @@ const ScrollStack = ({
       cachedHeights = heights;
       cachedOffset = offset;
 
+      lastAppliedScroll = Number.NaN;
       applyScroll();
     };
 

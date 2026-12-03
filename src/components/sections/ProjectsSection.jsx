@@ -42,8 +42,10 @@ function ProjectsSection() {
             dimAmount={0.12}
             holdDistance={200}
           >
-            {projects.map((project) => {
+            {projects.map((project, index) => {
               const highlights = project.serviceHighlights || defaultServiceHighlights;
+              let imagePriority = 'low';
+              if (index === 0) imagePriority = 'high';
 
               return (
                 <ScrollStackItem
@@ -97,6 +99,7 @@ function ProjectsSection() {
                           alt={project.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu"
                           loading="eager"
+                          fetchPriority={imagePriority}
                           decoding="async"
                         />
                         <span
