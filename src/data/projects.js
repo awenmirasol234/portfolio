@@ -26,7 +26,7 @@ export const projects = [
     id: 1,
     slug: 'stockwise',
     status: 'in-development',
-    featured: true,
+    featured: false,
     title: 'Stockwise',
     description:
       'An offline-first retail POS and inventory app for stores that need checkout and stock control when connectivity is unreliable. Built with Flutter, Riverpod, SQLite, and Firebase, it combines barcode scanning, receipt printing, credit tracking, cash sessions, and inventory reporting in one mobile workflow.',
@@ -119,7 +119,7 @@ export const projects = [
     id: 3,
     slug: 'feetracker',
     status: 'completed',
-    featured: true,
+    featured: false,
     title: 'Organizational Fee Tracker',
     description:
       'A mobile fee collection system for schools and organizations. A .NET MAUI client connects to a Django/MySQL backend with JWT-protected accounts so members can review balances, payment history, and digital receipts while staff maintain collection records.',
@@ -166,7 +166,7 @@ export const projects = [
     slug: 'iot-climate-dashboard',
     status: 'completed',
     featured: false,
-    title: 'IoT Climate Dashboard',
+    title: 'IoT Climate Monitoring System',
     description:
       'A browser dashboard for monitoring temperature and humidity from ESP32 sensors. Firebase carries the telemetry to a JavaScript interface that shows current readings, comfort and status indicators, connection state, and historical trends.',
     highlights: [
@@ -258,7 +258,7 @@ export const projects = [
     id: 6,
     slug: 'volleyboard-scoreboard',
     status: 'completed',
-    featured: true,
+    featured: false,
     title: 'Volleyball Scoreboard',
     description:
       'A local-network volleyball scoring system with a scorekeeper console and spectator display. The operator updates match state from the web interface while a Fastify/Node service broadcasts changes to connected screens and stores match data in SQLite.',
