@@ -200,26 +200,47 @@ const BorderGlow = ({
       return undefined;
     }
     const card = cardRef.current;
-    const angleStart = 110;
-    const angleEnd = 465;
-    card.classList.add('sweep-active');
-    card.style.setProperty('--cursor-angle', `${angleStart}deg`);
+    let observer = null;
+    let cancels = [];
 
-    const cancels = [
-      animateValue({ duration: 500, onUpdate: v => card.style.setProperty('--edge-proximity', v) }),
-      animateValue({ ease: easeInCubic, duration: 1500, end: 50, onUpdate: v => {
-        card.style.setProperty('--cursor-angle', `${(angleEnd - angleStart) * (v / 100) + angleStart}deg`);
-      }}),
-      animateValue({ ease: easeOutCubic, delay: 1500, duration: 2250, start: 50, end: 100, onUpdate: v => {
-        card.style.setProperty('--cursor-angle', `${(angleEnd - angleStart) * (v / 100) + angleStart}deg`);
-      }}),
-      animateValue({ ease: easeInCubic, delay: 2500, duration: 1500, start: 100, end: 0,
-        onUpdate: v => card.style.setProperty('--edge-proximity', v),
-        onEnd: () => card.classList.remove('sweep-active'),
-      }),
-    ];
+    const startSweep = () => {
+      const angleStart = 110;
+      const angleEnd = 465;
+      card.classList.add('sweep-active');
+      card.style.setProperty('--cursor-angle', `${angleStart}deg`);
+
+      cancels = [
+        animateValue({ duration: 500, onUpdate: v => card.style.setProperty('--edge-proximity', v) }),
+        animateValue({ ease: easeInCubic, duration: 1500, end: 50, onUpdate: v => {
+          card.style.setProperty('--cursor-angle', `${(angleEnd - angleStart) * (v / 100) + angleStart}deg`);
+        }}),
+        animateValue({ ease: easeOutCubic, delay: 1500, duration: 2250, start: 50, end: 100, onUpdate: v => {
+          card.style.setProperty('--cursor-angle', `${(angleEnd - angleStart) * (v / 100) + angleStart}deg`);
+        }}),
+        animateValue({ ease: easeInCubic, delay: 2500, duration: 1500, start: 100, end: 0,
+          onUpdate: v => card.style.setProperty('--edge-proximity', v),
+          onEnd: () => card.classList.remove('sweep-active'),
+        }),
+      ];
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      startSweep();
+    } else {
+      observer = new IntersectionObserver(
+        entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          observer?.disconnect();
+          observer = null;
+          startSweep();
+        },
+        { rootMargin: '0px' }
+      );
+      observer.observe(card);
+    }
 
     return () => {
+      observer?.disconnect();
       cancels.forEach(cancel => cancel());
       card.classList.remove('sweep-active');
     };
