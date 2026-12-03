@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Start loading before the widget enters view and keep it mounted on return visits.
-export function useNearViewport() {
+// Start loading shortly before the widget enters view and keep it mounted on return visits.
+export function useNearViewport(rootMargin = '300px 0px') {
   const ref = useRef(null);
   const [ready, setReady] = useState(() => typeof IntersectionObserver === 'undefined');
 
@@ -9,10 +9,10 @@ export function useNearViewport() {
     if (ready || !ref.current) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setReady(true);
-    }, { rootMargin: '1000px 0px' });
+    }, { rootMargin });
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [ready]);
+  }, [ready, rootMargin]);
 
   return [ref, ready];
 }

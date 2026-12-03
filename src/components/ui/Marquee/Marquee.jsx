@@ -22,7 +22,7 @@ function Marquee({
       (entries) => {
         setIsInView(entries[0]?.isIntersecting ?? true);
       },
-      { rootMargin: '200px 0px' }
+      { rootMargin: '0px' }
     );
     observer.observe(el);
 

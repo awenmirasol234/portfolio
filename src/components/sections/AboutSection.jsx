@@ -168,6 +168,7 @@ function AboutSection() {
                         src={photo.src}
                         alt={photo.alt}
                         loading="eager"
+                        fetchPriority="low"
                         decoding="async"
                         className={`absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out ${
                           isActive ? 'scale-100' : 'scale-105 group-hover:scale-100'

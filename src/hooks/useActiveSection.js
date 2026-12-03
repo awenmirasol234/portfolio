@@ -26,8 +26,17 @@ export function getSectionHeadingTop(el, forceRefresh = false) {
 
 export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 16) {
   const [activeSection, setActiveSection] = useState('');
+  const activeSectionRef = useRef('');
   const lockRef = useRef(null);
   const lockTimerRef = useRef(null);
+
+  const updateActiveSection = useCallback((nextSection) => {
+    if (activeSectionRef.current === nextSection) return;
+    activeSectionRef.current = nextSection;
+    startTransition(() => {
+      setActiveSection(nextSection);
+    });
+  }, []);
 
   const setProgrammaticTarget = useCallback((id, targetScrollY = null) => {
     lockRef.current = {
@@ -35,7 +44,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       targetScrollY,
       inFlight: true,
     };
-    setActiveSection(id);
+    updateActiveSection(id);
 
     if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
     lockTimerRef.current = setTimeout(() => {
@@ -43,7 +52,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         lockRef.current.inFlight = false;
       }
     }, 850);
-  }, []);
+  }, [updateActiveSection]);
 
   useEffect(() => {
     if (!sectionIds.length || typeof window === 'undefined') return;
@@ -86,9 +95,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       if (lock) {
         if (lock.targetScrollY !== null && Math.abs(scrollY - lock.targetScrollY) <= 4) {
           lock.inFlight = false;
-          startTransition(() => {
-            setActiveSection(lock.id);
-          });
+          updateActiveSection(lock.id);
           return;
         }
         if (lock.inFlight) {
@@ -100,9 +107,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
 
       // Activate trailing section (e.g. Contact / Footer) when scrolled to bottom of page
       if (cachedMaxScroll > 0 && scrollY >= cachedMaxScroll - 24 && lastSectionId) {
-        startTransition(() => {
-          setActiveSection(lastSectionId);
-        });
+        updateActiveSection(lastSectionId);
         return;
       }
 
@@ -125,9 +130,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         }
       }
 
-      startTransition(() => {
-        setActiveSection(current);
-      });
+      updateActiveSection(current);
     };
 
     let lastWindowWidth = window.innerWidth;
@@ -180,7 +183,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       window.removeEventListener('touchmove', clearLockOnManualInput);
       resizeObserver?.disconnect();
     };
-  }, [sectionIds, topOffset]);
+  }, [sectionIds, topOffset, updateActiveSection]);
 
   return { activeSection, setProgrammaticTarget };
 }

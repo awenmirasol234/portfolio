@@ -880,7 +880,7 @@ const CardSwap = forwardRef(
               schedule();
             }
           },
-          { rootMargin: '300px 0px' }
+          { rootMargin: '0px' }
         );
         intersectionObserver.observe(root);
       } else {
