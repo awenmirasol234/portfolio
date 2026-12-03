@@ -9,7 +9,7 @@ function HeroSection() {
   return (
     <section className="space-y-8">
       <AnimatedContent
-        trigger="mount"
+        trigger="scroll"
         distance={30}
         duration={0.9}
         stagger={0.12}
@@ -29,7 +29,7 @@ function HeroSection() {
       </AnimatedContent>
 
       <AnimatedContent
-        trigger="mount"
+        trigger="scroll"
         distance={25}
         duration={0.8}
         delay={0.35}

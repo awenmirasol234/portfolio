@@ -342,7 +342,7 @@ const ProfileCard = ({
             intersectionObserver = null;
           }
         },
-        { rootMargin: '100px 0px' }
+        { rootMargin: '0px' }
       );
       intersectionObserver.observe(root);
     } else if (!introDone) {

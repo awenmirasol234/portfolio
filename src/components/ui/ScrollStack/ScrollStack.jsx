@@ -91,7 +91,7 @@ const ScrollStack = ({
     let lastWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
     let lastMeasuredHeight = typeof window !== 'undefined' ? window.innerHeight : 0;
     let lastAppliedScroll = Number.NaN;
-    let isActive = true;
+    let isActive = typeof IntersectionObserver === 'undefined';
     const reduceMotion =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
@@ -247,7 +247,6 @@ const ScrollStack = ({
 
     let intersectionObserver = null;
     if (typeof IntersectionObserver !== 'undefined') {
-      root.setAttribute('data-stack-active', '');
       intersectionObserver = new IntersectionObserver(
         entries => {
           const nextActive = entries[entries.length - 1]?.isIntersecting ?? true;
@@ -261,7 +260,7 @@ const ScrollStack = ({
             root.removeAttribute('data-stack-active');
           }
         },
-        { rootMargin: '250px 0px' }
+        { rootMargin: '0px' }
       );
       intersectionObserver.observe(root);
     } else {

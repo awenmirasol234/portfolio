@@ -11,7 +11,7 @@ function Marquee({
   gap = 'gap-3 sm:gap-4',
 }) {
   const containerRef = useRef(null);
-  const [isInView, setIsInView] = useState(true);
+  const [isInView, setIsInView] = useState(() => typeof IntersectionObserver === 'undefined');
   const trackClass = direction === 'right' ? 'marquee-track-right' : 'marquee-track-left';
 
   useEffect(() => {

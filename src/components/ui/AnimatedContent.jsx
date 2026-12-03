@@ -117,11 +117,6 @@ const AnimatedContent = ({
         node.style.transform = fromTransform;
       });
 
-      // Compensate for downward pre-translation when observing the target itself so intersection is never delayed
-      const verticalPreOffset =
-        !horizontal && !reverse && stagger === 0 ? Math.max(0, distance) : 0;
-      const bottomMargin = Math.max(80, verticalPreOffset + 60);
-
       observer = new IntersectionObserver(
         (entries) => {
           const entry = entries[0];
@@ -134,7 +129,7 @@ const AnimatedContent = ({
         {
           root: scroller instanceof HTMLElement ? scroller : null,
           threshold: Math.max(0, Math.min(1, threshold)),
-          rootMargin: `0px 0px ${bottomMargin}px 0px`
+          rootMargin: '0px'
         }
       );
       observer.observe(el);
