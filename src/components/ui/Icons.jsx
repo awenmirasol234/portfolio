@@ -66,6 +66,23 @@ export function XIcon({ className = 'w-4 h-4' }) {
 }
 
 const SERVICE_ICONS = {
+  'shopping-bag': (
+    <>
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M5 8h14l1 13H4L5 8z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M9 8V6a3 3 0 016 0v2" />
+    </>
+  ),
+  package: (
+    <>
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+    </>
+  ),
+  'bar-chart': (
+    <>
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+    </>
+  ),
   database: (
     <>
       <ellipse cx="12" cy="5" rx="9" ry="3" strokeWidth="1.8" />
@@ -190,5 +207,4 @@ export function ChevronDownIcon({ className = 'w-4 h-4' }) {
     </svg>
   );
 }
-
 

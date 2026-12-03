@@ -298,6 +298,67 @@ export const projects = [
     },
     year: 2026,
   },
+  {
+    id: 7,
+    slug: 'store-management-system',
+    status: 'completed',
+    featured: false,
+    title: 'Store Management System',
+    description:
+      'A point-of-sale and inventory management system for Philippine retail stores, with product catalog management, stock tracking, customer credit, cashier shifts, reports, and receipt support.',
+    highlights: [
+      'Manage products, selling options, stock movements, suppliers, and barcodes',
+      'Process sales with discounts, returns, custom amounts, and receipt numbering',
+      'Support owner and cashier roles with PIN authentication and shift management',
+      'Generate sales reports and export inventory data to CSV or Excel',
+    ],
+    serviceHighlights: [
+      {
+        icon: 'shopping-bag',
+        title: 'Point of Sale',
+        description: 'Fast checkout with cart, discounts, returns, and receipts',
+      },
+      {
+        icon: 'package',
+        title: 'Inventory Control',
+        description: 'Track products, stock movements, images, and selling options',
+      },
+      {
+        icon: 'users',
+        title: 'Store Operations',
+        description: 'Manage staff, shifts, customer credit, and cash drawers',
+      },
+      {
+        icon: 'bar-chart',
+        title: 'Reports & Export',
+        description: 'View business metrics and export CSV or Excel files',
+      },
+    ],
+    role: 'Full-Stack Developer',
+    type: 'web',
+    technologies: [
+      'React',
+      'JavaScript',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'SQLite',
+      'Vitest',
+      'Docker',
+    ],
+    thumbnail: '/images/projects/store_management_system_1.webp',
+    images: [
+      '/images/projects/store_management_system_1.webp',
+      '/images/projects/store_management_system_2.webp',
+      '/images/projects/store_management_system_3.webp',
+    ],
+    links: {
+      github: 'https://github.com/awenmirasol234/store-management-system',
+      demo: null,
+    },
+    year: 2026,
+  },
 ];
 
 export function getProjectImages(project) {
