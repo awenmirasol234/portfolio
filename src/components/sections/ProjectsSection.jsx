@@ -72,7 +72,7 @@ function ProjectsSection() {
                           <div className="flex items-center space-x-2 text-xs font-mono">
                             {project.featured ? (
                               <>
-                                <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 rounded border border-neutral-300 dark:border-neutral-700">
+                                <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-featured-light dark:bg-featured-dark text-featured-text-light dark:text-featured-text-dark rounded border border-featured-border-light dark:border-featured-border-dark">
                                   Featured
                                 </span>
                                 <span className="text-neutral-400 select-none">•</span>

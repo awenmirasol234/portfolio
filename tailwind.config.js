@@ -27,10 +27,17 @@ export default {
           card: '#141416',
           border: '#232326',
           subtle: '#1A1A1D',
-        }
+        },
+        featured: {
+          light: '#F1E8D7',
+          dark: '#332A1B',
+          'border-light': '#D6BE91',
+          'border-dark': '#6F5A34',
+          'text-light': '#6B4B1F',
+          'text-dark': '#E4CC9C',
+        },
       }
     },
   },
   plugins: [],
 }
-

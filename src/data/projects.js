@@ -120,7 +120,7 @@ export const projects = [
     slug: 'feetracker',
     status: 'completed',
     featured: true,
-    title: 'FeeTracker',
+    title: 'Organizational Fee Tracker',
     description:
       'A mobile fee collection system for schools and organizations. A .NET MAUI client connects to a Django/MySQL backend with JWT-protected accounts so members can review balances, payment history, and digital receipts while staff maintain collection records.',
     highlights: [
