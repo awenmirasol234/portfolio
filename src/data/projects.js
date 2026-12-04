@@ -29,7 +29,7 @@ export const projects = [
     featured: false,
     title: 'Cryptocurrency Forecasting and Prediction',
     description:
-      'A multi-asset cryptocurrency dashboard for comparing price series and experimenting with historical forecasting. Python prepares the data with pandas and applies ARIMA and scikit-learn models before presenting parallel charts for multiple currencies.',
+      'A dashboard for comparing the prices of different cryptocurrencies and viewing possible future price changes. It puts market history and forecast charts in one place so users can review the information more easily.',
     highlights: [
       'Collects and prepares market series for multiple currencies in one monitoring view',
       'Uses historical data preparation with pandas and forecasting models including ARIMA',
@@ -76,7 +76,7 @@ export const projects = [
     featured: false,
     title: 'Organizational Fee Tracker',
     description:
-      'A mobile fee collection system for schools and organizations. A .NET MAUI client connects to a Django/MySQL backend with JWT-protected accounts so members can review balances, payment history, and digital receipts while staff maintain collection records.',
+      'A mobile app for schools and organizations to track member fees, payments, balances, and receipts. It replaces paper records and spreadsheets, so staff can find payment details and members can see what they owe.',
     highlights: [
       'Replaces paper receipts and spreadsheet reconciliation with persisted payment records',
       'Provides account creation, OTP verification, login, password reset, and payment history flows',
@@ -122,7 +122,7 @@ export const projects = [
     featured: false,
     title: 'IoT Climate Monitoring System',
     description:
-      'A browser dashboard for monitoring temperature and humidity from ESP32 sensors. Firebase carries the telemetry to a JavaScript interface that shows current readings, comfort and status indicators, connection state, and historical trends.',
+      'A dashboard for checking temperature and humidity from connected sensors. It shows live readings, warnings, connection status, and past changes, so teams can notice problems sooner.',
     highlights: [
       'Connects ESP32 sensor readings to Firebase for telemetry storage and delivery',
       'Displays temperature, humidity, heat index, comfort, and connection state in one dashboard',
@@ -169,7 +169,7 @@ export const projects = [
     capstone: true,
     title: 'E.M.P.O.W.E.R',
     description:
-      'An offline-first bookkeeping app for DSWD-SLP and other micro-entrepreneur field work. Built with Flutter, Riverpod, SQLite, and PDF reporting, it records sales, expenses, inventory, payables, and balance summaries without relying on a live connection.',
+      'A bookkeeping app for small business owners who work in the field. It records sales, costs, stock, debts, and totals without internet, and creates reports instead of paper ledgers.',
     highlights: [
       'Replaces paper ledgers with structured sales, expense, inventory, and payable records',
       'Uses SQLite local persistence so field users can continue recording transactions in low-connectivity areas',
@@ -215,7 +215,7 @@ export const projects = [
     featured: false,
     title: 'Volleyball Scoreboard',
     description:
-      'A local-network volleyball scoring system with a scorekeeper console and spectator display. The operator updates match state from the web interface while a Fastify/Node service broadcasts changes to connected screens and stores match data in SQLite.',
+      'A volleyball scoring system for local events. One person updates the score, and spectators see the changes on another screen right away, even without internet.',
     highlights: [
       'Uses React and TypeScript for a focused operator interface designed for live match operation',
       'Uses WebSockets to synchronize score and set state between the operator console and spectator display',
@@ -265,7 +265,7 @@ export const projects = [
     featured: true,
     title: 'Store Management System',
     description:
-      'A local-first point-of-sale and inventory system for Philippine retail stores. It combines product and selling-option management, stock movements, checkout, customer credit, cashier operations, reports, and receipt support in a Docker-deployed web application.',
+      'A store system for managing sales, stock, customer credit, cashiers, receipts, and reports. It keeps daily records in one place and continues working when the internet is unreliable.',
     highlights: [
       'Separates domain rules, application use cases, SQLite adapters, and HTTP/UI layers behind explicit module boundaries',
       'Stores Philippine-peso values and inventory quantities as scaled integers, with immutable sale snapshots for historical accuracy',
