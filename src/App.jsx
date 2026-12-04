@@ -21,9 +21,9 @@ export default function App() {
           <HeroSection />
           <ProjectsSection />
           <AboutSection />
-          <BusinessBenefitsSection />
           <ExperienceSection />
           <SkillsSection />
+          <BusinessBenefitsSection />
           <CertificationsSection />
           <EducationFaqSection />
         </main>
