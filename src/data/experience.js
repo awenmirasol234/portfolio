@@ -8,7 +8,7 @@ export const experience = [
     locationType: 'remote',
     startDate: '2025-01',
     endDate: null,
-    current: true,
+    current: false,
     responsibilities: [
       'Built and deployed a custom retail POS and inventory app that eliminated manual tallying and stock mismatches.',
       'Integrated barcode scanners and thermal receipt printers for fast, error-free checkout.',
