@@ -1,32 +1,32 @@
 export const businessBenefits = [
   {
-    title: 'Lower Technical Debt',
-    description: 'Changes are easier to maintain without causing unexpected problems elsewhere.',
+    title: 'Fewer Costly Fixes',
+    description: 'Well-organized systems make changes safer and reduce time spent fixing old problems.',
     icon: 'layers',
   },
   {
-    title: 'Safer Feature Expansion',
-    description: 'New features can be added without disrupting existing business operations.',
+    title: 'Improve Without Disruption',
+    description: 'New tools and features can be added while daily business operations keep running.',
     icon: 'shield',
   },
   {
-    title: 'Faster Release Cycles',
-    description: 'Development can progress efficiently, allowing improvements to reach users sooner.',
+    title: 'Useful Updates, Sooner',
+    description: 'Efficient development helps turn ideas into improvements customers can use faster.',
     icon: 'zap',
   },
   {
-    title: 'Easier Team Handoff',
-    description: 'Other developers can understand, maintain, and continue working on the system.',
+    title: 'Keep Projects Moving',
+    description: 'Clear systems make it easier for another developer to understand and continue the work.',
     icon: 'users',
   },
   {
-    title: 'Scales Beyond Launch',
-    description: 'The system can accommodate growing business needs and increasing workloads.',
+    title: 'Ready for Growth',
+    description: 'A strong foundation supports more customers, work, and demand as the business expands.',
     icon: 'trending',
   },
   {
-    title: 'Production-Grade Stability',
-    description: 'Problems are contained to reduce their impact on other parts of the system.',
+    title: 'Problems Stay Contained',
+    description: 'Issues are easier to fix before they spread and affect other parts of the business.',
     icon: 'activity',
   },
 ];
