@@ -308,7 +308,7 @@ export const projects = [
     id: 7,
     slug: 'store-management-system',
     status: 'completed',
-    featured: false,
+    featured: true,
     title: 'Store Management System',
     description:
       'A local-first point-of-sale and inventory system for Philippine retail stores. It combines product and selling-option management, stock movements, checkout, customer credit, cashier operations, reports, and receipt support in a Docker-deployed web application.',
