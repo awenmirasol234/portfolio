@@ -166,6 +166,7 @@ export const projects = [
     slug: 'empower',
     status: 'completed',
     featured: true,
+    capstone: true,
     title: 'E.M.P.O.W.E.R',
     description:
       'An offline-first bookkeeping app for DSWD-SLP and other micro-entrepreneur field work. Built with Flutter, Riverpod, SQLite, and PDF reporting, it records sales, expenses, inventory, payables, and balance summaries without relying on a live connection.',

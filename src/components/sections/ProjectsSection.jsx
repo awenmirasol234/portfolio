@@ -78,6 +78,14 @@ function ProjectsSection() {
                                 <span className="text-neutral-400 select-none">•</span>
                               </>
                             ) : null}
+                            {project.capstone ? (
+                              <>
+                                <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 rounded border border-paper-border dark:border-carbon-border">
+                                  Capstone
+                                </span>
+                                <span className="text-neutral-400 select-none">•</span>
+                              </>
+                            ) : null}
                             <span className="text-neutral-600 dark:text-neutral-400 uppercase">{project.type}</span>
                             <span className="text-neutral-400 select-none">•</span>
                             <span className="text-neutral-600 dark:text-neutral-400">{project.year}</span>

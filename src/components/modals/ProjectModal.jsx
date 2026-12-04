@@ -26,6 +26,14 @@ function ProjectModal({ project, onClose }) {
       <div className="p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
           <div className="flex items-center space-x-2 text-xs font-mono text-neutral-500">
+            {project.capstone ? (
+              <>
+                <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 rounded border border-paper-border dark:border-carbon-border">
+                  Capstone
+                </span>
+                <span>•</span>
+              </>
+            ) : null}
             <span className="uppercase">{project.type}</span>
             <span>•</span>
             <span>{project.year}</span>
