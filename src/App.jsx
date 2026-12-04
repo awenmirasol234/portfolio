@@ -5,6 +5,7 @@ import ProjectsSection from '@/components/sections/ProjectsSection';
 import AboutSection from '@/components/sections/AboutSection';
 import ExperienceSection from '@/components/sections/ExperienceSection';
 import SkillsSection from '@/components/sections/SkillsSection';
+import BusinessBenefitsSection from '@/components/sections/BusinessBenefitsSection';
 import CertificationsSection from '@/components/sections/CertificationsSection';
 import EducationFaqSection from '@/components/sections/EducationFaqSection';
 
@@ -20,6 +21,7 @@ export default function App() {
           <HeroSection />
           <ProjectsSection />
           <AboutSection />
+          <BusinessBenefitsSection />
           <ExperienceSection />
           <SkillsSection />
           <CertificationsSection />
