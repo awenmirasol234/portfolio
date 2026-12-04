@@ -7,7 +7,7 @@ import { ServiceIcon } from '@/components/ui/Icons';
 function BusinessBenefitsSection() {
   return (
     <section className="space-y-8">
-      <SectionHeader eyebrow="Business Value" title="What This Means for Your Business" />
+      <SectionHeader eyebrow="Business Value" title="The Value Behind the Build" />
 
       <AnimatedContent
         trigger="scroll"
