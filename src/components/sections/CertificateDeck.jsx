@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback, useMemo, Suspense, lazy } from 'react';
+import React, { useState, useRef, useCallback, useMemo, useEffect, Suspense, lazy } from 'react';
 import CardSwap, { Card } from '@/components/ui/CardSwap';
 import { CertificateIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
 import { certifications } from '@/data/certifications';
@@ -13,6 +13,12 @@ function CertificateDeck() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedCert, setSelectedCert] = useState(null);
   const cardSwapRef = useRef(null);
+
+  useEffect(() => {
+    certifications.forEach((cert) => {
+      preloadImage(cert.thumbnail);
+    });
+  }, []);
 
   const certCards = useMemo(
     () =>
@@ -39,9 +45,7 @@ function CertificateDeck() {
                 alt={cert.title}
                 className="w-full h-full object-cover"
                 draggable={false}
-                loading="lazy"
                 decoding="async"
-                fetchPriority="low"
               />
             </div>
 
