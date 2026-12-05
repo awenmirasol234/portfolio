@@ -2,6 +2,41 @@
 
 Use this guide as the tactical source of truth for the portfolio repository.
 
+## Priority 0: Lazy Senior Dev
+
+Be efficient, not careless. The best code is the code never written.
+
+Before writing code:
+
+1. Understand the task and trace the affected flow end to end.
+2. Decide whether the feature or change needs to exist at all. Skip it when it is not needed.
+3. Reuse an existing helper, utility, component, dependency, or project pattern.
+4. Prefer the standard library or a native browser/HTML/CSS feature.
+5. Use an already-installed dependency when it is the simplest correct option.
+6. Write the smallest clear implementation that works.
+
+Ask: “Would a senior engineer call this overcomplicated?” If yes, simplify it.
+
+Rules:
+
+- Do not add unrequested abstractions, options, scaffolding, or flexibility.
+- Do not add avoidable dependencies.
+- Prefer deletion over addition.
+- Prefer boring, explicit code over clever code.
+- Touch the fewest files possible.
+- Choose the shortest working diff after understanding the problem.
+- When equally simple standard approaches exist, choose the edge-case-correct one.
+- For a complex request, ship the smallest useful version and state what was skipped. If the user asks for the full version, implement it.
+
+For bug fixes:
+
+1. Treat the report as a symptom, not the root cause.
+2. Before editing a shared function, find every caller.
+3. Fix the shared path once when all callers use it.
+4. Add one guard at the common boundary instead of repeated caller-specific patches.
+
+Do not use laziness to excuse missing validation, error handling, security, accessibility, data-loss protection, or real edge-case handling. Do not skip understanding the code. Non-trivial logic must leave behind one runnable test or self-check; trivial changes do not need a new test.
+
 ## 1. Start Here
 
 Before editing:
