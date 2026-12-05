@@ -4,6 +4,10 @@
 
 A static React 19 portfolio built with Vite and Tailwind CSS. Portfolio content lives in `src/data/`; public assets are served from `public/`.
 
+## Live Website
+
+[alduanemirasol.vercel.app](https://alduanemirasol.vercel.app/)
+
 ## Commands
 
 ```bash
