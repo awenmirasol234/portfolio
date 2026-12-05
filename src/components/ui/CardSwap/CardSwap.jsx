@@ -919,7 +919,7 @@ const CardSwap = forwardRef(
 
     useIsomorphicLayoutEffect(() => {
       apiRef.current?.refresh();
-    });
+    }, [cards]);
 
     const onKeyDown = event => {
       if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {

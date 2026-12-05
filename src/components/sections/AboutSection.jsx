@@ -167,7 +167,7 @@ function AboutSection() {
                       <img
                         src={photo.src}
                         alt={photo.alt}
-                        loading="eager"
+                        loading="lazy"
                         fetchPriority="low"
                         decoding="async"
                         className={`absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out ${

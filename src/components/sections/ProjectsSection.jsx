@@ -45,7 +45,9 @@ function ProjectsSection() {
             {projects.map((project, index) => {
               const highlights = project.serviceHighlights || defaultServiceHighlights;
               let imagePriority = 'low';
+              let imageLoading = 'lazy';
               if (index === 0) imagePriority = 'high';
+              if (index === 0) imageLoading = 'eager';
 
               return (
                 <ScrollStackItem
@@ -106,7 +108,7 @@ function ProjectsSection() {
                           src={project.thumbnail}
                           alt={project.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu"
-                          loading="eager"
+                          loading={imageLoading}
                           fetchPriority={imagePriority}
                           decoding="async"
                         />

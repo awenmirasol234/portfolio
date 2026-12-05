@@ -69,7 +69,19 @@ const ScrollStack = ({
       onStackComplete
     };
     scheduleRef.current?.();
-  });
+  }, [
+    itemDistance,
+    itemStackDistance,
+    stackPosition,
+    itemScale,
+    resolvedBaseScale,
+    dimAmount,
+    blurAmount,
+    tiltAmount,
+    rotationAmount,
+    holdDistance,
+    onStackComplete
+  ]);
 
   useLayoutEffect(() => {
     const root = rootRef.current;

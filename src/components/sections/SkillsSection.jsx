@@ -78,7 +78,7 @@ const MarqueeBadge = React.memo(function MarqueeBadge({ item, ready }) {
           width="20"
           height="20"
           className="w-5 h-5 object-contain transition-transform duration-200 group-hover/badge:scale-110"
-          loading="eager"
+          loading="lazy"
           fetchPriority="low"
           decoding="async"
         />}

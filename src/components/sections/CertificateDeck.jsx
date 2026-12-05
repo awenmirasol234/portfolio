@@ -39,7 +39,7 @@ function CertificateDeck() {
                 alt={cert.title}
                 className="w-full h-full object-cover"
                 draggable={false}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 fetchPriority="low"
               />

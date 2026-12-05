@@ -30,7 +30,7 @@ const EducationCard = memo(function EducationCard({ edu, isDark }) {
             width="56"
             height="56"
             className="w-14 h-14 flex-shrink-0 object-contain mt-0.5"
-            loading="eager"
+            loading="lazy"
             decoding="async"
             fetchPriority="low"
           />
