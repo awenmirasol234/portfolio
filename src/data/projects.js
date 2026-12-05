@@ -66,7 +66,10 @@ export const projects = [
       '/images/projects/cryptocompare-thumbnail.webp',
       '/images/projects/cryptocompare-thumbnail-2.webp'
     ],
-    links: { github: null, demo: null },
+    links: {
+      github: 'https://github.com/awenmirasol234/cryptocurrency-forecasting-and-prediction.git',
+      demo: null,
+    },
     year: 2024,
   },
   {
@@ -260,7 +263,7 @@ export const projects = [
       '/images/projects/volleyboard-thumbnail-2.webp'
     ],
     links: {
-      github: null,
+      github: 'https://github.com/awenmirasol234/volleyboard-scoreboard.git',
       demo: null,
     },
     year: 2026,
