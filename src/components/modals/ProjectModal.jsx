@@ -109,7 +109,13 @@ function ProjectModal({ project, onClose }) {
               </a>
             ) : null}
           </div>
-        ) : null}
+        ) : (
+          <div className="pt-6 border-t border-paper-border dark:border-carbon-border">
+            <p className="text-sm text-neutral-600 dark:text-neutral-400">
+              Source code is not publicly available for this project.
+            </p>
+          </div>
+        )}
       </div>
     </Modal>
   );
