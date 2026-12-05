@@ -204,6 +204,13 @@ export const projects = [
     thumbnail: '/images/projects/empower-thumbnail.webp',
     images: [
       '/images/projects/empower-thumbnail.webp',
+      '/images/projects/empower-thumbnail-1.webp',
+      '/images/projects/empower-thumbnail-2.webp',
+      '/images/projects/empower-thumbnail-3.webp',
+      '/images/projects/empower-thumbnail-4.webp',
+      '/images/projects/empower-thumbnail-5.webp',
+      '/images/projects/empower-thumbnail-6.webp',
+      '/images/projects/empower-thumbnail-7.webp',
     ],
     links: { github: null, demo: null },
     year: 2024,
