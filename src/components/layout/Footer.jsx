@@ -1,38 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
 
 const CURRENT_YEAR = new Date().getFullYear();
-const COPY_FEEDBACK_MS = 2000;
 const FORM_ENDPOINT = 'https://formspree.io/f/mvzbpqkk';
 
 function Footer() {
-  const [copied, setCopied] = useState(false);
-  const copyTimerRef = useRef(null);
   const bookingUrl = bio.cta.bookingUrl?.trim();
   const ctaHref =
     bookingUrl || `mailto:${bio.email}?subject=${encodeURIComponent(bio.cta.emailSubject)}`;
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-    };
-  }, []);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard?.writeText(bio.email);
-      setCopied(true);
-      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = window.setTimeout(() => {
-        setCopied(false);
-        copyTimerRef.current = null;
-      }, COPY_FEEDBACK_MS);
-    } catch {
-      // Clipboard unavailable (e.g. non-secure context); mailto link remains available
-    }
-  };
 
   return (
     <footer
@@ -65,22 +42,6 @@ function Footer() {
                 >
                   <span>{bio.cta.buttonLabel}</span>
                 </a>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <a
-                    href={`mailto:${bio.email}`}
-                    className="text-xs sm:text-sm font-mono text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-700 transition-colors break-all sm:break-normal"
-                  >
-                    {bio.email}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-live="polite"
-                    className="px-2.5 py-1 rounded border border-paper-border dark:border-carbon-border text-xs font-mono text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 transition-colors"
-                  >
-                    {copied ? 'Copied' : 'Copy'}
-                  </button>
-                </div>
               </div>
             </div>
 
