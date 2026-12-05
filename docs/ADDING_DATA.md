@@ -1,6 +1,6 @@
 # Guide: Adding Data to Your Portfolio in the Future
 
-This guide provides the complete, authoritative blueprint for maintaining and expanding your portfolio data. All portfolio content is centralized in **`src/data/`** and decoupled from UI components, making updates quick, type-safe, and risk-free.
+This guide provides the complete, authoritative blueprint for maintaining and expanding your portfolio data. All portfolio content is centralized in **`src/data/`** and decoupled from UI components.
 
 ---
 
@@ -10,6 +10,7 @@ This guide provides the complete, authoritative blueprint for maintaining and ex
 src/
 ├── data/
 │   ├── bio.js             # Personal details, hero tagline, contact socials, resume URL
+│   ├── businessBenefits.js # Business outcome and service benefit copy
 │   ├── projects.js        # Featured & standard projects for ScrollStack & modals
 │   ├── experience.js      # Career timeline & work history
 │   ├── skills.js          # Categorized skills & icon paths
@@ -45,6 +46,7 @@ Asset Path: `public/images/projects/<slug>-thumbnail.webp`
   slug: 'my-new-app', // URL-friendly lowercase string
   status: 'completed', // 'completed' | 'in-development' | 'archived'
   featured: true, // true displays the "Featured" badge on the ScrollStack card
+  capstone: true, // optional capstone badge
   title: 'My New App',
   description: '1-2 concise sentences highlighting the problem solved and core capabilities.',
   highlights: [
@@ -56,8 +58,11 @@ Asset Path: `public/images/projects/<slug>-thumbnail.webp`
   type: 'mobile', // 'mobile' | 'web' | 'iot' | 'ml' | 'devops'
   technologies: ['Flutter', 'Dart', 'Firebase', 'SQLite'], // Names matching skills if possible
   thumbnail: '/images/projects/my-new-app-thumbnail.webp',
-  images: [
+  images: [ // optional images for the project modal carousel
     '/images/projects/my-new-app-thumbnail.webp', // Multi-image carousel in project modal
+  ],
+  serviceHighlights: [ // optional summary items shown on the project card
+    { icon: 'layers', title: 'Custom Build', description: 'Clean & reliable' },
   ],
   links: {
     github: 'https://github.com/awenmirasol234/my-new-app', // or null if private
@@ -128,7 +133,7 @@ Preview Asset: `public/images/certificates/previews/<cert-name>.webp`
 1. Save the full-resolution certificate image (e.g. `1600x1200` WebP) into `public/images/certificates/`.
 2. Run `npm run certs:sync` to generate the 0.5x preview in `public/images/certificates/previews/`.
 3. Add the object to `src/data/certifications.js`.
-4. The grid automatically renders the preview, and clicking it triggers the smooth lightbox modal with the high-resolution image.
+4. The certificate deck automatically renders the preview, and clicking it triggers the lightbox modal with the high-resolution image.
 
 ---
 
@@ -140,7 +145,7 @@ Icon Path: `public/icons/<tech-name>.svg`
 ### Data Schema
 ```javascript
 {
-  category: 'Languages', // Or 'Frameworks', 'Data & APIs', 'DevOps', 'Tools', or a new category!
+  category: 'Languages', // Or 'Frameworks', 'Data & APIs', 'DevOps', 'AI & Models', or 'Tools'
   items: [
     { name: 'Go', icon: '/icons/go.svg' },
     // existing items...
@@ -152,7 +157,7 @@ Icon Path: `public/icons/<tech-name>.svg`
 1. Download a clean monochrome/brand SVG icon (from [Simple Icons](https://simpleicons.org) or official docs).
 2. Place it into `public/icons/<tech-name>.svg`.
 3. Add the `{ name, icon }` object to the matching category array in `src/data/skills.js`.
-4. **New Category**: `SkillsSection` dynamically derives filter pills and distributes all skills across 3 infinite marquee tracks from `src/data/skills.js` (currently `Languages`, `Frameworks`, `Data & APIs`, `DevOps`, `AI & Models`, and `Tools`). Adding a new category object in `src/data/skills.js` requires no JSX changes.
+4. **New Category**: `SkillsSection` dynamically derives the category label and distributes all skills across three infinite marquee tracks from `src/data/skills.js` (currently `Languages`, `Frameworks`, `Data & APIs`, `DevOps`, `AI & Models`, and `Tools`). Adding a new category object in `src/data/skills.js` requires no JSX changes.
 
 ---
 
@@ -221,7 +226,7 @@ Files: `public/resume.pdf` & `public/images/avatar/avatar.webp`
       linkedin: 'https://www.linkedin.com/in/al-duane-mirasol-868a7731b',
       x: 'https://x.com/AlDuane86906',
     },
-    cta: { /* eyebrow, headline, tagline, quote, description, buttonLabel, emailSubject */ },
+    cta: { /* eyebrow, headline, description, buttonLabel, bookingUrl, emailSubject */ },
     collaboration: { /* eyebrow, headline, photos, pillars */ },
   };
   ```

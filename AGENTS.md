@@ -15,14 +15,14 @@ npm run dev
 # Run production build (compiles into dist/)
 npm run build
 
-# Preview production build locally with edge cache headers (http://localhost:4173)
+# Preview the production build locally (http://localhost:4173)
 npm run preview
 
 # Automatically sync 0.5x WebP thumbnail previews for new or updated certificates
 # (Runs headless Chrome/Edge CDP canvas downscaling script in scripts/sync-cert-previews.js)
 npm run certs:sync
 
-# Run the node test for certificate preview rules
+# Run the Node test suite for certificate previews and ScrollStack math
 npm test
 ```
 
@@ -46,7 +46,7 @@ The codebase strictly follows a **modular single-root React 19 architecture** wi
 portfolio/
 ├── AGENTS.md                   # This instructions file
 ├── vercel.json                 # Vercel Edge caching rules (stale-while-revalidate for assets)
-├── vite.config.js              # Vite 6 config, PHT deployment timestamp, chunk splitting
+├── vite.config.js              # Vite 6 config, @ alias, and chunk splitting
 ├── public/                     # Static assets served from root URL (/)
 │   ├── _headers                # Static hosting headers (Cloudflare Pages / Netlify)
 │   ├── sw.js                   # Service Worker for image & asset cache storage
@@ -62,11 +62,12 @@ portfolio/
 │           └── previews/       # Auto-generated 0.5x downscaled thumbnails (*.webp)
 ├── src/
 │   ├── main.jsx                # Single React root, ThemeProvider, Service Worker registration
-│   ├── App.jsx                 # Top-level page layout, section hierarchy, and splash curtain
+│   ├── App.jsx                 # Top-level page layout and section hierarchy
 │   ├── context/
 │   │   └── ThemeContext.jsx    # Reactive theme context ('dark' | 'light') with storage fallback
 │   ├── data/                   # PURE ES MODULES — Single source of truth for all content
 │   │   ├── bio.js              # Profile, hero copy, socials, resume URL, meeting photos
+│   │   ├── businessBenefits.js # Business outcome and service benefit copy
 │   │   ├── projects.js         # Showcase project items, slugs, tags, highlights, metrics
 │   │   ├── certifications.js   # Credentials, preview paths, fullImage paths, issuer data
 │   │   ├── experience.js       # Chronological career timeline and responsibilities
@@ -76,12 +77,17 @@ portfolio/
 │   │   └── navigation.js       # Pill header anchor links and section IDs
 │   ├── hooks/
 │   │   ├── useActiveSection.js # ScrollSpy tracking active section based on reading offset
+│   │   ├── useNearViewport.js  # Starts heavier sections shortly before they enter view
 │   │   └── useScrollLock.js    # Reference-counted body scroll lock for overlays/modals
 │   ├── lib/
 │   │   └── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
 │   ├── components/
 │   │   ├── layout/             # Shell components (Navbar, Footer)
-│   │   ├── sections/           # Semantic page flow content sections (1:1 with navigation anchors)
+│   │   ├── sections/           # Semantic page-flow sections
+│   │   │   ├── BusinessBenefitsSection.jsx
+│   │   │   ├── CertificateDeck.jsx
+│   │   │   ├── EducationPanel.jsx
+│   │   │   ├── FaqPanel.jsx
 │   │   │   ├── HeroSection.jsx
 │   │   │   ├── ProjectsSection.jsx
 │   │   │   ├── AboutSection.jsx
@@ -93,7 +99,7 @@ portfolio/
 │   │   │   ├── ProjectModal.jsx # Modal dialog for project deep dives
 │   │   │   └── CertModal.jsx    # Lightbox modal for high-res certificates
 │   │   └── ui/                 # Reusable UI primitives
-│   │       ├── AnimatedContent.jsx  # GSAP scroll/mount stagger wrapper
+│   │       ├── AnimatedContent.jsx  # Web Animations API scroll/mount stagger wrapper
 │   │       ├── Icons.jsx            # Monochromatic SVG utility icons
 │   │       ├── ImageCarousel.jsx    # Accessible touch & keyboard image carousel
 │   │       ├── Modal.jsx            # Portal-based dialog container
@@ -135,7 +141,7 @@ When editing or extending code in this repository, **strictly adhere to these pr
   - **ALWAYS** specify `decoding="async"` on `<img>` tags to keep raster decompression off the main thread.
   - **DO NOT** use `loading="lazy"` on display images (project thumbnails, certificate previews, avatars, modal previews, logos/badges). Keep them `loading="eager"` so they render instantly with zero scroll/modal pop-in.
 - **Service Worker**: Static assets (`/images/`, `/icons/`, `/logos/`, `favicon.svg`) are intercepted by [`public/sw.js`](public/sw.js) using a Cache-First strategy cached under `portfolio-images-v3`.
-- **Preloading**: When introducing modals with high-res media (e.g. `CertModal`), call `preloadImage(cert.fullImage)` on card hover/focus via [`src/lib/imageCache.js`](src/lib/imageCache.js) to guarantee 0ms pop-in.
+- **Preloading**: When introducing modals with high-res media (e.g. `CertModal`), call `preloadImage(cert.fullImage)` on card hover/focus via [`src/lib/imageCache.js`](src/lib/imageCache.js) to reduce loading delay.
 
 ### Rule 4: Monochromatic Editorial Design System
 - The UI follows a **Modern Editorial Monochromatic (Paper & Carbon)** design aesthetic:
@@ -150,9 +156,9 @@ When editing or extending code in this repository, **strictly adhere to these pr
 
 ### Rule 5: Motion & Animation Performance
 - Animate **composite-only properties** (`transform`, `opacity`).
-- **DO NOT** use `transition-all` on interactive cards or cards undergoing GSAP scroll transforms.
-- **DO NOT** attach unthrottled `scroll` or `resize` event listeners. Use discrete `matchMedia` queries or GSAP `ScrollTrigger`.
-- Always respect `prefers-reduced-motion` in animations and canvas shaders.
+- **DO NOT** use `transition-all` on interactive cards or cards undergoing scroll transforms.
+- **DO NOT** attach unthrottled `scroll` or `resize` event listeners. Use `IntersectionObserver`, discrete media queries, or the existing animation utilities.
+- Always respect `prefers-reduced-motion` in animations and CSS effects.
 
 ### Rule 6: Code Commenting Standards
 - Prefer explaining **why** rather than what the code does. Self-explanatory JSX and hooks do not need comments.
@@ -177,7 +183,7 @@ When editing or extending code in this repository, **strictly adhere to these pr
      id: 7, // Increment numeric ID
      slug: 'my-new-app',
      status: 'completed', // 'completed' | 'in-development' | 'archived'
-     featured: true, // true = prominent card in ScrollStack; false = secondary
+     featured: true, // true displays the Featured badge
      title: 'My New App',
      description: '1-2 concise sentences on problem solved and core capabilities.',
      highlights: [
