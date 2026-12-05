@@ -1,77 +1,59 @@
-# AGENTS.md — Portfolio Repository Guide
+# Agent Instructions
 
-This file describes the current Al Duane Mirasol portfolio repository. Keep it aligned with the implementation.
+Use this guide as the tactical source of truth for the portfolio repository.
 
-## Commands
+## 1. Start Here
 
-Use the scripts in `package.json`:
+Before editing:
+
+1. Read the affected source files, callers, tests, data files, exports, and configuration.
+2. Check `git status --short`.
+3. Identify the smallest complete change.
+4. Preserve unrelated user changes.
+5. Ask for clarification when behavior or scope is ambiguous.
+
+Do not modify files outside the requested scope. Do not reset, discard, or overwrite work you did not create.
+
+## 2. Commands
+
+Run the existing scripts from `package.json`:
 
 ```bash
-npm run dev        # Vite development server at http://localhost:5173
+npm run dev        # Vite server at http://localhost:5173
 npm run build      # Production build in dist/
-npm run preview    # Preview the production build at http://localhost:4173
+npm run preview    # Production preview at http://localhost:4173
 npm test           # Node tests
 npm run certs:sync # Generate certificate previews
 ```
 
-`npm test` runs:
+Run `npm test` for logic changes and `npm run build` for source, styling, asset, or configuration changes.
+
+The test command runs:
 
 - `scripts/cert-preview-policy.test.js`
 - `scripts/scroll-stack-math.test.js`
 
-The certificate sync script uses an installed Chrome or Edge browser through CDP. It uses Node built-ins and local modules rather than an image-processing npm package.
+The certificate sync script uses an installed Chrome or Edge browser through CDP. It uses Node built-ins and local modules; do not add an image-processing dependency for it.
 
-## Current Architecture
+## 3. Architecture Boundaries
 
-This is a single-page React 19 application built with Vite 6 and Tailwind CSS. It is a static frontend with no backend, API client, router, or server-side application.
+This is a static, single-page React 19 application built with Vite 6 and Tailwind CSS.
 
-```text
-portfolio/
-├── AGENTS.md
-├── README.md
-├── docs/
-│   └── ADDING_DATA.md
-├── index.html
-├── package.json
-├── package-lock.json
-├── postcss.config.js
-├── tailwind.config.js
-├── vercel.json
-├── vite.config.js
-├── public/
-│   ├── _headers
-│   ├── favicon.svg
-│   ├── resume.pdf
-│   ├── sw.js
-│   ├── icons/
-│   ├── logos/
-│   └── images/
-│       ├── avatar/
-│       ├── engagements/
-│       ├── projects/
-│       └── certificates/
-│           └── previews/
-├── scripts/
-│   ├── cert-preview-policy.js
-│   ├── cert-preview-policy.test.js
-│   ├── scroll-stack-math.test.js
-│   └── sync-cert-previews.js
-└── src/
-    ├── App.jsx
-    ├── main.jsx
-    ├── context/
-    ├── data/
-    ├── hooks/
-    ├── lib/
-    ├── components/
-    │   ├── layout/
-    │   ├── modals/
-    │   ├── sections/
-    │   └── ui/
-    └── styles/
-```
+- `src/main.jsx`: React root, `StrictMode`, `ThemeProvider`, and production service-worker registration.
+- `src/App.jsx`: page composition and section order.
+- `src/data/`: all portfolio content.
+- `src/context/`: shared React context.
+- `src/hooks/`: reusable presentation hooks.
+- `src/lib/`: small shared utilities.
+- `src/components/layout/`: navbar and footer.
+- `src/components/sections/`: page-flow sections.
+- `src/components/modals/`: project and certificate dialogs.
+- `src/components/ui/`: reusable primitives and interactive widgets.
+- `src/styles/`: global Tailwind and CSS rules.
+- `scripts/`: certificate tooling and focused Node tests.
+- `public/`: static files served from the site root.
 
-`src/App.jsx` renders the sections in this order:
+The page currently renders:
 
 1. Hero
 2. Projects
@@ -83,27 +65,11 @@ portfolio/
 8. Education and FAQs
 9. Footer contact area
 
-`src/main.jsx` mounts the React root, applies `ThemeProvider`, enables `StrictMode`, and registers `/sw.js` in production.
+Keep dependencies directed toward the presentation layer. Do not add backend, router, API, state-management, icon, or animation abstractions for this static page unless the task requires them.
 
-## Dependencies
+## 4. Content Rules
 
-Runtime dependencies:
-
-- `react`
-- `react-dom`
-
-Build dependencies:
-
-- `vite`
-- `@vitejs/plugin-react`
-- `tailwindcss`
-- `autoprefixer`
-
-The application does not use a third-party animation, carousel, icon, router, HTTP, or state-management package. UI icons are inline SVG components in `src/components/ui/Icons.jsx`. Motion and interaction code uses React, browser APIs, and CSS.
-
-## Content Rules
-
-Portfolio content belongs in `src/data/`:
+Put portfolio content in the matching module under `src/data/`:
 
 - `bio.js`
 - `businessBenefits.js`
@@ -115,11 +81,13 @@ Portfolio content belongs in `src/data/`:
 - `projects.js`
 - `skills.js`
 
-Do not hardcode portfolio content in JSX. See [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for current schemas and workflows.
+Do not hardcode project data, personal details, links, skills, history, or FAQ content in JSX.
 
-## Asset Rules
+Use [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for current data shapes.
 
-Files in `public/` are served from the site root. Use root-relative URLs:
+## 5. Asset Rules
+
+`public/` files are served from `/`. Use root-relative URLs:
 
 ```text
 /images/projects/example.webp
@@ -131,54 +99,31 @@ Files in `public/` are served from the site root. Use root-relative URLs:
 
 Never use `public/...` in a browser URL.
 
-Use WebP for photos, project images, and certificate images where possible. Use SVG for technology icons and logos. New image elements should include:
+Use:
 
-- descriptive `alt` text, or an empty `alt` for decorative images;
-- `decoding="async"`;
-- loading behavior chosen for the image's actual role.
+- WebP for photos, project images, and certificate images.
+- SVG for technology icons and logos.
+- Descriptive `alt` text, or `alt=""` for decorative images.
+- `decoding="async"` on every new `<img>`.
+- Loading behavior appropriate to the image's role and surrounding component.
 
-The current code uses eager loading for important display images and lazy loading in some below-the-fold collections. Match the surrounding component rather than changing loading behavior incidentally.
+The production service worker in `public/sw.js` caches same-origin `/images/`, `/icons/`, `/logos/`, and `favicon.svg` requests under `portfolio-images-v3`.
 
-The production service worker in `public/sw.js` uses cache-first handling for same-origin `/images/`, `/icons/`, `/logos/`, and `favicon.svg` requests. Its current cache name is `portfolio-images-v3`.
+For high-resolution modal images, reuse `preloadImage()` from `src/lib/imageCache.js` on the existing hover or focus path when useful.
 
-When adding a modal with a high-resolution image, use `preloadImage()` from `src/lib/imageCache.js` on the existing hover or focus path when appropriate.
+## 6. UI and Motion Rules
 
-## Design and Motion Rules
+Reuse existing primitives before creating new ones:
 
-The visual system is Paper and Carbon:
+- `AnimatedContent`
+- `Icons`
+- `ImageCarousel`
+- `Modal`
+- `SectionHeader`
+- `useScrollLock`
+- `preloadImage`
 
-- Light canvas: `#F8F8F7`
-- Light card: `#FFFFFF`
-- Light subtle surface: `#F0F0EE`
-- Light border: `#E6E6E4`
-- Dark canvas: `#0C0C0D`
-- Dark card: `#141416`
-- Dark subtle surface: `#1A1A1D`
-- Dark border: `#232326`
-
-Typography uses the bundled Fraunces, Instrument Sans, and JetBrains Mono fonts through Tailwind font families.
-
-Prefer:
-
-- `transform` and `opacity` for animated properties;
-- CSS transitions and keyframes for simple motion;
-- existing observers and animation utilities;
-- passive or RAF-coalesced event handling for scroll and pointer work;
-- `prefers-reduced-motion` support.
-
-Do not add `transition-all` to scroll-transformed or interactive cards. Do not add unthrottled scroll or resize handlers. Do not add external icon or animation libraries for functionality already covered by the existing components.
-
-## Component Conventions
-
-Simple UI primitives are flat files in `src/components/ui/`, including:
-
-- `AnimatedContent.jsx`
-- `Icons.jsx`
-- `ImageCarousel.jsx`
-- `Modal.jsx`
-- `SectionHeader.jsx`
-
-Interactive widgets with companion styles are folders containing the component, CSS, and barrel export:
+Interactive widgets with their own styles live in these folders:
 
 - `BorderGlow/`
 - `CardSwap/`
@@ -186,45 +131,85 @@ Interactive widgets with companion styles are folders containing the component, 
 - `ProfileCard/`
 - `ScrollStack/`
 
-Use existing `Modal`, `Icons`, `AnimatedContent`, `useScrollLock`, and image-cache utilities before creating replacements.
+Keep the Paper and Carbon visual system:
 
-## Adding Data
+- Light canvas `#F8F8F7`, card `#FFFFFF`, subtle `#F0F0EE`, border `#E6E6E4`.
+- Dark canvas `#0C0C0D`, card `#141416`, subtle `#1A1A1D`, border `#232326`.
+- Fraunces for serif headings.
+- Instrument Sans for body text.
+- JetBrains Mono for labels and metrics.
 
-Follow [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for project, experience, certification, skill, education, FAQ, benefit, bio, and navigation updates.
+For motion:
 
-For certificates:
+- Animate `transform` and `opacity` where possible.
+- Use CSS for simple transitions and keyframes.
+- Use existing observers and animation utilities.
+- Coalesce scroll and pointer work with passive listeners or `requestAnimationFrame`.
+- Respect `prefers-reduced-motion`.
+- Do not use `transition-all` on interactive or scroll-transformed cards.
+- Do not add unthrottled `scroll` or `resize` handlers.
+- Do not add an external icon or animation library for existing functionality.
+
+## 7. Data and Page Changes
+
+### Add a project
+
+1. Add a WebP thumbnail to `public/images/projects/`.
+2. Add the project object to `src/data/projects.js`.
+3. Add optional modal images to the same asset directory.
+4. Verify links, IDs, slugs, technologies, and image paths.
+5. Run `npm run build`.
+
+### Add a certificate
 
 1. Add the full image to `public/images/certificates/`.
 2. Run `npm run certs:sync`.
 3. Add the generated preview and full-image paths to `src/data/certifications.js`.
+4. Run `npm test` and `npm run build`.
 
-For a new page section:
+### Add a skill
 
-1. Add its ID and nav item in `src/data/navigation.js`.
-2. Create the component in `src/components/sections/`.
+1. Add the SVG icon to `public/icons/`.
+2. Add the item to the correct category in `src/data/skills.js`.
+3. Run `npm run build`.
+
+### Add a page section
+
+1. Add its ID and navigation item in `src/data/navigation.js`.
+2. Create the component under `src/components/sections/`.
 3. Mount it in `src/App.jsx`.
-4. Match the existing section scroll-offset classes.
+4. Match the existing section ID and scroll-offset classes.
+5. Confirm active-section tracking and mobile navigation.
 
-## External Runtime Script
+## 8. External Runtime Code
 
-`index.html` loads the Plerdy click-tracking script after page load and browser idle time. Treat changes to it as a privacy, CSP, and performance decision. It is not an npm dependency.
+`index.html` loads the Plerdy click-tracking script after page load and browser idle time.
 
-## Verification
+Treat changes to this script as privacy, CSP, security, and performance decisions. It is not an npm dependency.
 
-Before finishing a change:
+## 9. Validation
 
-- [ ] Run `npm test`.
-- [ ] Run `npm run build`.
-- [ ] Check asset paths are root-relative.
-- [ ] Check new image attributes and loading behavior.
-- [ ] Keep portfolio content in `src/data/`.
-- [ ] Check for accidental debug output.
-- [ ] Review `git diff --check`.
+Before finishing:
 
-Use focused Conventional Commit messages when committing, for example:
+- [ ] Run the relevant tests.
+- [ ] Run `npm run build` for source or build-affecting changes.
+- [ ] Run `git diff --check`.
+- [ ] Confirm only requested files changed.
+- [ ] Check asset paths.
+- [ ] Check new image `alt`, `decoding`, and loading behavior.
+- [ ] Check content remains in `src/data/`.
+- [ ] Remove debug output and temporary code.
+- [ ] Update documentation when commands, structure, data shapes, or workflows change.
+
+Report failed or unavailable checks. Do not claim browser, accessibility, or visual validation without running it.
+
+## 10. Commits
+
+Use focused Conventional Commit messages:
 
 ```text
-docs: align repository guide with current structure
+docs: update agent instructions
 feat(projects): add project data
 fix(nav): correct mobile section offset
+perf(images): improve certificate loading
 ```
