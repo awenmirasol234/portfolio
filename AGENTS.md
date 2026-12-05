@@ -1,249 +1,230 @@
-# AGENTS.md — AI Coding Agent Instructions & Architecture Guide
+# AGENTS.md — Portfolio Repository Guide
 
-Welcome to the **Al Duane Mirasol Portfolio** codebase. This file serves as the definitive operational manual, architectural blueprint, and command reference for any AI agent or automated workflow operating in this repository.
+This file describes the current Al Duane Mirasol portfolio repository. Keep it aligned with the implementation.
 
----
+## Commands
 
-## 1. Quick-Start & Command Reference
-
-Always use these exact scripts defined in [`package.json`](package.json):
+Use the scripts in `package.json`:
 
 ```bash
-# Start local development server with Vite HMR (http://localhost:5173)
-npm run dev
-
-# Run production build (compiles into dist/)
-npm run build
-
-# Preview the production build locally (http://localhost:4173)
-npm run preview
-
-# Automatically sync 0.5x WebP thumbnail previews for new or updated certificates
-# (Runs headless Chrome/Edge CDP canvas downscaling script in scripts/sync-cert-previews.js)
-npm run certs:sync
-
-# Run the Node test suite for certificate previews and ScrollStack math
-npm test
+npm run dev        # Vite development server at http://localhost:5173
+npm run build      # Production build in dist/
+npm run preview    # Preview the production build at http://localhost:4173
+npm test           # Node tests
+npm run certs:sync # Generate certificate previews
 ```
 
-### Git Commit Convention
-Follow standard Conventional Commits with clear imperative summary:
-```text
-feat(projects): add StockWise case study and modal metrics
-fix(nav): correct active section anchor offset on mobile viewports
-perf(images): add service worker cache-first strategy for certificates
-docs: update AGENTS.md instructions for certificate sync
-refactor(ui): extract reusable modal portal container
-```
+`npm test` runs:
 
----
+- `scripts/cert-preview-policy.test.js`
+- `scripts/scroll-stack-math.test.js`
 
-## 2. Repository Architecture & Layout
+The certificate sync script uses an installed Chrome or Edge browser through CDP. It uses Node built-ins and local modules rather than an image-processing npm package.
 
-The codebase strictly follows a **modular single-root React 19 architecture** with total content-code separation.
+## Current Architecture
+
+This is a single-page React 19 application built with Vite 6 and Tailwind CSS. It is a static frontend with no backend, API client, router, or server-side application.
 
 ```text
 portfolio/
-├── AGENTS.md                   # This instructions file
-├── vercel.json                 # Vercel Edge caching rules (stale-while-revalidate for assets)
-├── vite.config.js              # Vite 6 config, @ alias, and chunk splitting
-├── public/                     # Static assets served from root URL (/)
-│   ├── _headers                # Static hosting headers (Cloudflare Pages / Netlify)
-│   ├── sw.js                   # Service Worker for image & asset cache storage
-│   ├── favicon.svg             # Site favicon
-│   ├── resume.pdf              # Curriculum vitae download
-│   ├── icons/                  # 48 technology SVG badges
-│   ├── logos/                  # Institutional logos (ctu-logo.svg)
+├── AGENTS.md
+├── README.md
+├── docs/
+│   └── ADDING_DATA.md
+├── index.html
+├── package.json
+├── package-lock.json
+├── postcss.config.js
+├── tailwind.config.js
+├── vercel.json
+├── vite.config.js
+├── public/
+│   ├── _headers
+│   ├── favicon.svg
+│   ├── resume.pdf
+│   ├── sw.js
+│   ├── icons/
+│   ├── logos/
 │   └── images/
-│       ├── avatar/             # Profile avatar (avatar.webp)
-│       ├── engagements/        # Client meeting photos (*.webp)
-│       ├── projects/           # Showcase project thumbnails (*.webp)
-│       └── certificates/       # High-res certificate images (*.webp)
-│           └── previews/       # Auto-generated 0.5x downscaled thumbnails (*.webp)
-├── src/
-│   ├── main.jsx                # Single React root, ThemeProvider, Service Worker registration
-│   ├── App.jsx                 # Top-level page layout and section hierarchy
-│   ├── context/
-│   │   └── ThemeContext.jsx    # Reactive theme context ('dark' | 'light') with storage fallback
-│   ├── data/                   # PURE ES MODULES — Single source of truth for all content
-│   │   ├── bio.js              # Profile, hero copy, socials, resume URL, meeting photos
-│   │   ├── businessBenefits.js # Business outcome and service benefit copy
-│   │   ├── projects.js         # Showcase project items, slugs, tags, highlights, metrics
-│   │   ├── certifications.js   # Credentials, preview paths, fullImage paths, issuer data
-│   │   ├── experience.js       # Chronological career timeline and responsibilities
-│   │   ├── skills.js           # 48 categorized technologies across 6 categories
-│   │   ├── education.js        # Degrees, institutions, dates, logos
-│   │   ├── faqs.js             # Free Systems Session and consulting FAQs
-│   │   └── navigation.js       # Pill header anchor links and section IDs
-│   ├── hooks/
-│   │   ├── useActiveSection.js # ScrollSpy tracking active section based on reading offset
-│   │   ├── useNearViewport.js  # Starts heavier sections shortly before they enter view
-│   │   └── useScrollLock.js    # Reference-counted body scroll lock for overlays/modals
-│   ├── lib/
-│   │   └── imageCache.js       # In-memory and browser cache warming helper (preloadImage)
-│   ├── components/
-│   │   ├── layout/             # Shell components (Navbar, Footer)
-│   │   ├── sections/           # Semantic page-flow sections
-│   │   │   ├── BusinessBenefitsSection.jsx
-│   │   │   ├── CertificateDeck.jsx
-│   │   │   ├── EducationPanel.jsx
-│   │   │   ├── FaqPanel.jsx
-│   │   │   ├── HeroSection.jsx
-│   │   │   ├── ProjectsSection.jsx
-│   │   │   ├── AboutSection.jsx
-│   │   │   ├── ExperienceSection.jsx
-│   │   │   ├── SkillsSection.jsx
-│   │   │   ├── CertificationsSection.jsx
-│   │   │   └── EducationFaqSection.jsx
-│   │   ├── modals/             # Portal-based dialog overlays
-│   │   │   ├── ProjectModal.jsx # Modal dialog for project deep dives
-│   │   │   └── CertModal.jsx    # Lightbox modal for high-res certificates
-│   │   └── ui/                 # Reusable UI primitives
-│   │       ├── AnimatedContent.jsx  # Web Animations API scroll/mount stagger wrapper
-│   │       ├── Icons.jsx            # Monochromatic SVG utility icons
-│   │       ├── ImageCarousel.jsx    # Accessible touch & keyboard image carousel
-│   │       ├── Modal.jsx            # Portal-based dialog container
-│   │       ├── SectionHeader.jsx    # Editorial eyebrow + serif heading component
-│   │       ├── BorderGlow/          # Cursor-reactive proximity rim lighting
-│   │       ├── CardSwap/            # Physics-based 3D card deck
-│   │       ├── Marquee/             # Infinite hardware-accelerated logo marquee
-│   │       ├── ProfileCard/         # Holographic 3D tilt card
-│   │       └── ScrollStack/         # Sticky stacked project cards
-│   └── styles/
-│       └── main.css            # Tailwind directives, theme resets, scrollbar styling
-└── scripts/
-    ├── cert-preview-policy.js       # Preview freshness and orphan cleanup rules
-    ├── cert-preview-policy.test.js  # Node test for the preview rules
-    └── sync-cert-previews.js        # Headless Chrome/Edge CDP canvas downscaling script
+│       ├── avatar/
+│       ├── engagements/
+│       ├── projects/
+│       └── certificates/
+│           └── previews/
+├── scripts/
+│   ├── cert-preview-policy.js
+│   ├── cert-preview-policy.test.js
+│   ├── scroll-stack-math.test.js
+│   └── sync-cert-previews.js
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── context/
+    ├── data/
+    ├── hooks/
+    ├── lib/
+    ├── components/
+    │   ├── layout/
+    │   ├── modals/
+    │   ├── sections/
+    │   └── ui/
+    └── styles/
 ```
 
----
+`src/App.jsx` renders the sections in this order:
 
-## 3. Strict Operating Invariants (Rules & Guidelines)
+1. Hero
+2. Projects
+3. About
+4. Experience
+5. Skills
+6. Business benefits
+7. Certifications
+8. Education and FAQs
+9. Footer contact area
 
-When editing or extending code in this repository, **strictly adhere to these principles**:
+`src/main.jsx` mounts the React root, applies `ThemeProvider`, enables `StrictMode`, and registers `/sw.js` in production.
 
-### Rule 1: Content Separation Protocol
-- **DO NOT** hardcode portfolio data (projects, skills, job history, names, social URLs) inside JSX components.
-- **DO** place and edit all data inside [`src/data/`](src/data/). UI components must read data via ES module imports.
-- Detailed field schemas for every content type are documented in [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md).
+## Dependencies
 
-### Rule 2: Static Asset Path Convention
-- All assets in [`public/`](public/) are served from the web root (`/`).
-- **ALWAYS** reference assets using root-relative paths:
-  - Correct: `'/images/projects/stockwise-thumbnail.webp'`
-  - Correct: `'/icons/typescript.svg'`
-  - **INCORRECT**: `'public/images/...'` or `'./public/images/...'`
+Runtime dependencies:
 
-### Rule 3: Image Performance & Caching Standards
-- **Format**: All photos and UI mocks must be **WebP** (`.webp`). All technology badges and logos must be **SVG** (`.svg`).
-- **Attributes**:
-  - **ALWAYS** specify `decoding="async"` on `<img>` tags to keep raster decompression off the main thread.
-  - **DO NOT** use `loading="lazy"` on display images (project thumbnails, certificate previews, avatars, modal previews, logos/badges). Keep them `loading="eager"` so they render instantly with zero scroll/modal pop-in.
-- **Service Worker**: Static assets (`/images/`, `/icons/`, `/logos/`, `favicon.svg`) are intercepted by [`public/sw.js`](public/sw.js) using a Cache-First strategy cached under `portfolio-images-v3`.
-- **Preloading**: When introducing modals with high-res media (e.g. `CertModal`), call `preloadImage(cert.fullImage)` on card hover/focus via [`src/lib/imageCache.js`](src/lib/imageCache.js) to reduce loading delay.
+- `react`
+- `react-dom`
 
-### Rule 4: Monochromatic Editorial Design System
-- The UI follows a **Modern Editorial Monochromatic (Paper & Carbon)** design aesthetic:
-  - **Paper (Light)**: Canvas `#F8F8F7`, Card `#FFFFFF`, Subtle `#F0F0EE`, Border `#E6E6E4`.
-  - **Carbon (Dark)**: Canvas `#0C0C0D`, Card `#141416`, Subtle `#1A1A1D`, Border `#232326`.
-- **Dark Mode is Default**: Configured via class `dark` on `<html>`. The theme is reactively managed by [`useTheme()`](src/context/ThemeContext.jsx).
-- **DO NOT** introduce saturated rainbow accents, neon gradients, or generic templated UI styles.
-- **Typography hierarchy**:
-  - Serif headings: `font-serif` (Fraunces)
-  - Monospace tags, labels, metrics: `font-mono` (JetBrains Mono)
-  - Sans-serif body text: `font-sans` (Instrument Sans)
+Build dependencies:
 
-### Rule 5: Motion & Animation Performance
-- Animate **composite-only properties** (`transform`, `opacity`).
-- **DO NOT** use `transition-all` on interactive cards or cards undergoing scroll transforms.
-- **DO NOT** attach unthrottled `scroll` or `resize` event listeners. Use `IntersectionObserver`, discrete media queries, or the existing animation utilities.
-- Always respect `prefers-reduced-motion` in animations and CSS effects.
+- `vite`
+- `@vitejs/plugin-react`
+- `tailwindcss`
+- `autoprefixer`
 
-### Rule 6: Code Commenting Standards
-- Prefer explaining **why** rather than what the code does. Self-explanatory JSX and hooks do not need comments.
-- **DO NOT** pollute source code with external guideline tags (e.g. `(bundle-preload)`, `(server-hoist-static-io)`).
-- Use concise JSDoc comments on non-trivial mathematical formulas, physics integration loops, or WebGL pipeline components.
+The application does not use a third-party animation, carousel, icon, router, HTTP, or state-management package. UI icons are inline SVG components in `src/components/ui/Icons.jsx`. Motion and interaction code uses React, browser APIs, and CSS.
 
-### Rule 7: UI Primitive & Component Conventions
-- **Single-File Primitives**: Zero-dependency UI primitives (such as `AnimatedContent.jsx`, `Modal.jsx`, `Icons.jsx`) live as flat files directly under `src/components/ui/`.
-- **Multi-File Interactive Widgets**: Interactive components requiring companion CSS stylesheets (e.g. `BorderGlow`, `CardSwap`, `ProfileCard`, `ScrollStack`) reside in a dedicated folder containing `[Component].jsx`, `[Component].css`, and an `index.js` barrel export.
-- **Icon Unification**: All utility and domain UI icons are centralized in `src/components/ui/Icons.jsx` as monochromatic inline SVGs matching the Paper & Carbon aesthetic. Static technology badges live in `public/icons/`. Do not introduce external icon package dependencies.
+## Content Rules
 
----
+Portfolio content belongs in `src/data/`:
 
-## 4. Step-by-Step Task Recipes
+- `bio.js`
+- `businessBenefits.js`
+- `certifications.js`
+- `education.js`
+- `experience.js`
+- `faqs.js`
+- `navigation.js`
+- `projects.js`
+- `skills.js`
 
-### Recipe A: Adding a New Project
-1. Convert project screenshot/mock to `.webp` format (recommended: `1200×675` or `800×450`, ~50–120 KB).
-2. Save to `public/images/projects/<slug>-thumbnail.webp`.
-3. Open [`src/data/projects.js`](src/data/projects.js) and prepend or append the project object:
-   ```javascript
-   {
-     id: 7, // Increment numeric ID
-     slug: 'my-new-app',
-     status: 'completed', // 'completed' | 'in-development' | 'archived'
-     featured: true, // true displays the Featured badge
-     title: 'My New App',
-     description: '1-2 concise sentences on problem solved and core capabilities.',
-     highlights: [
-       'Key technical impact or offline capability',
-       'Measurable result, user metric, or delivery milestone'
-     ],
-     role: 'Full-Stack Developer',
-     type: 'mobile', // 'mobile' | 'web' | 'iot' | 'ml' | 'devops'
-     technologies: ['Flutter', 'Dart', 'Firebase', 'SQLite'],
-     thumbnail: '/images/projects/my-new-app-thumbnail.webp',
-     links: {
-       github: 'https://github.com/awenmirasol234/my-new-app',
-       demo: 'https://my-new-app.vercel.app'
-     },
-     year: 2026
-   }
-   ```
-4. Verify by running `npm run build`.
+Do not hardcode portfolio content in JSX. See [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for current schemas and workflows.
 
----
+## Asset Rules
 
-### Recipe B: Adding a New Certificate & Generating Previews
-1. Save the high-resolution certificate image to `public/images/certificates/<slug>.webp` (or `.png` / `.jpg`).
-2. Run the automated preview downscaler:
-   ```bash
-   npm run certs:sync
-   ```
-   *This automatically generates a 0.5x preview in `public/images/certificates/previews/<slug>.webp` using headless Chrome/Edge CDP.*
-3. Open [`src/data/certifications.js`](src/data/certifications.js) and append the credential:
-   ```javascript
-   {
-     id: 8,
-     title: 'Certificate Name',
-     issuer: 'Issuer Organization',
-     issuedYear: 2026,
-     thumbnail: '/images/certificates/previews/<slug>.webp',
-     fullImage: '/images/certificates/<slug>.webp',
-   }
-   ```
-4. Verify by running `npm run build`.
+Files in `public/` are served from the site root. Use root-relative URLs:
 
----
+```text
+/images/projects/example.webp
+/images/certificates/previews/example.webp
+/icons/typescript.svg
+/logos/institution.svg
+/resume.pdf
+```
 
-### Recipe C: Adding a New Skill
-1. Place the technology SVG icon in `public/icons/<tech-name>.svg`.
-2. Open [`src/data/skills.js`](src/data/skills.js) and add the item under the appropriate category (`Languages`, `Frameworks`, `Data & APIs`, `DevOps`, `AI & Models`, or `Tools`):
-   ```javascript
-   { name: 'GraphQL', icon: '/icons/graphql.svg' }
-   ```
-3. Run `npm run build`.
+Never use `public/...` in a browser URL.
 
----
+Use WebP for photos, project images, and certificate images where possible. Use SVG for technology icons and logos. New image elements should include:
 
-## 5. Agent Pre-Flight Verification Checklist
+- descriptive `alt` text, or an empty `alt` for decorative images;
+- `decoding="async"`;
+- loading behavior chosen for the image's actual role.
 
-Before finishing any task, completing a prompt, or creating a git commit, execute this verification sequence:
+The current code uses eager loading for important display images and lazy loading in some below-the-fold collections. Match the surrounding component rather than changing loading behavior incidentally.
 
-- [ ] **Run Build**: Execute `npm run build` to confirm zero compilation, packaging, or syntax errors.
-- [ ] **Verify Asset Paths**: Confirm all static asset paths start with `/images/`, `/icons/`, or `/logos/` (never `public/`).
-- [ ] **Image Tags Check**: Ensure every new `<img>` has `decoding="async"`, descriptive `alt`, and `loading="eager"` on display images (never `loading="lazy"`).
-- [ ] **Content Separation Check**: Ensure no hardcoded strings or data structures are embedded directly inside JSX.
-- [ ] **Code Cleanliness Check**: Ensure no leftover `console.log` statements, temporary debug code, or redundant comments were added.
-- [ ] **Conventional Commit**: Format commit messages cleanly following Section 1 conventions.
+The production service worker in `public/sw.js` uses cache-first handling for same-origin `/images/`, `/icons/`, `/logos/`, and `favicon.svg` requests. Its current cache name is `portfolio-images-v3`.
+
+When adding a modal with a high-resolution image, use `preloadImage()` from `src/lib/imageCache.js` on the existing hover or focus path when appropriate.
+
+## Design and Motion Rules
+
+The visual system is Paper and Carbon:
+
+- Light canvas: `#F8F8F7`
+- Light card: `#FFFFFF`
+- Light subtle surface: `#F0F0EE`
+- Light border: `#E6E6E4`
+- Dark canvas: `#0C0C0D`
+- Dark card: `#141416`
+- Dark subtle surface: `#1A1A1D`
+- Dark border: `#232326`
+
+Typography uses the bundled Fraunces, Instrument Sans, and JetBrains Mono fonts through Tailwind font families.
+
+Prefer:
+
+- `transform` and `opacity` for animated properties;
+- CSS transitions and keyframes for simple motion;
+- existing observers and animation utilities;
+- passive or RAF-coalesced event handling for scroll and pointer work;
+- `prefers-reduced-motion` support.
+
+Do not add `transition-all` to scroll-transformed or interactive cards. Do not add unthrottled scroll or resize handlers. Do not add external icon or animation libraries for functionality already covered by the existing components.
+
+## Component Conventions
+
+Simple UI primitives are flat files in `src/components/ui/`, including:
+
+- `AnimatedContent.jsx`
+- `Icons.jsx`
+- `ImageCarousel.jsx`
+- `Modal.jsx`
+- `SectionHeader.jsx`
+
+Interactive widgets with companion styles are folders containing the component, CSS, and barrel export:
+
+- `BorderGlow/`
+- `CardSwap/`
+- `Marquee/`
+- `ProfileCard/`
+- `ScrollStack/`
+
+Use existing `Modal`, `Icons`, `AnimatedContent`, `useScrollLock`, and image-cache utilities before creating replacements.
+
+## Adding Data
+
+Follow [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for project, experience, certification, skill, education, FAQ, benefit, bio, and navigation updates.
+
+For certificates:
+
+1. Add the full image to `public/images/certificates/`.
+2. Run `npm run certs:sync`.
+3. Add the generated preview and full-image paths to `src/data/certifications.js`.
+
+For a new page section:
+
+1. Add its ID and nav item in `src/data/navigation.js`.
+2. Create the component in `src/components/sections/`.
+3. Mount it in `src/App.jsx`.
+4. Match the existing section scroll-offset classes.
+
+## External Runtime Script
+
+`index.html` loads the Plerdy click-tracking script after page load and browser idle time. Treat changes to it as a privacy, CSP, and performance decision. It is not an npm dependency.
+
+## Verification
+
+Before finishing a change:
+
+- [ ] Run `npm test`.
+- [ ] Run `npm run build`.
+- [ ] Check asset paths are root-relative.
+- [ ] Check new image attributes and loading behavior.
+- [ ] Keep portfolio content in `src/data/`.
+- [ ] Check for accidental debug output.
+- [ ] Review `git diff --check`.
+
+Use focused Conventional Commit messages when committing, for example:
+
+```text
+docs: align repository guide with current structure
+feat(projects): add project data
+fix(nav): correct mobile section offset
+```
