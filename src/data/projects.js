@@ -169,7 +169,7 @@ export const projects = [
     capstone: true,
     title: 'E.M.P.O.W.E.R',
     description:
-      'A bookkeeping app for small business owners who work in the field. It records sales, costs, stock, debts, and totals without internet, and creates reports instead of paper ledgers.',
+      'A bookkeeping app for small business owners who work in the field. It records sales, costs, stock, debts, and totals without internet, and creates reports instead of paper ledgers. The name stands for Enhancing Micro-entrepreneurs\' Proficiency in Organizing and Wise Earnings Recording.',
     highlights: [
       'Replaces paper ledgers with structured sales, expense, inventory, and payable records',
       'Uses SQLite local persistence so field users can continue recording transactions in low-connectivity areas',
