@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import { memo } from 'react';
 import { SECTION_IDS } from '@/data/navigation';
 import EducationPanel from '@/components/sections/EducationPanel';
 import FaqPanel from '@/components/sections/FaqPanel';

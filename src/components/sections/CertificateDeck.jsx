@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useMemo, useEffect, Suspense, lazy } from 'react';
-import CardSwap, { Card } from '@/components/ui/CardSwap';
+import CardSwap, { Card } from '@/components/ui/CardSwap/CardSwap';
 import { CertificateIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
 import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';

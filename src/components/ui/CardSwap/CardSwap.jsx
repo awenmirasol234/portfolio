@@ -928,6 +928,12 @@ const CardSwap = forwardRef(
       } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
         event.preventDefault();
         apiRef.current?.prev();
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        const target = event.target.closest?.('[data-swap-index]');
+        if (target) {
+          event.preventDefault();
+          target.click();
+        }
       }
     };
 
@@ -966,6 +972,9 @@ const CardSwap = forwardRef(
               }}
               className="card-swap-slot"
               data-swap-index={index}
+              role="button"
+              tabIndex={0}
+              aria-label={`Card ${index + 1} of ${cards.length}`}
             >
               {card}
               <span

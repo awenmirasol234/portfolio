@@ -116,7 +116,7 @@ function ImageCarousel({
                 src={slide.src}
                 alt={slide.alt || `${title} - Image ${idx + 1}`}
                 className="w-full h-full object-cover object-center pointer-events-none"
-                loading="eager"
+                loading={idx === safeIndex ? 'eager' : 'lazy'}
                 decoding="async"
                 draggable={false}
               />

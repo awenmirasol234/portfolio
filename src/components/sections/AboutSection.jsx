@@ -5,7 +5,7 @@ import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { useTheme } from '@/context/ThemeContext';
 import { useNearViewport } from '@/hooks/useNearViewport';
-import ProfileCard from '@/components/ui/ProfileCard';
+import ProfileCard from '@/components/ui/ProfileCard/ProfileCard';
 
 const AUTO_ADVANCE_DELAY_MS = 4500;
 

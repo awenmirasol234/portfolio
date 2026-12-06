@@ -4,7 +4,7 @@ import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { useNearViewport } from '@/hooks/useNearViewport';
-import Marquee from '@/components/ui/Marquee';
+import Marquee from '@/components/ui/Marquee/Marquee';
 
 const ALL_SKILLS = skills.flatMap((group) =>
   (group.items || []).map((item) => ({

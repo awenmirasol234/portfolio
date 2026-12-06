@@ -1,5 +1,5 @@
-import React, { memo } from 'react';
-import BorderGlow from '@/components/ui/BorderGlow';
+import { memo } from 'react';
+import BorderGlow from '@/components/ui/BorderGlow/BorderGlow';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { education } from '@/data/education';

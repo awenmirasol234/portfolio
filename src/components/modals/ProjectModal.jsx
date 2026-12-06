@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import { memo } from 'react';
 import Modal from '@/components/ui/Modal';
 import ImageCarousel from '@/components/ui/ImageCarousel';
 import { ArrowUpRightIcon } from '@/components/ui/Icons';

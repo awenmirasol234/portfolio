@@ -103,7 +103,7 @@ Edit portfolio content only in `src/data/`. The current data modules are:
 - `projects.js`
 - `skills.js`
 
-Files in `public/` are served from the site root. Use paths such as `/images/projects/example.webp`, `/icons/react.svg`, `/logos/example.svg`, and `/resume.pdf`; never include `public` in an asset URL.
+Files in `public/` are served from the site root. Use paths such as `/images/projects/example.webp`, `/icons/typescript.svg`, `/logos/example.svg`, and `/resume.pdf`; never include `public` in an asset URL.
 
 See [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for data shapes and maintenance steps.
 

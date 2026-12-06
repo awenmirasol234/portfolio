@@ -1,5 +1,5 @@
 import React, { useState, useCallback, Suspense, lazy } from 'react';
-import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
+import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack/ScrollStack';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { projects, defaultServiceHighlights, getProjectImages } from '@/data/projects';
 import { SECTION_IDS } from '@/data/navigation';
@@ -54,19 +54,12 @@ function ProjectsSection() {
                   key={project.slug}
                   itemClassName="group cursor-pointer p-5 sm:p-6 md:p-7 h-[460px] sm:h-[420px] md:h-[380px]"
                 >
-                  <div
-                    className="h-full flex flex-col justify-between"
+                  <button
+                    type="button"
+                    className="h-full w-full flex flex-col justify-between text-left"
                     onClick={() => handleOpenProject(project)}
                     onMouseEnter={() => handleWarmProject(project)}
                     onFocus={() => handleWarmProject(project)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleOpenProject(project);
-                      }
-                    }}
                   >
                     <div className="flex-1 min-h-0 flex flex-col md:flex-row items-stretch gap-5 md:gap-8 justify-between">
                       <div className="flex-1 flex flex-col justify-between space-y-3 min-h-0">
@@ -147,7 +140,7 @@ function ProjectsSection() {
                         </div>
                       ))}
                     </div>
-                  </div>
+                  </button>
                 </ScrollStackItem>
               );
             })}
