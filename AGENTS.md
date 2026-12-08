@@ -142,7 +142,7 @@ Use:
 - `decoding="async"` on every new `<img>`.
 - Loading behavior appropriate to the image's role and surrounding component.
 
-The production service worker in `public/sw.js` caches same-origin `/images/`, `/icons/`, `/logos/`, and `favicon.svg` requests under `portfolio-images-v3`.
+Project images use `no-cache, must-revalidate` headers so updated portfolio assets are available without manual cache clearing. Icons and logos retain normal browser caching.
 
 For high-resolution modal images, reuse `preloadImage()` from `src/lib/imageCache.js` on the existing hover or focus path when useful.
 
