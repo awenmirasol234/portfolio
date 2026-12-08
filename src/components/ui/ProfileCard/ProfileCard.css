@@ -138,12 +138,16 @@
 
 .profile-card__holo-glow,
 .profile-card__holo-shift {
+  --pc-active: inherit;
   position: absolute;
   inset: 0;
   opacity: calc(var(--pc-active) * var(--pc-holo-detail));
 }
 
 .profile-card__holo-glow {
+  --pc-pointer-x: inherit;
+  --pc-pointer-y: inherit;
+  --pc-reach: inherit;
   background-image:
     linear-gradient(
       45deg,
@@ -171,6 +175,8 @@
 }
 
 .profile-card__holo-shift {
+  --pc-band-x: inherit;
+  --pc-band-y: inherit;
   background-image: var(--pc-spectrum), var(--pc-bars), var(--pc-falloff);
   background-position:
     0 var(--pc-band-y),

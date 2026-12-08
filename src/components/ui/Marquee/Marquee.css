@@ -40,14 +40,12 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll-left var(--marquee-duration, 70s) linear infinite;
-  will-change: transform;
 }
 
 .marquee-track-right {
   display: flex;
   width: max-content;
   animation: marquee-scroll-right var(--marquee-duration, 76s) linear infinite;
-  will-change: transform;
 }
 
 .marquee-container.marquee-pause-on-hover:hover .marquee-track-left,

@@ -107,7 +107,7 @@ function ImageCarousel({
         aria-label={title || 'Image carousel'}
       >
         <div
-          className="flex w-full h-full transition-transform duration-500 ease-out transform-gpu will-change-transform motion-reduce:transition-none"
+          className="flex w-full h-full transition-transform duration-500 ease-out transform-gpu motion-reduce:transition-none"
           style={{ transform: `translate3d(-${safeIndex * 100}%, 0, 0)` }}
         >
           {slides.map((slide, idx) => (

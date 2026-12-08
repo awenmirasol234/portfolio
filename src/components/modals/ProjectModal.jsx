@@ -33,7 +33,7 @@ function ProjectModal({ project, onClose }) {
             >
               {items.map((item, index) => {
                 let thumbnailClassName =
-                  'relative w-20 h-12 shrink-0 overflow-hidden rounded-md border bg-neutral-100 dark:bg-neutral-900 transition-[border-color,opacity,box-shadow] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 dark:focus-visible:ring-neutral-400';
+                  'relative w-20 h-12 shrink-0 overflow-hidden rounded-md border bg-neutral-100 dark:bg-neutral-900 transition-[border-color,opacity] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 dark:focus-visible:ring-neutral-400';
 
                 if (index === currentIndex) {
                   thumbnailClassName += ' border-neutral-900 dark:border-neutral-100 ring-2 ring-neutral-900/20 dark:ring-neutral-100/30';

@@ -56,6 +56,9 @@
 .border-glow-card::before,
 .border-glow-card::after,
 .border-glow-card > .edge-light {
+  /* Pass cursor values only to the effect layers, not the card content. */
+  --edge-proximity: inherit;
+  --cursor-angle: inherit;
   content: "";
   position: absolute;
   inset: 0;
