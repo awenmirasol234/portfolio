@@ -270,7 +270,7 @@ export const projects = [
   },
   {
     id: 6,
-    slug: 'store-management-system',
+    slug: 'retail-management-system',
     status: 'completed',
     featured: true,
     title: 'Retail Management System',
