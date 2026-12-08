@@ -273,7 +273,7 @@ export const projects = [
     slug: 'store-management-system',
     status: 'completed',
     featured: true,
-    title: 'Store Management System',
+    title: 'Retail Management System',
     description:
       'A store system for managing sales, stock, customer credit, cashiers, receipts, and reports. It keeps daily records in one place and continues working when the internet is unreliable.',
     highlights: [
