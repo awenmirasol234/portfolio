@@ -177,7 +177,7 @@ function Footer() {
             <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-neutral-500 dark:text-neutral-400">
               <p>© {CURRENT_YEAR} {bio.name}</p>
               <a
-                href="#"
+                href="#top"
                 className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
               >
                 Back to top ↑

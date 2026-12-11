@@ -7,7 +7,7 @@ function HeroSection() {
   const hero = bio.hero || {};
 
   return (
-    <section className="space-y-8">
+    <section id="top" className="space-y-8">
       <AnimatedContent
         trigger="scroll"
         distance={30}
@@ -19,6 +19,7 @@ function HeroSection() {
           <span>{hero.eyebrow || bio.location}</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-[1.06] tracking-tight text-neutral-900 dark:text-neutral-50 break-words">
+          <span className="sr-only">Al Duane Mirasol — Software Developer in Cebu, Philippines. </span>
           {hero.headlinePrefix}
           <span className="italic font-light">{hero.headlineItalic}</span>
           {hero.headlineSuffix}

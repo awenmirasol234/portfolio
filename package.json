@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-project-pages.js",
     "preview": "vite preview",
     "certs:sync": "node scripts/sync-cert-previews.js",
     "test": "node --test scripts/cert-preview-policy.test.js scripts/scroll-stack-math.test.js"

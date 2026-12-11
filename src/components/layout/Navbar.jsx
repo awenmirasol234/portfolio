@@ -50,6 +50,16 @@ function Navbar() {
     (event, href) => {
       event.preventDefault();
 
+      // Project pages live outside the homepage: section links must go home first.
+      if (window.location.pathname !== '/') {
+        if (href === '#') {
+          window.location.href = '/';
+        } else {
+          window.location.href = `/${href}`;
+        }
+        return;
+      }
+
       if (!href || href === '#') {
         setProgrammaticTarget('', 0);
         window.history.pushState(null, '', window.location.pathname + window.location.search);

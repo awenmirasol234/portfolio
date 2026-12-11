@@ -8,8 +8,39 @@ import SkillsSection from '@/components/sections/SkillsSection';
 import BusinessBenefitsSection from '@/components/sections/BusinessBenefitsSection';
 import CertificationsSection from '@/components/sections/CertificationsSection';
 import EducationFaqSection from '@/components/sections/EducationFaqSection';
+import ProjectPage from '@/components/sections/ProjectPage';
+import { projects } from '@/data/projects';
+
+function getProjectSlugFromPath() {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  const match = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
+  if (match) {
+    return match[1];
+  }
+  return null;
+}
 
 export default function App() {
+  const projectSlug = getProjectSlugFromPath();
+
+  if (projectSlug) {
+    const project = projects.find((item) => item.slug === projectSlug);
+    return (
+      <>
+        <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 bg-editorial-grid" />
+        <Navbar />
+        <div className="relative z-10 w-full min-h-screen">
+          <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-36">
+            <ProjectPage project={project} />
+          </main>
+          <Footer />
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 bg-editorial-grid" />

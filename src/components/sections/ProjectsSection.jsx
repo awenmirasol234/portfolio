@@ -99,7 +99,7 @@ function ProjectsSection() {
                       <div className="w-full md:w-5/12 h-36 sm:h-44 md:h-full rounded-xl md:rounded-tr-none overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
                         <img
                           src={project.thumbnail}
-                          alt={project.title}
+                          alt={`${project.title} — ${project.type} project by Al Duane Mirasol`}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu"
                           loading={imageLoading}
                           fetchPriority={imagePriority}
@@ -135,6 +135,13 @@ function ProjectsSection() {
                       ))}
                     </div>
                   </button>
+                  <a
+                    href={`/projects/${project.slug}/`}
+                    aria-label={`${project.title} project details`}
+                    className="absolute right-4 top-4 z-10 rounded-full border border-paper-border bg-paper-card/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-neutral-700 backdrop-blur-sm transition-colors hover:bg-paper-card hover:text-neutral-950 dark:border-carbon-border dark:bg-carbon-card/90 dark:text-neutral-300 dark:hover:text-white"
+                  >
+                    Details ↗
+                  </a>
                 </ScrollStackItem>
               );
             })}
