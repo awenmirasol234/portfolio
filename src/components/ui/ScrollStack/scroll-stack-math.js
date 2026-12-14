@@ -17,3 +17,33 @@ export function calculateStackDepths(currentScroll, points, heights, offset) {
 
   return depths;
 }
+
+export function resolveOffset(value, size) {
+  if (typeof value === 'number') return value;
+  const text = String(value).trim();
+  if (text.endsWith('%')) return (parseFloat(text) / 100) * size;
+  if (text.endsWith('vh') || text.endsWith('dvh') || text.endsWith('svh')) {
+    let viewportHeight = size;
+    if (typeof window !== 'undefined') {
+      viewportHeight = window.innerHeight;
+    }
+    return (parseFloat(text) / 100) * viewportHeight;
+  }
+  return parseFloat(text) || 0;
+}
+
+export function toLength(value) {
+  if (typeof value === 'number') {
+    return `${value}px`;
+  }
+  return value;
+}
+
+export function buildCardTransform({ depth, scale, tilt, turn, hasTilt, reduceMotion }) {
+  if (reduceMotion) return '';
+  if (depth < 0.0005) return '';
+  if (hasTilt) {
+    return `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+  }
+  return `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
+}

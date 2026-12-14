@@ -15,9 +15,28 @@ import {
   useRef,
   memo
 } from 'react';
+import {
+  DOWN,
+  clamp,
+  toNumeric,
+  stackBounds,
+  slotOf,
+  clearanceOf,
+  layerOfCard,
+  buildCardTransform,
+  resolveCursor,
+  integrateCard,
+  scalarStep,
+  calculateFitScale,
+  getDragThreshold,
+  calculateDragVelocity,
+} from './card-swap-math';
 import './CardSwap.css';
 
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+let useIsomorphicLayoutEffect = useEffect;
+if (typeof window !== 'undefined') {
+  useIsomorphicLayoutEffect = useLayoutEffect;
+}
 
 const THEMES = {
   dark: {
@@ -42,46 +61,8 @@ const THEMES = {
   }
 };
 
-const PERSPECTIVE = 900;
 const TAU = Math.PI * 2;
-const STEP = 1 / 240;
 const AXES = ['x', 'y', 'z', 'r', 'p'];
-const DOWN = { x: 0, y: 1 };
-
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-/**
- * Calculates 3D bounding box accounting for perspective projection,
- * card elevation offsets, skew angle, and hover spread padding.
- */
-const stackBounds = ({ width, height, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread, pad }) => {
-  const slope = Math.tan((skewAmount * Math.PI) / 180);
-  const spread = 1 + Math.max(0, hoverSpread);
-  const padding = pad ?? (width <= 400 ? 12 : 32);
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minY = Infinity;
-  let maxY = -Infinity;
-  for (let i = 0; i < visible; i++) {
-    const scale = PERSPECTIVE / (PERSPECTIVE + i * depth);
-    for (const u of [-width / 2, width / 2]) {
-      for (const v of [-height / 2, height / 2]) {
-        const x = (i * cardDistance * spread + u) * scale;
-        const y = (-i * verticalDistance * spread + v + u * slope) * scale;
-        minX = Math.min(minX, x);
-        maxX = Math.max(maxX, x);
-        minY = Math.min(minY, y);
-        maxY = Math.max(maxY, y);
-      }
-    }
-  }
-  return {
-    width: Math.ceil(maxX - minX + padding * 2),
-    height: Math.ceil(maxY - minY + padding * 2),
-    originX: padding - minX,
-    originY: padding - minY
-  };
-};
 
 export const Card = forwardRef(({ customClass, className, children, ...rest }, ref) => (
   <div ref={ref} {...rest} className={['card-swap-card', customClass, className].filter(Boolean).join(' ')}>
@@ -90,15 +71,6 @@ export const Card = forwardRef(({ customClass, className, children, ...rest }, r
   </div>
 ));
 Card.displayName = 'Card';
-
-const toNumeric = (val, fallback = 0) => {
-  if (typeof val === 'number') return isNaN(val) ? fallback : val;
-  if (typeof val === 'string') {
-    const parsed = parseFloat(val);
-    return isNaN(parsed) ? fallback : parsed;
-  }
-  return fallback;
-};
 
 const CardSwap = forwardRef(
   (
@@ -263,13 +235,9 @@ const CardSwap = forwardRef(
         delay: s0.delay
       };
 
-      const slot = (position, s) => {
-        const q = Math.min(position, s.visible);
-        const spread = 1 + state.spread;
-        return { x: q * s.dx * spread, y: -q * s.dy * spread, z: -q * s.dz, r: 0, p: q };
-      };
+      const slot = (position, s) => slotOf(position, s, 1 + state.spread);
 
-      const clearance = (s, dir) => Math.abs(dir.x) * s.width + Math.abs(dir.y) * s.height + 12;
+      const clearance = (s, dir) => clearanceOf(s, dir);
 
       const targetOf = (card, s, time) => {
         if (card.phase === 'exit') {
@@ -281,21 +249,20 @@ const CardSwap = forwardRef(
           const base = slot(0, s);
           return { x: base.x, y: base.y + clearance(s, DOWN) * 1.3, z: base.z, r: 0, p: card.p };
         }
-        const position = (time < card.hold ? card.from : card.pos) + card.nudge;
+        let basePosition = card.pos;
+        if (time < card.hold) {
+          basePosition = card.from;
+        }
+        const position = basePosition + card.nudge;
         return slot(Math.max(0, position), s);
       };
 
-      const layerOf = card => {
-        if (card.top) return 1000 + card.top;
-        if (card.under) return 1;
-        return 10 + (count - card.pos) * 2;
-      };
+      const layerOf = card => layerOfCard(card, count);
 
       const write = (card, s) => {
         const { el, shade } = card;
         if (!el) return;
-        const skew = s.skew !== 0 ? ` skewY(${s.skew}deg)` : '';
-        const transform = `translate3d(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px, ${card.z.toFixed(2)}px) rotate(${card.r.toFixed(3)}deg)${skew}`;
+        const transform = buildCardTransform(card, s);
         if (card.lastTransform !== transform) {
           el.style.transform = transform;
           card.lastTransform = transform;
@@ -308,7 +275,10 @@ const CardSwap = forwardRef(
         }
 
         const fade = clamp(s.visible - card.p, 0, 1);
-        const opacity = fade < 1 ? fade.toFixed(3) : '';
+        let opacity = '';
+        if (fade < 1) {
+          opacity = fade.toFixed(3);
+        }
         if (card.lastOpacity !== opacity) {
           el.style.opacity = opacity;
           card.lastOpacity = opacity;
@@ -316,7 +286,11 @@ const CardSwap = forwardRef(
 
         const isHidden = fade <= 0.001;
         if (card.lastHidden !== isHidden) {
-          el.style.visibility = isHidden ? 'hidden' : '';
+          let hiddenVisibility = '';
+          if (isHidden) {
+            hiddenVisibility = 'hidden';
+          }
+          el.style.visibility = hiddenVisibility;
           card.lastHidden = isHidden;
         }
 
@@ -325,7 +299,11 @@ const CardSwap = forwardRef(
           const shadeOpacity = (s.dim * 0.62 * depthT).toFixed(3);
           const shadeHidden = shadeOpacity === '0.000';
           if (card.lastShadeHidden !== shadeHidden) {
-            shade.style.visibility = shadeHidden ? 'hidden' : '';
+            let shadeVisibility = '';
+            if (shadeHidden) {
+              shadeVisibility = 'hidden';
+            }
+            shade.style.visibility = shadeVisibility;
             card.lastShadeHidden = shadeHidden;
           }
           if (!shadeHidden && card.lastShadeOpacity !== shadeOpacity) {
@@ -334,7 +312,7 @@ const CardSwap = forwardRef(
           }
         }
 
-        const cursor = card.phase === 'drag' ? 'grabbing' : card.pos > 0 ? 'pointer' : s.draggable ? 'grab' : '';
+        const cursor = resolveCursor(card, s);
         if (card.lastCursor !== cursor) {
           el.style.cursor = cursor;
           card.lastCursor = cursor;
@@ -365,47 +343,30 @@ const CardSwap = forwardRef(
         }
       };
 
-      const integrate = (card, target, omega, zeta, dt) => {
-        const k = omega * omega;
-        const d = 2 * zeta * omega;
-        const steps = Math.max(1, Math.ceil(dt / STEP));
-        const h = dt / steps;
-        for (let i = 0; i < steps; i++) {
-          for (const axis of AXES) {
-            const velocity = card.v[axis] + (k * (target[axis] - card[axis]) - d * card.v[axis]) * h;
-            card.v[axis] = velocity;
-            card[axis] += velocity * h;
-          }
-        }
-      };
-
-      const scalar = (value, velocity, target, omega, zeta, dt) => {
-        const k = omega * omega;
-        const d = 2 * zeta * omega;
-        const steps = Math.max(1, Math.ceil(dt / STEP));
-        const h = dt / steps;
-        let x = value;
-        let v = velocity;
-        for (let i = 0; i < steps; i++) {
-          v += (k * (target - x) - d * v) * h;
-          x += v * h;
-        }
-        return [x, v];
-      };
+      const scalar = scalarStep;
 
       const frame = time => {
         state.raf = 0;
         const s = settingsRef.current;
-        const dt = state.last ? Math.min(0.05, (time - state.last) / 1000) : 1 / 60;
+        let dt = 1 / 60;
+        if (state.last) {
+          dt = Math.min(0.05, (time - state.last) / 1000);
+        }
         state.last = time;
         const speed = s.speed;
         const restOmega = TAU * 1.7 * speed;
-        const restZeta = reduce ? 1 : 1 - 0.72 * s.bounce;
+        let restZeta = 1 - 0.72 * s.bounce;
+        if (reduce) {
+          restZeta = 1;
+        }
         const exitOmega = TAU * 1.9 * speed;
         let busy = false;
 
         const prevSpread = state.spread;
-        const spreadTarget = state.hovered && !reduce ? s.hoverSpread : 0;
+        let spreadTarget = 0;
+        if (state.hovered && !reduce) {
+          spreadTarget = s.hoverSpread;
+        }
         const spreadMoving =
           Math.abs(state.spread - spreadTarget) > 0.0005 || Math.abs(state.spreadV) > 0.0005;
         if (spreadMoving) {
@@ -417,8 +378,12 @@ const CardSwap = forwardRef(
         }
         const spreadChanged = Math.abs(state.spread - prevSpread) > 1e-6;
 
-        const targetPx = reduce ? 0 : state.tx;
-        const targetPy = reduce ? 0 : state.ty;
+        let targetPx = state.tx;
+        let targetPy = state.ty;
+        if (reduce) {
+          targetPx = 0;
+          targetPy = 0;
+        }
         const parallaxMoving =
           Math.abs(state.px - targetPx) > 0.05 ||
           Math.abs(state.py - targetPy) > 0.05 ||
@@ -459,7 +424,13 @@ const CardSwap = forwardRef(
             continue;
           }
           const moving = card.phase === 'exit' || card.phase === 'enter';
-          integrate(card, target, moving ? exitOmega : restOmega, moving ? 1 : restZeta, dt);
+          let cardOmega = restOmega;
+          let cardZeta = restZeta;
+          if (moving) {
+            cardOmega = exitOmega;
+            cardZeta = 1;
+          }
+          integrateCard(card, target, cardOmega, cardZeta, dt);
           if (card.phase === 'exit') {
             const base = slot(0, s);
             const travelled = (card.x - base.x) * card.dir.x + (card.y - base.y) * card.dir.y;
@@ -479,7 +450,10 @@ const CardSwap = forwardRef(
           let cardBusy = card.hold > time || card.phase !== 'rest';
           if (!cardBusy) {
             for (const axis of AXES) {
-              const limit = axis === 'p' ? 0.005 : 0.08;
+              let limit = 0.08;
+              if (axis === 'p') {
+                limit = 0.005;
+              }
               if (Math.abs(target[axis] - card[axis]) > limit || Math.abs(card.v[axis]) > limit) {
                 cardBusy = true;
                 break;
@@ -651,8 +625,7 @@ const CardSwap = forwardRef(
         const s = settingsRef.current;
         const w = root.clientWidth;
         const h = root.clientHeight;
-        const scale = Math.min(1, w / s.bounds.width, h > 0 ? h / s.bounds.height : 1);
-        state.scale = scale > 0 ? scale : 1;
+        state.scale = calculateFitScale(w, h, s.bounds);
         stage.style.transform = `translate(-50%, -50%) scale(${state.scale.toFixed(4)})`;
       };
 
@@ -682,7 +655,7 @@ const CardSwap = forwardRef(
         const dx = (event.clientX - drag.startX) / state.scale;
         const dy = (event.clientY - drag.startY) / state.scale;
         if (!drag.active) {
-          const dragThreshold = event.pointerType === 'touch' ? 12 : 5;
+          const dragThreshold = getDragThreshold(event.pointerType);
           if (Math.hypot(dx, dy) < dragThreshold) return;
           drag.active = true;
           state.dragged = true;
@@ -754,13 +727,7 @@ const CardSwap = forwardRef(
         const s = settingsRef.current;
         const card = deck[drag.index];
         const base = slot(0, s);
-        const first = drag.samples[0];
-        const lastSample = drag.samples[drag.samples.length - 1];
-        const span = first && lastSample ? Math.max(0.016, (lastSample.t - first.t) / 1000) : 1;
-        const velocity =
-          first && lastSample && lastSample !== first
-            ? { x: (lastSample.x - first.x) / span, y: (lastSample.y - first.y) / span }
-            : { x: 0, y: 0 };
+        const velocity = calculateDragVelocity(drag.samples);
         const offset = { x: card.x - base.x, y: card.y - base.y };
         const distance = Math.hypot(offset.x, offset.y);
         const fling = Math.hypot(velocity.x, velocity.y);
@@ -937,6 +904,11 @@ const CardSwap = forwardRef(
       }
     };
 
+    let wrapperClass = 'card-swap';
+    if (className) {
+      wrapperClass += ` ${className}`;
+    }
+
     const rootStyle = {
       ...(THEMES[theme] ?? THEMES.dark),
       '--swap-w': `${cardWidth}px`,
@@ -952,7 +924,7 @@ const CardSwap = forwardRef(
     return (
       <div
         ref={rootRef}
-        className={`card-swap${className ? ` ${className}` : ''}`}
+        className={wrapperClass}
         style={rootStyle}
         tabIndex={0}
         role="region"

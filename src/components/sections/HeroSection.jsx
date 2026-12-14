@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
@@ -54,4 +54,4 @@ function HeroSection() {
   );
 }
 
-export default React.memo(HeroSection);
+export default memo(HeroSection);

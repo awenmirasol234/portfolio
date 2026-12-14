@@ -12,9 +12,14 @@ function SectionHeader({
     className,
   ].filter(Boolean).join(' ');
 
+  let headingSizeClass = 'text-3xl md:text-4xl';
+  if (compact) {
+    headingSizeClass = 'text-2xl md:text-3xl';
+  }
+
   const headingClasses = [
     'font-serif font-normal text-neutral-900 dark:text-neutral-50 mt-1',
-    compact ? 'text-2xl md:text-3xl' : 'text-3xl md:text-4xl',
+    headingSizeClass,
   ].join(' ');
 
   return (

@@ -1,4 +1,4 @@
-import React, { useState, useCallback, Suspense, lazy } from 'react';
+import { memo, useState, useCallback, Suspense, lazy } from 'react';
 import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack/ScrollStack';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { projects, defaultServiceHighlights, getProjectImages } from '@/data/projects';
@@ -6,12 +6,132 @@ import { SECTION_IDS } from '@/data/navigation';
 import { ServiceIcon } from '@/components/ui/Icons';
 import { preloadImage } from '@/lib/imageCache';
 
-const ProjectModal = lazy(() => import('@/components/modals/ProjectModal'));
-const preloadProjectModal = () => import('@/components/modals/ProjectModal');
+const ProjectModal = lazy(() => import('@/components/sections/ProjectModal'));
+const preloadProjectModal = () => import('@/components/sections/ProjectModal');
 
 function handleWarmProject(project) {
   preloadProjectModal();
   preloadImage(getProjectImages(project)[0]);
+}
+
+function ProjectStackCard({ project, index, onOpen, onWarm }) {
+  const highlights = project.serviceHighlights || defaultServiceHighlights;
+
+  let imagePriority = 'low';
+  let imageLoading = 'lazy';
+  if (index === 0) {
+    imagePriority = 'high';
+    imageLoading = 'eager';
+  }
+
+  let featuredBadge = null;
+  if (project.featured) {
+    featuredBadge = (
+      <>
+        <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-featured-light dark:bg-featured-dark text-featured-text-light dark:text-featured-text-dark rounded border border-featured-border-light dark:border-featured-border-dark">
+          Featured
+        </span>
+        <span className="text-neutral-400 select-none">•</span>
+      </>
+    );
+  }
+
+  let capstoneBadge = null;
+  if (project.capstone) {
+    capstoneBadge = (
+      <>
+        <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 rounded border border-paper-border dark:border-carbon-border">
+          Capstone
+        </span>
+        <span className="text-neutral-400 select-none">•</span>
+      </>
+    );
+  }
+
+  return (
+    <ScrollStackItem
+      key={project.slug}
+      itemClassName="group cursor-pointer p-5 sm:p-6 md:p-7 h-[460px] sm:h-[420px] md:h-[380px]"
+    >
+      <button
+        type="button"
+        className="h-full w-full flex flex-col justify-between text-left"
+        onClick={() => onOpen(project)}
+        onMouseEnter={() => onWarm(project)}
+        onFocus={() => onWarm(project)}
+      >
+        <div className="flex-1 min-h-0 flex flex-col md:flex-row items-stretch gap-5 md:gap-8 justify-between">
+          <div className="flex-1 flex flex-col justify-between space-y-3 min-h-0">
+            <div className="space-y-2">
+              <div className="flex items-center space-x-2 text-xs font-mono">
+                {featuredBadge}
+                {capstoneBadge}
+                <span className="text-neutral-600 dark:text-neutral-400 uppercase">{project.type}</span>
+                <span className="text-neutral-400 select-none">•</span>
+                <span className="text-neutral-600 dark:text-neutral-400">{project.year}</span>
+              </div>
+
+              <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 group-hover:underline underline-offset-4 decoration-1">
+                {project.title}
+              </h3>
+
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 leading-relaxed">
+                {project.description}
+              </p>
+            </div>
+          </div>
+
+          <div className="w-full md:w-5/12 h-36 sm:h-44 md:h-full rounded-xl md:rounded-tr-none overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
+            <img
+              src={project.thumbnail}
+              alt={`${project.title} — ${project.type} project by Al Duane Mirasol`}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu"
+              loading={imageLoading}
+              fetchPriority={imagePriority}
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div className="border-t border-paper-border dark:border-carbon-border my-3 sm:my-3.5" />
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2.5 sm:gap-y-0 sm:divide-x sm:divide-paper-border sm:dark:divide-carbon-border">
+          {highlights.map((item, idx) => {
+            let cellBorderClass = 'pr-2 sm:pr-0 sm:px-3 md:px-4 sm:first:pl-0';
+            if (idx % 2 === 1) {
+              cellBorderClass = 'border-l border-paper-border dark:border-carbon-border pl-3 sm:border-l-0 sm:pl-3 md:pl-4';
+            }
+
+            return (
+              <div
+                key={idx}
+                className={`flex items-center gap-2 sm:gap-2.5 min-w-0 ${cellBorderClass} sm:last:pr-0`}
+              >
+                <div className="text-neutral-500 dark:text-neutral-400 flex-shrink-0">
+                  <ServiceIcon name={item.icon} className="w-4 h-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-mono font-medium text-neutral-800 dark:text-neutral-200 truncate">
+                    {item.title}
+                  </p>
+                  <p className="text-[11px] font-sans text-neutral-500 dark:text-neutral-400 truncate">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </button>
+      <a
+        href={`/projects/${project.slug}/`}
+        aria-label={`${project.title} project details`}
+        className="absolute right-4 top-4 z-10 rounded-full border border-paper-border bg-paper-card/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-neutral-700 backdrop-blur-sm transition-colors hover:bg-paper-card hover:text-neutral-950 dark:border-carbon-border dark:bg-carbon-card/90 dark:text-neutral-300 dark:hover:text-white"
+      >
+        Details ↗
+      </a>
+    </ScrollStackItem>
+  );
 }
 
 function ProjectsSection() {
@@ -25,140 +145,57 @@ function ProjectsSection() {
     setSelectedProject(null);
   }, []);
 
+  let projectsContent;
+  if (!projects || projects.length === 0) {
+    projectsContent = (
+      <div className="w-full h-72 flex items-center justify-center rounded-2xl border border-dashed border-paper-border dark:border-carbon-border text-neutral-500 text-xs font-mono">
+        No projects available.
+      </div>
+    );
+  } else {
+    projectsContent = (
+      <div className="relative w-full">
+        <ScrollStack
+          itemDistance={50}
+          itemStackDistance={18}
+          stackPosition="17%"
+          dimAmount={0.12}
+          holdDistance={200}
+        >
+          {projects.map((project, index) => (
+            <ProjectStackCard
+              key={project.slug}
+              project={project}
+              index={index}
+              onOpen={handleOpenProject}
+              onWarm={handleWarmProject}
+            />
+          ))}
+        </ScrollStack>
+      </div>
+    );
+  }
+
+  let projectModal = null;
+  if (selectedProject) {
+    projectModal = (
+      <Suspense fallback={null}>
+        <ProjectModal
+          project={selectedProject}
+          onClose={handleCloseProject}
+        />
+      </Suspense>
+    );
+  }
+
   return (
     <section id={SECTION_IDS.PROJECTS} className="space-y-8 scroll-mt-28 md:scroll-mt-32">
       <SectionHeader eyebrow="Case Studies" title="What I’ve Built" />
 
-      {(!projects || projects.length === 0) ? (
-        <div className="w-full h-72 flex items-center justify-center rounded-2xl border border-dashed border-paper-border dark:border-carbon-border text-neutral-500 text-xs font-mono">
-          No projects available.
-        </div>
-      ) : (
-        <div className="relative w-full">
-          <ScrollStack
-            itemDistance={50}
-            itemStackDistance={18}
-            stackPosition="17%"
-            dimAmount={0.12}
-            holdDistance={200}
-          >
-            {projects.map((project, index) => {
-              const highlights = project.serviceHighlights || defaultServiceHighlights;
-              let imagePriority = 'low';
-              let imageLoading = 'lazy';
-              if (index === 0) imagePriority = 'high';
-              if (index === 0) imageLoading = 'eager';
-
-              return (
-                <ScrollStackItem
-                  key={project.slug}
-                  itemClassName="group cursor-pointer p-5 sm:p-6 md:p-7 h-[460px] sm:h-[420px] md:h-[380px]"
-                >
-                  <button
-                    type="button"
-                    className="h-full w-full flex flex-col justify-between text-left"
-                    onClick={() => handleOpenProject(project)}
-                    onMouseEnter={() => handleWarmProject(project)}
-                    onFocus={() => handleWarmProject(project)}
-                  >
-                    <div className="flex-1 min-h-0 flex flex-col md:flex-row items-stretch gap-5 md:gap-8 justify-between">
-                      <div className="flex-1 flex flex-col justify-between space-y-3 min-h-0">
-                        <div className="space-y-2">
-                          <div className="flex items-center space-x-2 text-xs font-mono">
-                            {project.featured ? (
-                              <>
-                                <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-featured-light dark:bg-featured-dark text-featured-text-light dark:text-featured-text-dark rounded border border-featured-border-light dark:border-featured-border-dark">
-                                  Featured
-                                </span>
-                                <span className="text-neutral-400 select-none">•</span>
-                              </>
-                            ) : null}
-                            {project.capstone ? (
-                              <>
-                                <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 rounded border border-paper-border dark:border-carbon-border">
-                                  Capstone
-                                </span>
-                                <span className="text-neutral-400 select-none">•</span>
-                              </>
-                            ) : null}
-                            <span className="text-neutral-600 dark:text-neutral-400 uppercase">{project.type}</span>
-                            <span className="text-neutral-400 select-none">•</span>
-                            <span className="text-neutral-600 dark:text-neutral-400">{project.year}</span>
-                          </div>
-
-                          <h3 className="font-serif text-2xl sm:text-3xl font-normal text-neutral-900 dark:text-neutral-100 group-hover:underline underline-offset-4 decoration-1">
-                            {project.title}
-                          </h3>
-
-                          <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 sm:line-clamp-3 leading-relaxed">
-                            {project.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="w-full md:w-5/12 h-36 sm:h-44 md:h-full rounded-xl md:rounded-tr-none overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
-                        <img
-                          src={project.thumbnail}
-                          alt={`${project.title} — ${project.type} project by Al Duane Mirasol`}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu"
-                          loading={imageLoading}
-                          fetchPriority={imagePriority}
-                          decoding="async"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="border-t border-paper-border dark:border-carbon-border my-3 sm:my-3.5" />
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2.5 sm:gap-y-0 sm:divide-x sm:divide-paper-border sm:dark:divide-carbon-border">
-                      {highlights.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className={`flex items-center gap-2 sm:gap-2.5 min-w-0 ${
-                            idx % 2 === 1
-                              ? 'border-l border-paper-border dark:border-carbon-border pl-3 sm:border-l-0 sm:pl-3 md:pl-4'
-                              : 'pr-2 sm:pr-0 sm:px-3 md:px-4 sm:first:pl-0'
-                          } sm:last:pr-0`}
-                        >
-                          <div className="text-neutral-500 dark:text-neutral-400 flex-shrink-0">
-                            <ServiceIcon name={item.icon} className="w-4 h-4" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="text-xs font-mono font-medium text-neutral-800 dark:text-neutral-200 truncate">
-                              {item.title}
-                            </p>
-                            <p className="text-[11px] font-sans text-neutral-500 dark:text-neutral-400 truncate">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </button>
-                  <a
-                    href={`/projects/${project.slug}/`}
-                    aria-label={`${project.title} project details`}
-                    className="absolute right-4 top-4 z-10 rounded-full border border-paper-border bg-paper-card/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-neutral-700 backdrop-blur-sm transition-colors hover:bg-paper-card hover:text-neutral-950 dark:border-carbon-border dark:bg-carbon-card/90 dark:text-neutral-300 dark:hover:text-white"
-                  >
-                    Details ↗
-                  </a>
-                </ScrollStackItem>
-              );
-            })}
-          </ScrollStack>
-        </div>
-      )}
-
-      {selectedProject ? (
-        <Suspense fallback={null}>
-          <ProjectModal
-            project={selectedProject}
-            onClose={handleCloseProject}
-          />
-        </Suspense>
-      ) : null}
+      {projectsContent}
+      {projectModal}
     </section>
   );
 }
 
-export default React.memo(ProjectsSection);
+export default memo(ProjectsSection);

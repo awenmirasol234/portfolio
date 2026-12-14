@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 import { businessBenefits } from '@/data/businessBenefits';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 import SectionHeader from '@/components/ui/SectionHeader';
@@ -38,4 +38,4 @@ function BusinessBenefitsSection() {
   );
 }
 
-export default React.memo(BusinessBenefitsSection);
+export default memo(BusinessBenefitsSection);

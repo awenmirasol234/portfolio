@@ -7,40 +7,11 @@
 import { spawn } from 'child_process';
 import fs from 'fs';
 import path from 'path';
-import os from 'os';
 import { SUPPORTED_EXTS, previewFileName, needsPreview, removeOrphanPreviews } from './cert-preview-policy.js';
+import { findBrowser, mimeTypeFor } from './cert-browser.js';
 
 const CERT_DIR = path.resolve('public/images/certificates');
 const PREVIEWS_DIR = path.resolve('public/images/certificates/previews');
-const MIME_TYPES = {
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-};
-
-function findBrowser() {
-  if (process.env.CHROME_BIN && fs.existsSync(process.env.CHROME_BIN)) {
-    return process.env.CHROME_BIN;
-  }
-
-  const candidates = [
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    path.join(os.homedir(), 'AppData\\Local\\Google\\Chrome\\Application\\chrome.exe'),
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium-browser',
-    '/usr/bin/chromium',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  ];
-
-  for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  return null;
-}
 
 function wait(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
@@ -171,7 +142,7 @@ async function main() {
     for (const item of toProcess) {
       const b64 = fs.readFileSync(item.srcPath).toString('base64');
       const ext = path.extname(item.file).toLowerCase();
-      const mime = MIME_TYPES[ext] || 'image/webp';
+      const mime = mimeTypeFor(ext);
 
       const evalRes = await sendCDP('Runtime.evaluate', {
         expression: `

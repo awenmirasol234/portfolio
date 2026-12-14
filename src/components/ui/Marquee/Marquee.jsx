@@ -12,7 +12,10 @@ function Marquee({
 }) {
   const containerRef = useRef(null);
   const [isInView, setIsInView] = useState(() => typeof IntersectionObserver === 'undefined');
-  const trackClass = direction === 'right' ? 'marquee-track-right' : 'marquee-track-left';
+  let trackClass = 'marquee-track-left';
+  if (direction === 'right') {
+    trackClass = 'marquee-track-right';
+  }
 
   useEffect(() => {
     const el = containerRef.current;

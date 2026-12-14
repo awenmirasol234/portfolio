@@ -9,6 +9,85 @@ function ProjectModal({ project, onClose }) {
 
   const projectImages = getProjectImages(project);
 
+  let capstoneBadge = null;
+  if (project.capstone) {
+    capstoneBadge = (
+      <>
+        <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 rounded border border-paper-border dark:border-carbon-border">
+          Capstone
+        </span>
+        <span>•</span>
+      </>
+    );
+  }
+
+  let highlightsSection = null;
+  if (project.highlights && project.highlights.length > 0) {
+    highlightsSection = (
+      <div className="space-y-2.5 pt-4 border-t border-paper-border dark:border-carbon-border">
+        <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+          Technical Highlights
+        </h4>
+        <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
+          {project.highlights.map((h, i) => (
+            <li key={i} className="flex items-start space-x-2">
+              <span className="text-neutral-400 select-none">•</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  let githubLink = null;
+  if (project.links?.github) {
+    githubLink = (
+      <a
+        href={project.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="px-4 py-2 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold inline-flex items-center"
+      >
+        <span>View Source</span>
+        <ArrowUpRightIcon />
+      </a>
+    );
+  }
+
+  let demoLink = null;
+  if (project.links?.demo) {
+    demoLink = (
+      <a
+        href={project.links.demo}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="px-4 py-2 rounded-md border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider inline-flex items-center"
+      >
+        <span>Live Demo</span>
+        <ArrowUpRightIcon />
+      </a>
+    );
+  }
+
+  let linksSection;
+  if (project.links?.github || project.links?.demo) {
+    linksSection = (
+      <div className="flex items-center space-x-3 pt-6 border-t border-paper-border dark:border-carbon-border">
+        {githubLink}
+        {demoLink}
+      </div>
+    );
+  } else {
+    linksSection = (
+      <div className="pt-6 border-t border-paper-border dark:border-carbon-border">
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          Source code is not publicly available for this project.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <Modal
       isOpen={true}
@@ -68,14 +147,7 @@ function ProjectModal({ project, onClose }) {
       <div className="p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
           <div className="flex items-center space-x-2 text-xs font-mono text-neutral-500">
-            {project.capstone ? (
-              <>
-                <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 rounded border border-paper-border dark:border-carbon-border">
-                  Capstone
-                </span>
-                <span>•</span>
-              </>
-            ) : null}
+            {capstoneBadge}
             <span className="uppercase">{project.type}</span>
             <span>•</span>
             <span>{project.year}</span>
@@ -94,21 +166,7 @@ function ProjectModal({ project, onClose }) {
           {project.description}
         </p>
 
-        {project.highlights && project.highlights.length > 0 ? (
-          <div className="space-y-2.5 pt-4 border-t border-paper-border dark:border-carbon-border">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
-              Technical Highlights
-            </h4>
-            <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-              {project.highlights.map((h, i) => (
-                <li key={i} className="flex items-start space-x-2">
-                  <span className="text-neutral-400 select-none">•</span>
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
+        {highlightsSection}
 
         <div className="space-y-2.5 pt-4 border-t border-paper-border dark:border-carbon-border">
           <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
@@ -126,38 +184,7 @@ function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        {(project.links?.github || project.links?.demo) ? (
-          <div className="flex items-center space-x-3 pt-6 border-t border-paper-border dark:border-carbon-border">
-            {project.links.github ? (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold inline-flex items-center"
-              >
-                <span>View Source</span>
-                <ArrowUpRightIcon />
-              </a>
-            ) : null}
-            {project.links.demo ? (
-              <a
-                href={project.links.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-md border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider inline-flex items-center"
-              >
-                <span>Live Demo</span>
-                <ArrowUpRightIcon />
-              </a>
-            ) : null}
-          </div>
-        ) : (
-          <div className="pt-6 border-t border-paper-border dark:border-carbon-border">
-            <p className="text-sm text-neutral-600 dark:text-neutral-400">
-              Source code is not publicly available for this project.
-            </p>
-          </div>
-        )}
+        {linksSection}
       </div>
     </Modal>
   );

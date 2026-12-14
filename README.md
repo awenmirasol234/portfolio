@@ -75,7 +75,6 @@ portfolio/
 │   ├── lib/
 │   ├── components/
 │   │   ├── layout/
-│   │   ├── modals/
 │   │   ├── sections/
 │   │   └── ui/
 │   └── styles/

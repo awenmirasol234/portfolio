@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef, startTransition } from 'react';
+import { calculateReadingOffset, pickActiveSection } from './active-section-math';
 
 // Stable empty array reference for default parameter
 const DEFAULT_SECTION_IDS = [];
@@ -16,7 +17,12 @@ const paddingTopCache = new WeakMap();
  */
 export function getSectionHeadingTop(el, forceRefresh = false) {
   const rect = el.getBoundingClientRect();
-  let paddingTop = forceRefresh ? undefined : paddingTopCache.get(el);
+
+  let paddingTop;
+  if (!forceRefresh) {
+    paddingTop = paddingTopCache.get(el);
+  }
+
   if (paddingTop === undefined) {
     paddingTop = parseFloat(window.getComputedStyle(el).paddingTop) || 0;
     paddingTopCache.set(el, paddingTop);
@@ -70,11 +76,16 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         0,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      cachedNavBottom = navDock ? navDock.getBoundingClientRect().bottom : 72;
+      if (navDock) {
+        cachedNavBottom = navDock.getBoundingClientRect().bottom;
+      }
       const scrollY = window.scrollY;
-      cachedHeadingDocTops = sectionElements.map((el) =>
-        el ? getSectionHeadingTop(el, forceRefresh) + scrollY : Infinity
-      );
+      cachedHeadingDocTops = sectionElements.map((el) => {
+        if (el) {
+          return getSectionHeadingTop(el, forceRefresh) + scrollY;
+        }
+        return Infinity;
+      });
     };
 
     queryElements();
@@ -111,24 +122,15 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         return;
       }
 
-      const readingOffset = Math.max(
-        topOffset + 16,
-        Math.min(160, Math.round(window.innerHeight * 0.2))
-      );
+      const readingOffset = calculateReadingOffset(topOffset, window.innerHeight);
       const activationLine = cachedNavBottom + readingOffset;
 
-      let current = '';
-      const len = sectionIds.length;
-      for (let i = 0; i < len; i++) {
-        const headingDocTop = cachedHeadingDocTops[i];
-        if (!Number.isFinite(headingDocTop)) continue;
-
-        if (headingDocTop - scrollY <= activationLine) {
-          current = sectionIds[i];
-        } else {
-          break;
-        }
-      }
+      const current = pickActiveSection(
+        sectionIds,
+        cachedHeadingDocTops,
+        scrollY,
+        activationLine
+      );
 
       updateActiveSection(current);
     };

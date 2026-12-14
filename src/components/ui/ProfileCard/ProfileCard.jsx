@@ -4,6 +4,17 @@
  */
 
 import { memo, useEffect, useRef } from 'react';
+import {
+  clamp,
+  getTiltAngle,
+  getParallaxShift,
+  resolvePalette,
+  resolveFoil,
+  buildBackdrop,
+  resolvePatternSource,
+  stepAxis,
+  isStillMoving,
+} from './profile-card-math';
 
 import './ProfileCard.css';
 
@@ -69,16 +80,6 @@ const DEFAULT_ICON_PATTERN = `data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none'><g stroke='#ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 20l-5 5 5 5M22 20l5 5-5 5M20 17l-4 16'/><path d='M52 14v14M45 21h14M47 16l10 10M57 16l-10 10'/><path d='M10 52l5 5-5 5M19 62h7'/><path d='M52 48l8 10-8 10-8-10z'/></g></svg>"
 )}`;
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-const isDark = color => {
-  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(color).trim());
-  if (!match) return null;
-  const hex = match[1].length === 3 ? match[1].replace(/./g, digit => digit + digit) : match[1];
-  const [r, g, b] = [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.5;
-};
-
 const ProfileCard = ({
   avatarUrl = '',
   iconUrl,
@@ -135,7 +136,7 @@ const ProfileCard = ({
 
     const write = () => {
       const { enableTilt: tiltOn, tiltStrength: strength, parallax: depth, glare: glareAmt } = settingsRef.current;
-      const angle = tiltOn && !reduced ? strength : 0;
+      const angle = getTiltAngle(tiltOn, reduced, strength);
       const tilt = Math.min(1, Math.hypot(x.p, y.p));
       const lightX = `${((x.p + 1) * 0.5 * size.width).toFixed(1)}px`;
       const lightY = `${((y.p + 1) * 0.5 * size.height).toFixed(1)}px`;
@@ -143,8 +144,8 @@ const ProfileCard = ({
       const pointerY = `${((y.p + 1) * 50).toFixed(2)}%`;
       const bandX = `${(50 + x.p * 15).toFixed(2)}%`;
       const bandY = `${(50 + y.p * 15).toFixed(2)}%`;
-      const shiftX = (x.p * (reduced ? 0 : depth)).toFixed(2);
-      const shiftY = (y.p * (reduced ? 0 : depth)).toFixed(2);
+      const shiftX = getParallaxShift(x.p, reduced, depth).toFixed(2);
+      const shiftY = getParallaxShift(y.p, reduced, depth).toFixed(2);
       const active = light.p;
       const hidden = active <= 0.002;
       const shadeHidden = tilt * active <= 0.002;
@@ -152,17 +153,20 @@ const ProfileCard = ({
       if (bodyRef.current) {
         const rx = (y.p * angle).toFixed(3);
         const ry = (-x.p * angle).toFixed(3);
-        bodyRef.current.style.transform =
-          angle === 0 || (Math.abs(y.p) < 0.0002 && Math.abs(x.p) < 0.0002)
-            ? ''
-            : `rotateX(${rx}deg) rotateY(${ry}deg)`;
+
+        let bodyTransform = '';
+        if (angle !== 0 && !(Math.abs(y.p) < 0.0002 && Math.abs(x.p) < 0.0002)) {
+          bodyTransform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+        bodyRef.current.style.transform = bodyTransform;
       }
 
       if (photoRef.current) {
-        photoRef.current.style.transform =
-          reduced || depth === 0 || (Math.abs(x.p) < 0.0002 && Math.abs(y.p) < 0.0002)
-            ? ''
-            : `translate3d(${shiftX}px, ${shiftY}px, 0)`;
+        let photoTransform = '';
+        if (!reduced && depth !== 0 && !(Math.abs(x.p) < 0.0002 && Math.abs(y.p) < 0.0002)) {
+          photoTransform = `translate3d(${shiftX}px, ${shiftY}px, 0)`;
+        }
+        photoRef.current.style.transform = photoTransform;
       }
 
       if (holoRef.current) {
@@ -177,16 +181,21 @@ const ProfileCard = ({
         hs.setProperty('--pc-active', active.toFixed(4));
       }
 
+      let hiddenVisibility = '';
+      if (hidden) {
+        hiddenVisibility = 'hidden';
+      }
+
       if (holoGlowRef.current) {
-        holoGlowRef.current.style.visibility = hidden ? 'hidden' : '';
+        holoGlowRef.current.style.visibility = hiddenVisibility;
       }
       if (holoShiftRef.current) {
-        holoShiftRef.current.style.visibility = hidden ? 'hidden' : '';
+        holoShiftRef.current.style.visibility = hiddenVisibility;
       }
 
       if (sheenRef.current) {
         const ss = sheenRef.current.style;
-        ss.visibility = hidden ? 'hidden' : '';
+        ss.visibility = hiddenVisibility;
         if (!hidden) {
           ss.setProperty('--pc-light-x', lightX);
           ss.setProperty('--pc-light-y', lightY);
@@ -196,7 +205,7 @@ const ProfileCard = ({
 
       if (glareRef.current) {
         const gs = glareRef.current.style;
-        gs.visibility = hidden ? 'hidden' : '';
+        gs.visibility = hiddenVisibility;
         if (!hidden) {
           gs.setProperty('--pc-light-x', lightX);
           gs.setProperty('--pc-light-y', lightY);
@@ -206,8 +215,15 @@ const ProfileCard = ({
 
       if (shadeRef.current) {
         const sh = shadeRef.current.style;
-        sh.visibility = shadeHidden ? 'hidden' : '';
-        sh.opacity = shadeHidden ? '0' : (clamp(glareAmt, 0, 1) * tilt * active).toFixed(4);
+
+        let shadeVisibility = '';
+        let shadeOpacity = (clamp(glareAmt, 0, 1) * tilt * active).toFixed(4);
+        if (shadeHidden) {
+          shadeVisibility = 'hidden';
+          shadeOpacity = '0';
+        }
+        sh.visibility = shadeVisibility;
+        sh.opacity = shadeOpacity;
         if (!shadeHidden) {
           sh.setProperty('--pc-light-x', lightX);
           sh.setProperty('--pc-light-y', lightY);
@@ -219,23 +235,18 @@ const ProfileCard = ({
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
       const slow = now < slowUntil;
-      const stiffness = slow ? 24 : 120;
-      const damping = slow ? 9 : 16;
-      const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
-      const h = dt / steps;
-      for (const axis of [x, y]) {
-        axis.v += (stiffness * (axis.target - axis.p) - damping * axis.v) * h;
-        axis.p += axis.v * h;
+      stepAxis(x, dt, slow);
+      stepAxis(y, dt, slow);
+
+      let tau = 0.45;
+      if (light.target > light.p) {
+        tau = 0.18;
+      } else if (slow) {
+        tau = 0.9;
       }
-      const tau = light.target > light.p ? 0.18 : slow ? 0.9 : 0.45;
       light.p += (light.target - light.p) * (1 - Math.exp(-dt / tau));
       write();
-      const moving =
-        Math.abs(x.target - x.p) > 0.0005 ||
-        Math.abs(y.target - y.p) > 0.0005 ||
-        Math.abs(x.v) > 0.0005 ||
-        Math.abs(y.v) > 0.0005 ||
-        Math.abs(light.target - light.p) > 0.002;
+      const moving = isStillMoving(x, y, light);
       if (moving) {
         raf = requestAnimationFrame(frame);
       } else {
@@ -258,7 +269,11 @@ const ProfileCard = ({
     const aim = (nx, ny, on = true) => {
       x.target = clamp(nx, -1, 1);
       y.target = clamp(ny, -1, 1);
-      light.target = on ? 1 : 0;
+      if (on) {
+        light.target = 1;
+      } else {
+        light.target = 0;
+      }
       slowUntil = 0;
       wake();
     };
@@ -367,13 +382,106 @@ const ProfileCard = ({
     engineRef.current?.();
   }, [enableTilt, tiltStrength, parallax, glare]);
 
-  const palette = theme === 'light' ? 'light' : 'dark';
-  const foil = backdropColor ? ((isDark(backdropColor) ?? palette === 'dark') ? 'dark' : 'light') : palette;
-  const backdrop = backdropColor
-    ? `linear-gradient(180deg, color-mix(in srgb, ${backdropColor}, #ffffff 12%) 0%, color-mix(in srgb, ${backdropColor}, #000000 18%) 100%)`
-    : 'var(--pc-tile)';
+  const palette = resolvePalette(theme);
+  const foil = resolveFoil(backdropColor, palette);
+  const backdrop = buildBackdrop(backdropColor);
+  const patternSource = resolvePatternSource(iconUrl, iconPattern, DEFAULT_ICON_PATTERN);
 
-  const patternSource = iconUrl || (iconPattern ? (typeof iconPattern === 'string' ? iconPattern : DEFAULT_ICON_PATTERN) : null);
+  let patternValue = 'linear-gradient(#000, #000)';
+  let patternSize = '100% 100%';
+  let holoGain = 0.75;
+  let holoDetail = 0;
+  if (patternSource) {
+    patternValue = `url("${patternSource}")`;
+    patternSize = '180% auto';
+    holoGain = 1.25;
+    if (foil === 'dark') {
+      holoDetail = 1;
+    }
+  }
+
+  let photoContent = null;
+  if (avatarUrl) {
+    photoContent = (
+      <img ref={photoRef} className="profile-card__photo" src={avatarUrl} alt={name || ''} loading="eager" decoding="async" draggable={false} />
+    );
+  }
+
+  let infoContent = null;
+  if (name || title) {
+    let nameContent = null;
+    if (name) {
+      nameContent = <h3 className="profile-card__name">{name}</h3>;
+    }
+
+    let titleContent = null;
+    if (title) {
+      titleContent = <p className="profile-card__title">{title}</p>;
+    }
+
+    infoContent = (
+      <>
+        <span className="profile-card__scrim" />
+        <div className="profile-card__info">
+          {nameContent}
+          {titleContent}
+        </div>
+      </>
+    );
+  }
+
+  let footerContent = null;
+  if (showUserInfo) {
+    let miniAvatarContent = null;
+    if (miniAvatarUrl) {
+      miniAvatarContent = (
+        <span className="profile-card__avatar">
+          <img src={miniAvatarUrl} alt="" loading="eager" decoding="async" draggable={false} />
+        </span>
+      );
+    }
+
+    let handleContent = null;
+    if (handle) {
+      handleContent = <span className="profile-card__handle">@{handle}</span>;
+    }
+
+    let statusContent = null;
+    if (status) {
+      statusContent = <span className="profile-card__status">{status}</span>;
+    }
+
+    let contactContent = null;
+    if (contactText) {
+      let contactAriaLabel = contactText;
+      if (name) {
+        contactAriaLabel = `${contactText} ${name}`;
+      }
+
+      contactContent = (
+        <button
+          type="button"
+          className="profile-card__contact"
+          onClick={onContactClick}
+          aria-label={contactAriaLabel}
+        >
+          <ContactIcon className="w-4 h-4" />
+          {contactText}
+        </button>
+      );
+    }
+
+    footerContent = (
+      <div className="profile-card__footer">
+        {miniAvatarContent}
+        <div className="profile-card__meta">
+          {handleContent}
+          {statusContent}
+        </div>
+        {contactContent}
+      </div>
+    );
+  }
 
   return (
     <div
@@ -389,10 +497,10 @@ const ProfileCard = ({
         '--pc-parallax': `${Math.max(0, parallax)}px`,
         '--pc-status': statusColor,
         '--pc-grain': GRAIN,
-        '--pc-pattern': patternSource ? `url("${patternSource}")` : 'linear-gradient(#000, #000)',
-        '--pc-pattern-size': patternSource ? '180% auto' : '100% 100%',
-        '--pc-holo-gain': patternSource ? 1.25 : 0.75,
-        '--pc-holo-detail': patternSource && foil === 'dark' ? 1 : 0
+        '--pc-pattern': patternValue,
+        '--pc-pattern-size': patternSize,
+        '--pc-holo-gain': holoGain,
+        '--pc-holo-detail': holoDetail
       }}
     >
       <div ref={bodyRef} className="profile-card__body">
@@ -402,45 +510,12 @@ const ProfileCard = ({
             <span ref={holoGlowRef} className="profile-card__holo-glow" />
             <span ref={holoShiftRef} className="profile-card__holo-shift" />
           </span>
-          {avatarUrl ? (
-            <img ref={photoRef} className="profile-card__photo" src={avatarUrl} alt={name || ''} loading="eager" decoding="async" draggable={false} />
-          ) : null}
-          {(name || title) ? (
-            <>
-              <span className="profile-card__scrim" />
-              <div className="profile-card__info">
-                {name ? <h3 className="profile-card__name">{name}</h3> : null}
-                {title ? <p className="profile-card__title">{title}</p> : null}
-              </div>
-            </>
-          ) : null}
+          {photoContent}
+          {infoContent}
           <span className="profile-card__tile-rim" />
         </div>
 
-        {showUserInfo ? (
-          <div className="profile-card__footer">
-            {miniAvatarUrl ? (
-              <span className="profile-card__avatar">
-                <img src={miniAvatarUrl} alt="" loading="eager" decoding="async" draggable={false} />
-              </span>
-            ) : null}
-            <div className="profile-card__meta">
-              {handle ? <span className="profile-card__handle">@{handle}</span> : null}
-              {status ? <span className="profile-card__status">{status}</span> : null}
-            </div>
-            {contactText ? (
-              <button
-                type="button"
-                className="profile-card__contact"
-                onClick={onContactClick}
-                aria-label={name ? `${contactText} ${name}` : contactText}
-              >
-                <ContactIcon className="w-4 h-4" />
-                {contactText}
-              </button>
-            ) : null}
-          </div>
-        ) : null}
+        {footerContent}
 
         <span ref={glareRef} className="profile-card__glare" />
         <span ref={shadeRef} className="profile-card__shade" />

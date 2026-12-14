@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, memo } from 'react';
 
-const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+let useIsomorphicLayoutEffect = useEffect;
+if (typeof window !== 'undefined') {
+  useIsomorphicLayoutEffect = useLayoutEffect;
+}
 
 const AnimatedContent = ({
   children,
@@ -36,9 +39,16 @@ const AnimatedContent = ({
     if (typeof scroller === 'string') scroller = document.querySelector(scroller);
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const targets = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
+    let targets = [el];
+    if (stagger > 0 && el.children.length) {
+      targets = Array.from(el.children);
+    }
     const horizontal = direction === 'horizontal';
-    const sign = reverse ? -1 : 1;
+
+    let sign = 1;
+    if (reverse) {
+      sign = -1;
+    }
 
     if (reduce) {
       targets.forEach((node) => {
@@ -51,10 +61,15 @@ const AnimatedContent = ({
     }
 
     const offset = distance * sign;
-    const fromTransform = horizontal
-      ? `translate3d(${offset}px, 0, 0) scale(${scale})`
-      : `translate3d(0, ${offset}px, 0) scale(${scale})`;
-    const fromOpacity = animateOpacity ? initialOpacity : 1;
+    let fromTransform = `translate3d(0, ${offset}px, 0) scale(${scale})`;
+    if (horizontal) {
+      fromTransform = `translate3d(${offset}px, 0, 0) scale(${scale})`;
+    }
+
+    let fromOpacity = 1;
+    if (animateOpacity) {
+      fromOpacity = initialOpacity;
+    }
 
     if (!active) {
       targets.forEach((node) => {
@@ -76,12 +91,12 @@ const AnimatedContent = ({
       const count = targets.length;
 
       animations = targets.map((node, index) => {
-        const orderIndex =
-          staggerFrom === 'end'
-            ? count - 1 - index
-            : staggerFrom === 'center'
-              ? Math.abs(index - (count - 1) / 2)
-              : index;
+        let orderIndex = index;
+        if (staggerFrom === 'end') {
+          orderIndex = count - 1 - index;
+        } else if (staggerFrom === 'center') {
+          orderIndex = Math.abs(index - (count - 1) / 2);
+        }
         node.style.willChange = 'transform, opacity';
         node.style.opacity = '';
         node.style.transform = '';
@@ -117,6 +132,11 @@ const AnimatedContent = ({
         node.style.transform = fromTransform;
       });
 
+      let observerRoot = null;
+      if (scroller instanceof HTMLElement) {
+        observerRoot = scroller;
+      }
+
       observer = new IntersectionObserver(
         (entries) => {
           const entry = entries[0];
@@ -127,7 +147,7 @@ const AnimatedContent = ({
           }
         },
         {
-          root: scroller instanceof HTMLElement ? scroller : null,
+          root: observerRoot,
           threshold: Math.max(0, Math.min(1, threshold)),
           rootMargin: '0px'
         }

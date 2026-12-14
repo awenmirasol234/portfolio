@@ -81,8 +81,7 @@ This is a static, single-page React 19 application built with Vite 6 and Tailwin
 - `src/hooks/`: reusable presentation hooks.
 - `src/lib/`: small shared utilities.
 - `src/components/layout/`: navbar and footer.
-- `src/components/sections/`: page-flow sections.
-- `src/components/modals/`: project and certificate dialogs.
+- `src/components/sections/`: page-flow sections, including project and certificate dialogs.
 - `src/components/ui/`: reusable primitives and interactive widgets.
 - `src/styles/`: global Tailwind and CSS rules.
 - `scripts/`: certificate tooling and focused Node tests.

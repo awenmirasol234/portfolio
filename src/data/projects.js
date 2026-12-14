@@ -338,5 +338,8 @@ export function getProjectImages(project) {
   if (Array.isArray(project?.images) && project.images.length > 0) {
     return project.images;
   }
-  return project?.thumbnail ? [project.thumbnail] : [];
+  if (project?.thumbnail) {
+    return [project.thumbnail];
+  }
+  return [];
 }

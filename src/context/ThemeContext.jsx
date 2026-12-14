@@ -6,7 +6,10 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
       const stored = localStorage.getItem('theme');
-      return stored === 'light' || stored === 'dark' ? stored : 'dark';
+      if (stored === 'light' || stored === 'dark') {
+        return stored;
+      }
+      return 'dark';
     } catch {
       // Fallback to dark mode if localStorage is unavailable (e.g. private mode)
       return 'dark';
@@ -23,7 +26,12 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      if (prev === 'dark') {
+        return 'light';
+      }
+      return 'dark';
+    });
   }, []);
 
   const value = useMemo(() => ({

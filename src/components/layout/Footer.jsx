@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
@@ -8,8 +8,24 @@ const FORM_ENDPOINT = 'https://formspree.io/f/mvzbpqkk';
 
 function Footer() {
   const bookingUrl = bio.cta.bookingUrl?.trim();
-  const ctaHref =
-    bookingUrl || `mailto:${bio.email}?subject=${encodeURIComponent(bio.cta.emailSubject)}`;
+
+  let ctaHref = `mailto:${bio.email}?subject=${encodeURIComponent(bio.cta.emailSubject)}`;
+  let ctaTarget;
+  let ctaRel;
+  if (bookingUrl) {
+    ctaHref = bookingUrl;
+    ctaTarget = '_blank';
+    ctaRel = 'noopener noreferrer';
+  }
+
+  let ctaDescription = null;
+  if (bio.cta.description) {
+    ctaDescription = (
+      <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans max-w-xl">
+        {bio.cta.description}
+      </p>
+    );
+  }
 
   return (
     <footer
@@ -27,17 +43,13 @@ function Footer() {
                 {bio.cta.headline}
               </h2>
 
-              {bio.cta.description ? (
-                <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed font-sans max-w-xl">
-                  {bio.cta.description}
-                </p>
-              ) : null}
+              {ctaDescription}
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <a
                   href={ctaHref}
-                  target={bookingUrl ? '_blank' : undefined}
-                  rel={bookingUrl ? 'noopener noreferrer' : undefined}
+                  target={ctaTarget}
+                  rel={ctaRel}
                   className="px-6 py-3 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity inline-flex items-center space-x-2 shadow-sm"
                 >
                   <span>{bio.cta.buttonLabel}</span>
@@ -190,4 +202,4 @@ function Footer() {
   );
 }
 
-export default React.memo(Footer);
+export default memo(Footer);

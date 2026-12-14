@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 import { skills, skillsIntro } from '@/data/skills';
 import { SECTION_IDS } from '@/data/navigation';
 import AnimatedContent from '@/components/ui/AnimatedContent';
@@ -68,7 +68,7 @@ function SkillsSection() {
   );
 }
 
-const MarqueeBadge = React.memo(function MarqueeBadge({ item, ready }) {
+const MarqueeBadge = memo(function MarqueeBadge({ item, ready }) {
   return (
     <div className="group/badge flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border transition-[background-color,border-color] duration-200 shrink-0 select-none bg-paper-subtle/80 dark:bg-carbon-subtle/80 border-paper-border dark:border-carbon-border hover:bg-paper-card dark:hover:bg-carbon-card hover:border-neutral-400 dark:hover:border-neutral-500 shadow-sm">
       <div className="w-5 h-5 flex items-center justify-center shrink-0">
@@ -95,4 +95,4 @@ const MarqueeBadge = React.memo(function MarqueeBadge({ item, ready }) {
   );
 });
 
-export default React.memo(SkillsSection);
+export default memo(SkillsSection);

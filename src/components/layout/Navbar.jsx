@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { memo, useState, useEffect, useRef, useCallback } from 'react';
 import { bio } from '@/data/bio';
 import { navItems, sectionIds } from '@/data/navigation';
 import { useActiveSection, getSectionHeadingTop } from '@/hooks/useActiveSection';
@@ -6,34 +6,43 @@ import { useScrollLock } from '@/hooks/useScrollLock';
 import { useTheme } from '@/context/ThemeContext';
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon, ArrowUpRightIcon } from '@/components/ui/Icons';
 
-const DesktopNavItem = React.memo(function DesktopNavItem({ item, isActive, onNavigate }) {
+const DesktopNavItem = memo(function DesktopNavItem({ item, isActive, onNavigate }) {
+  let ariaCurrent;
+  let stateClass =
+    'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50';
+  if (isActive) {
+    ariaCurrent = 'page';
+    stateClass =
+      'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm';
+  }
+
   return (
     <a
       href={item.href}
       onClick={(event) => onNavigate(event, item.href)}
-      aria-current={isActive ? 'page' : undefined}
-      className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-colors duration-150 inline-flex items-center justify-center whitespace-nowrap ${
-        isActive
-          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
-          : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
-      }`}
+      aria-current={ariaCurrent}
+      className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-colors duration-150 inline-flex items-center justify-center whitespace-nowrap ${stateClass}`}
     >
       {item.label}
     </a>
   );
 });
 
-const MobileNavItem = React.memo(function MobileNavItem({ item, isActive, onNavigate }) {
+const MobileNavItem = memo(function MobileNavItem({ item, isActive, onNavigate }) {
+  let ariaCurrent;
+  let stateClass = 'hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50';
+  if (isActive) {
+    ariaCurrent = 'page';
+    stateClass =
+      'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm';
+  }
+
   return (
     <a
       href={item.href}
       onClick={(event) => onNavigate(event, item.href)}
-      aria-current={isActive ? 'page' : undefined}
-      className={`px-3.5 py-2.5 rounded-[calc(theme(borderRadius.3xl)-theme(spacing.4)-1px)] flex items-center transition-colors ${
-        isActive
-          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm'
-          : 'hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
-      }`}
+      aria-current={ariaCurrent}
+      className={`px-3.5 py-2.5 rounded-[calc(theme(borderRadius.3xl)-theme(spacing.4)-1px)] flex items-center transition-colors ${stateClass}`}
     >
       <span>{item.label}</span>
     </a>
@@ -73,7 +82,11 @@ function Navbar() {
       if (!target) return;
 
       const navDock = navDockRef.current;
-      const headerOffset = navDock ? navDock.getBoundingClientRect().bottom + 16 : 88;
+
+      let headerOffset = 88;
+      if (navDock) {
+        headerOffset = navDock.getBoundingClientRect().bottom + 16;
+      }
 
       const headingTop = getSectionHeadingTop(target);
       const targetTop = headingTop + window.scrollY - headerOffset;
@@ -112,6 +125,26 @@ function Navbar() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
+
+  let themeIcon = <MoonIcon />;
+  if (isDark) {
+    themeIcon = <SunIcon />;
+  }
+
+  let menuIcon = <MenuIcon className="w-4 h-4" />;
+  if (mobileMenuOpen) {
+    menuIcon = <CloseIcon className="w-4 h-4" />;
+  }
+
+  let mobilePanelStateClass = 'opacity-0 scale-95 -translate-y-2 pointer-events-none';
+  if (mobileMenuOpen) {
+    mobilePanelStateClass = 'opacity-100 scale-100 translate-y-0 pointer-events-auto';
+  }
+
+  let backdropStateClass = 'opacity-0 pointer-events-none';
+  if (mobileMenuOpen) {
+    backdropStateClass = 'opacity-100 pointer-events-auto';
+  }
 
   return (
     <>
@@ -161,7 +194,7 @@ function Navbar() {
               aria-label="Toggle Color Theme"
               className="p-2 rounded-full border border-neutral-200/80 dark:border-neutral-800/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors flex items-center justify-center"
             >
-              {isDark ? <SunIcon /> : <MoonIcon />}
+              {themeIcon}
             </button>
 
             <button
@@ -170,11 +203,7 @@ function Navbar() {
               aria-expanded={mobileMenuOpen}
               className="md:hidden p-2 rounded-full border border-neutral-200/80 dark:border-neutral-800/80 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors flex items-center justify-center"
             >
-              {mobileMenuOpen ? (
-                <CloseIcon className="w-4 h-4" />
-              ) : (
-                <MenuIcon className="w-4 h-4" />
-              )}
+              {menuIcon}
             </button>
           </div>
         </div>
@@ -182,11 +211,7 @@ function Navbar() {
         <div
           inert={!mobileMenuOpen || undefined}
           aria-hidden={!mobileMenuOpen}
-          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 shadow-2xl p-4 md:hidden transition-[opacity,transform] duration-200 ease-out origin-top transform-gpu ${
-            mobileMenuOpen
-              ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
-              : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
-          }`}
+          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 shadow-2xl p-4 md:hidden transition-[opacity,transform] duration-200 ease-out origin-top transform-gpu ${mobilePanelStateClass}`}
         >
           <nav
             aria-label="Mobile Navigation"
@@ -225,9 +250,7 @@ function Navbar() {
       </header>
 
       <div
-        className={`fixed inset-0 z-30 bg-black/45 dark:bg-black/70 md:hidden transition-opacity duration-200 ease-out ${
-          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
+        className={`fixed inset-0 z-30 bg-black/45 dark:bg-black/70 md:hidden transition-opacity duration-200 ease-out ${backdropStateClass}`}
         onClick={() => setMobileMenuOpen(false)}
         aria-hidden="true"
       />
@@ -235,4 +258,4 @@ function Navbar() {
   );
 }
 
-export default React.memo(Navbar);
+export default memo(Navbar);

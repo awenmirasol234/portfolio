@@ -1,12 +1,12 @@
-import React, { useState, useRef, useCallback, useMemo, useEffect, Suspense, lazy } from 'react';
+import { memo, useState, useRef, useCallback, useMemo, useEffect, Suspense, lazy } from 'react';
 import CardSwap, { Card } from '@/components/ui/CardSwap/CardSwap';
 import { CertificateIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
 import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';
 import { preloadImage } from '@/lib/imageCache';
 
-const CertModal = lazy(() => import('@/components/modals/CertModal'));
-const preloadCertModal = () => import('@/components/modals/CertModal');
+const CertModal = lazy(() => import('@/components/sections/CertModal'));
+const preloadCertModal = () => import('@/components/sections/CertModal');
 
 function CertificateDeck() {
   const { theme } = useTheme();
@@ -94,6 +94,18 @@ function CertificateDeck() {
     }
   }, [activeCert]);
 
+  let certModal = null;
+  if (selectedCert) {
+    certModal = (
+      <Suspense fallback={null}>
+        <CertModal
+          cert={selectedCert}
+          onClose={handleCloseModal}
+        />
+      </Suspense>
+    );
+  }
+
   return (
     <>
       <div className="w-full flex flex-col items-center">
@@ -176,16 +188,9 @@ function CertificateDeck() {
         </div>
       </div>
 
-      {selectedCert ? (
-        <Suspense fallback={null}>
-          <CertModal
-            cert={selectedCert}
-            onClose={handleCloseModal}
-          />
-        </Suspense>
-      ) : null}
+      {certModal}
     </>
   );
 }
 
-export default React.memo(CertificateDeck);
+export default memo(CertificateDeck);

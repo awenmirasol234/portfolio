@@ -9,17 +9,46 @@ const DARK_BORDER_COLORS = ['#71717a', '#a1a1aa', '#e4e4e7'];
 const LIGHT_BORDER_COLORS = ['#d4d4d8', '#a1a1aa', '#71717a'];
 
 const EducationCard = memo(function EducationCard({ edu, isDark }) {
+  let glowColor = '240 5% 40%';
+  let backgroundColor = '#FFFFFF';
+  let glowIntensity = 0.65;
+  let colors = LIGHT_BORDER_COLORS;
+  if (isDark) {
+    glowColor = '0 0% 90%';
+    backgroundColor = '#141416';
+    glowIntensity = 1.0;
+    colors = DARK_BORDER_COLORS;
+  }
+
+  let locationContent = null;
+  if (edu.location) {
+    locationContent = (
+      <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+        {edu.location}
+      </p>
+    );
+  }
+
+  let majorContent = null;
+  if (edu.major) {
+    majorContent = (
+      <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+        {edu.major}
+      </p>
+    );
+  }
+
   return (
     <BorderGlow
       edgeSensitivity={30}
-      glowColor={isDark ? '0 0% 90%' : '240 5% 40%'}
-      backgroundColor={isDark ? '#141416' : '#FFFFFF'}
+      glowColor={glowColor}
+      backgroundColor={backgroundColor}
       borderRadius={16}
       glowRadius={32}
-      glowIntensity={isDark ? 1.0 : 0.65}
+      glowIntensity={glowIntensity}
       coneSpread={28}
       animated={false}
-      colors={isDark ? DARK_BORDER_COLORS : LIGHT_BORDER_COLORS}
+      colors={colors}
       className="w-full transition-colors"
     >
       <div className="p-6 space-y-4">
@@ -38,11 +67,7 @@ const EducationCard = memo(function EducationCard({ edu, isDark }) {
             <h3 className="font-serif text-lg font-normal text-neutral-900 dark:text-neutral-100 leading-snug">
               {edu.institution}
             </h3>
-            {edu.location ? (
-              <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-                {edu.location}
-              </p>
-            ) : null}
+            {locationContent}
           </div>
         </div>
 
@@ -50,11 +75,7 @@ const EducationCard = memo(function EducationCard({ edu, isDark }) {
           <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100 leading-snug">
             {edu.degree} in {edu.field}
           </p>
-          {edu.major ? (
-            <p className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-              {edu.major}
-            </p>
-          ) : null}
+          {majorContent}
         </div>
       </div>
     </BorderGlow>

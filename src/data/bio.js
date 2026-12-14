@@ -2,7 +2,6 @@ export const bio = {
   name: 'Al Duane Mirasol',
   role: 'Full Stack Developer',
   handle: 'awenmirasol234',
-  status: 'Available for projects',
   email: 'alduanecuevasmirasol@gmail.com',
   bio: 'Custom apps, business software, and automated workflows that keep your operations running smoothly.',
   aboutQuote:

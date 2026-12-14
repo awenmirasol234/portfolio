@@ -42,6 +42,31 @@ function ExperienceSection() {
             const isLast = idx === experience.length - 1;
             const period = formatPeriod(exp.startDate, exp.endDate, exp.current);
 
+            let entryPaddingClass = 'pb-6 sm:pb-8';
+            if (isLast) {
+              entryPaddingClass = 'pb-0';
+            }
+
+            let timelineLineClass = 'bottom-0';
+            if (isLast) {
+              timelineLineClass = 'h-7';
+            }
+
+            let statusDotClass =
+              'border-2 border-neutral-400 dark:border-neutral-600 bg-paper-light dark:bg-carbon-dark group-hover:border-neutral-900 dark:group-hover:border-neutral-200';
+            if (exp.current) {
+              statusDotClass = 'bg-emerald-500 ring-4 ring-emerald-500/20';
+            }
+
+            let activeBadge = null;
+            if (exp.current) {
+              activeBadge = (
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+                  Active
+                </span>
+              );
+            }
+
             return (
               <div key={exp.id} className="group flex items-stretch">
                 <div className="hidden sm:block w-36 md:w-40 shrink-0 pr-5 pt-6 text-right">
@@ -50,12 +75,10 @@ function ExperienceSection() {
                   </span>
                 </div>
 
-                <div className={`relative flex-1 pl-7 sm:pl-9 ${isLast ? 'pb-0' : 'pb-6 sm:pb-8'}`}>
+                <div className={`relative flex-1 pl-7 sm:pl-9 ${entryPaddingClass}`}>
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 top-0 w-px bg-paper-border dark:bg-carbon-border ${
-                      isLast ? 'h-7' : 'bottom-0'
-                    }`}
+                    className={`absolute left-0 top-0 w-px bg-paper-border dark:bg-carbon-border ${timelineLineClass}`}
                   />
 
                   <span
@@ -65,11 +88,7 @@ function ExperienceSection() {
 
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[4.5px] top-[23.5px] w-2.5 h-2.5 rounded-full transition-colors ${
-                      exp.current
-                        ? 'bg-emerald-500 ring-4 ring-emerald-500/20'
-                        : 'border-2 border-neutral-400 dark:border-neutral-600 bg-paper-light dark:bg-carbon-dark group-hover:border-neutral-900 dark:group-hover:border-neutral-200'
-                    }`}
+                    className={`absolute -left-[4.5px] top-[23.5px] w-2.5 h-2.5 rounded-full transition-colors ${statusDotClass}`}
                   />
 
                   <article className="rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card p-5 sm:p-6 space-y-4 shadow-sm transition-colors group-hover:border-neutral-400/80 dark:group-hover:border-neutral-600/80">
@@ -91,11 +110,7 @@ function ExperienceSection() {
                         </div>
 
                         <div className="flex items-center gap-2 flex-wrap shrink-0">
-                          {exp.current ? (
-                            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
-                              Active
-                            </span>
-                          ) : null}
+                          {activeBadge}
                           <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded border border-paper-border dark:border-carbon-border text-neutral-600 dark:text-neutral-400">
                             {exp.type}
                           </span>

@@ -81,6 +81,28 @@ function Modal({
   if (!isOpen) return null;
   if (typeof document === 'undefined') return null;
 
+  let closeButton = null;
+  if (showCloseButton) {
+    closeButton = (
+      <button
+        onClick={onClose}
+        className={closeButtonClassName}
+        aria-label="Close modal"
+      >
+        <CloseIcon className="w-5 h-5" />
+      </button>
+    );
+  }
+
+  let modalContent = children;
+  if (scrollable) {
+    modalContent = (
+      <div className={`overflow-y-auto flex-1 overscroll-contain ${contentClassName}`}>
+        {children}
+      </div>
+    );
+  }
+
   return createPortal(
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={ariaLabel}>
       {/* Backdrop */}
@@ -100,22 +122,8 @@ function Modal({
           className={`relative w-full ${maxWidth} max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] md:max-h-[calc(100dvh-4rem)] flex flex-col my-auto bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl modal-panel-enter ${containerClassName}`}
           onClick={(e) => e.stopPropagation()}
         >
-          {showCloseButton ? (
-            <button
-              onClick={onClose}
-              className={closeButtonClassName}
-              aria-label="Close modal"
-            >
-              <CloseIcon className="w-5 h-5" />
-            </button>
-          ) : null}
-          {scrollable ? (
-            <div className={`overflow-y-auto flex-1 overscroll-contain ${contentClassName}`}>
-              {children}
-            </div>
-          ) : (
-            children
-          )}
+          {closeButton}
+          {modalContent}
         </div>
       </div>
     </div>,
