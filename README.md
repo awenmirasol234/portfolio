@@ -29,7 +29,7 @@ The certificate sync script uses an installed Chrome or Edge browser through the
 - Native browser APIs and CSS for animation, carousels, viewport detection, caching, and interactions.
 - Node's built-in test runner for automated tests.
 
-There is no backend, API client, router, state-management library, or UI/animation library in this repository. The Plerdy click-tracking script in `index.html` is the only external runtime script.
+There is no backend, API client, router, state-management library, UI/animation library, or external runtime script in this repository.
 
 ## Page Structure
 

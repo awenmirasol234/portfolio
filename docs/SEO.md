@@ -57,4 +57,3 @@ Not verified here: browser rendering, mobile layout, and Core Web Vitals lab/fie
 - Homepage HTML is still client-rendered (`<div id="app">`); the `<noscript>` fallback mitigates non-rendering crawlers but full SSR/prerendering was intentionally not introduced.
 - `/images/*` is served with `no-cache, must-revalidate` (existing policy in both `vercel.json` and `public/_headers`); this favors fresh assets over repeat-visit caching.
 - `public/_headers` duplicates `vercel.json` headers and is ignored on Vercel; safe cleanup candidate.
-- Plerdy tracking script in `index.html` now loads only on the production host (`alduanemirasol.vercel.app`); no consent gate is implemented yet.

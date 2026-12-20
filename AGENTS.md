@@ -215,13 +215,7 @@ For motion:
 4. Match the existing section ID and scroll-offset classes.
 5. Confirm active-section tracking and mobile navigation.
 
-## 8. External Runtime Code
-
-`index.html` loads the Plerdy click-tracking script after page load and browser idle time.
-
-Treat changes to this script as privacy, CSP, security, and performance decisions. It is not an npm dependency.
-
-## 9. Validation
+## 8. Validation
 
 Before finishing:
 
@@ -237,7 +231,7 @@ Before finishing:
 
 Report failed or unavailable checks. Do not claim browser, accessibility, or visual validation without running it.
 
-## 10. Commits
+## 9. Commits
 
 Use focused Conventional Commit messages:
 
