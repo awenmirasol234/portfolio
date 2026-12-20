@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/frontend/active-section-math.test.js tests/frontend/project-route.test.js tests/frontend/project-page.test.js tests/frontend/scroll-stack-math.test.js tests/frontend/profile-card-math.test.js tests/frontend/card-swap-math.test.js tests/frontend/border-glow-math.test.js"
+    "test": "node --test tests/frontend/"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
