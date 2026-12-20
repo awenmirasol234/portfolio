@@ -113,8 +113,6 @@ Put portfolio content in the matching module under `src/data/`:
 
 Do not hardcode project data, personal details, links, skills, history, or FAQ content in JSX.
 
-Use [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for current data shapes.
-
 ## 5. Asset Rules
 
 `public/` files are served from `/`. Use root-relative URLs:

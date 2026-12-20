@@ -71,8 +71,6 @@ portfolio/
 │   │   ├── sections/
 │   │   └── ui/
 │   └── styles/
-├── docs/
-│   └── ADDING_DATA.md
 ├── index.html
 ├── postcss.config.js
 ├── tailwind.config.js
@@ -96,7 +94,6 @@ Edit portfolio content only in `src/data/`. The current data modules are:
 
 Files in `public/` are served from the site root. Use paths such as `/images/projects/example.webp`, `/icons/typescript.svg`, `/logos/example.svg`, and `/resume.pdf`; never include `public` in an asset URL.
 
-See [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for data shapes and maintenance steps.
 
 ## Design and Runtime Notes
 
