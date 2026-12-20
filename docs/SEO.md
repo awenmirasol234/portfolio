@@ -21,7 +21,7 @@ Production domain: `https://alduanemirasol.vercel.app` (canonical, Open Graph, a
 
 ## How project pages work
 
-- `npm run build` runs `vite build && node scripts/generate-project-pages.js`.
+- `npm run build` runs `vite build && node scripts/build/generate-project-pages.js`.
 - The script reads the built `dist/index.html`, then writes one `dist/projects/<slug>/index.html` per project in `src/data/projects.js` with per-project title, description, canonical, OG/Twitter tags, JSON-LD, and static fallback content inside `#app` (React replaces it on mount; `src/components/sections/ProjectPage.jsx` renders the same content from the same data).
 - It injects homepage `FAQPage`/`ItemList` JSON-LD into the homepage copy only, regenerates the `<noscript>` project list from `src/data/projects.js`, and writes `dist/sitemap.xml`.
 - The script fails the build if any project image path in the data does not exist under `public/`.

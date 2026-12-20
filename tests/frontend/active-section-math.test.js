@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   calculateReadingOffset,
   pickActiveSection,
-} from '../src/hooks/active-section-math.js';
+} from '../../src/hooks/active-section-math.js';
 
 test('reading offset uses the larger of top offset and 20% viewport, capped at 160', () => {
   assert.equal(calculateReadingOffset(16, 1000), 160);

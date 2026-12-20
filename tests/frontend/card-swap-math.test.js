@@ -14,7 +14,7 @@ import {
   calculateFitScale,
   getDragThreshold,
   calculateDragVelocity,
-} from '../src/components/ui/CardSwap/card-swap-math.js';
+} from '../../src/components/ui/CardSwap/card-swap-math.js';
 
 test('clamp and toNumeric normalize inputs', () => {
   assert.equal(clamp(15, 0, 10), 10);

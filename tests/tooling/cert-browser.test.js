@@ -4,7 +4,7 @@ import {
   mimeTypeFor,
   buildBrowserCandidates,
   selectBrowserPath,
-} from './cert-browser.js';
+} from '../../scripts/certificates/cert-browser.js';
 
 test('mimeTypeFor maps known extensions and defaults to webp', () => {
   assert.equal(mimeTypeFor('.png'), 'image/png');

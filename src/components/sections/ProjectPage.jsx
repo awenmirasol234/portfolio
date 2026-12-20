@@ -1,9 +1,10 @@
 import { memo } from 'react';
 import { projects, getProjectImages } from '@/data/projects';
 import { ProjectHighlights, ProjectLinks } from '@/components/sections/ProjectDetails';
+import { getProjectPagePath, getRelatedProjects } from '@/lib/projectPage';
 
 function ProjectPage({ project }) {
-  const otherProjects = projects.filter((item) => item.slug !== project?.slug);
+  const otherProjects = getRelatedProjects(project, projects);
 
   if (!project) {
     return (
@@ -22,7 +23,7 @@ function ProjectPage({ project }) {
         <ul className="space-y-2">
           {projects.map((item) => (
             <li key={item.slug}>
-              <a href={`/projects/${item.slug}/`} className="text-neutral-900 dark:text-neutral-100 underline underline-offset-4">
+              <a href={getProjectPagePath(item.slug)} className="text-neutral-900 dark:text-neutral-100 underline underline-offset-4">
                 {item.title}
               </a>
             </li>
@@ -33,6 +34,51 @@ function ProjectPage({ project }) {
   }
 
   const images = getProjectImages(project);
+
+  let capstoneLabel = '';
+  if (project.capstone) {
+    capstoneLabel = 'Capstone · ';
+  }
+
+  let imagesContent = null;
+  if (images.length > 0) {
+    imagesContent = (
+      <div className="space-y-4">
+        {images.map((src, index) => {
+          let loading = 'lazy';
+          let fetchPriority = 'auto';
+          if (index === 0) {
+            loading = 'eager';
+            fetchPriority = 'high';
+          }
+
+          return (
+            <img
+              key={src}
+              src={src}
+              alt={`${project.title} — project screenshot ${index + 1} of ${images.length}`}
+              loading={loading}
+              fetchPriority={fetchPriority}
+              decoding="async"
+              className="w-full rounded-2xl border border-paper-border dark:border-carbon-border object-cover"
+            />
+          );
+        })}
+      </div>
+    );
+  }
+
+  let highlightsContent = null;
+  if (project.highlights && project.highlights.length > 0) {
+    highlightsContent = (
+      <div className="space-y-3">
+        <h2 className="font-serif text-2xl font-normal text-neutral-900 dark:text-neutral-100">
+          Features &amp; highlights
+        </h2>
+        <ProjectHighlights highlights={project.highlights} />
+      </div>
+    );
+  }
 
   return (
     <section id="top" className="space-y-10">
@@ -46,7 +92,7 @@ function ProjectPage({ project }) {
 
       <header className="space-y-4">
         <p className="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-          {project.capstone ? 'Capstone · ' : ''}
+          {capstoneLabel}
           <span className="capitalize">{project.type}</span> · {project.year} · <span className="capitalize">{project.status}</span>
         </p>
         <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal leading-tight text-neutral-900 dark:text-neutral-100">
@@ -60,30 +106,9 @@ function ProjectPage({ project }) {
         </p>
       </header>
 
-      {images.length > 0 ? (
-        <div className="space-y-4">
-          {images.map((src, index) => (
-            <img
-              key={src}
-              src={src}
-              alt={`${project.title} — project screenshot ${index + 1} of ${images.length}`}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={index === 0 ? 'high' : 'auto'}
-              decoding="async"
-              className="w-full rounded-2xl border border-paper-border dark:border-carbon-border object-cover"
-            />
-          ))}
-        </div>
-      ) : null}
+      {imagesContent}
 
-      {project.highlights && project.highlights.length > 0 ? (
-        <div className="space-y-3">
-          <h2 className="font-serif text-2xl font-normal text-neutral-900 dark:text-neutral-100">
-            Features &amp; highlights
-          </h2>
-          <ProjectHighlights highlights={project.highlights} />
-        </div>
-      ) : null}
+      {highlightsContent}
 
       <div className="space-y-3 border-t border-paper-border dark:border-carbon-border pt-6">
         <h2 className="font-serif text-2xl font-normal text-neutral-900 dark:text-neutral-100">
@@ -117,7 +142,7 @@ function ProjectPage({ project }) {
           {otherProjects.map((item) => (
             <li key={item.slug}>
               <a
-                href={`/projects/${item.slug}/`}
+                href={getProjectPagePath(item.slug)}
                 className="block rounded-xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card px-4 py-3 text-sm text-neutral-900 dark:text-neutral-100 transition-colors hover:border-neutral-400 dark:hover:border-neutral-600"
               >
                 {item.title}

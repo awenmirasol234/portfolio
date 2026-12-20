@@ -65,8 +65,8 @@ Run `npm test` for logic changes and `npm run build` for source, styling, asset,
 
 The test command runs:
 
-- `scripts/cert-preview-policy.test.js`
-- `scripts/scroll-stack-math.test.js`
+- `tests/frontend/*.test.js`
+- `tests/tooling/*.test.js`
 
 The certificate sync script uses an installed Chrome or Edge browser through CDP. It uses Node built-ins and local modules; do not add an image-processing dependency for it.
 
@@ -84,7 +84,9 @@ This is a static, single-page React 19 application built with Vite 6 and Tailwin
 - `src/components/sections/`: page-flow sections, including project and certificate dialogs.
 - `src/components/ui/`: reusable primitives and interactive widgets.
 - `src/styles/`: global Tailwind and CSS rules.
-- `scripts/`: certificate tooling and focused Node tests.
+- `scripts/build/`: static SEO page and sitemap generation.
+- `scripts/certificates/`: certificate preview tooling.
+- `tests/`: Node tests for frontend logic and build tooling.
 - `public/`: static files served from the site root.
 
 The page currently renders:

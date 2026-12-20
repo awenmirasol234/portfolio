@@ -1,14 +1,21 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { projects, getProjectImages } from '../src/data/projects.js';
-import { faqs } from '../src/data/faqs.js';
+import { projects, getProjectImages } from '../../src/data/projects.js';
+import { faqs } from '../../src/data/faqs.js';
+import {
+  getProjectImageUrls,
+  getProjectMetaDescription,
+  getProjectPagePath,
+  getRelatedProjects,
+} from '../../src/lib/projectPage.js';
 
 const SITE_URL = 'https://alduanemirasol.vercel.app';
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
-const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(scriptDir, '../..');
 const distDir = path.join(rootDir, 'dist');
 const publicDir = path.join(rootDir, 'public');
 
@@ -20,18 +27,6 @@ function escapeHtml(value) {
     .replaceAll('"', '&quot;');
 }
 
-function truncateDescription(text, maxLength = 160) {
-  if (text.length <= maxLength) {
-    return text;
-  }
-  const sliced = text.slice(0, maxLength - 3);
-  const lastSpace = sliced.lastIndexOf(' ');
-  if (lastSpace > 0) {
-    return `${sliced.slice(0, lastSpace)}...`;
-  }
-  return `${sliced}...`;
-}
-
 function replaceOnce(html, pattern, replacement, label) {
   if (!pattern.test(html)) {
     throw new Error(`generate-project-pages: could not find ${label} in dist/index.html`);
@@ -41,9 +36,10 @@ function replaceOnce(html, pattern, replacement, label) {
 }
 
 function setMeta(html, selectorPattern, contentValue, label) {
-  const replacement = selectorPattern.startsWith('TAG:title')
-    ? `<title>${escapeHtml(contentValue)}</title>`
-    : null;
+  let replacement = null;
+  if (selectorPattern.startsWith('TAG:title')) {
+    replacement = `<title>${escapeHtml(contentValue)}</title>`;
+  }
   if (replacement) {
     return replaceOnce(html, /<title>[^<]*<\/title>/, replacement, label);
   }
@@ -116,7 +112,7 @@ function projectJsonLd(project, pageUrl, description, imageUrls) {
 }
 
 function projectStaticMarkup(project, imageUrls) {
-  const otherProjects = projects.filter((item) => item.slug !== project.slug);
+  const otherProjects = getRelatedProjects(project, projects);
   const images = imageUrls
     .map((src, index) => `        <img src="${escapeHtml(src)}" alt="${escapeHtml(`${project.title} — project screenshot ${index + 1}`)}" decoding="async" />`)
     .join('\n');
@@ -127,7 +123,7 @@ function projectStaticMarkup(project, imageUrls) {
     .map((tech) => `          <li>${escapeHtml(tech)}</li>`)
     .join('\n');
   const others = otherProjects
-    .map((item) => `          <li><a href="/projects/${escapeHtml(item.slug)}/">${escapeHtml(item.title)}</a></li>`)
+    .map((item) => `          <li><a href="${escapeHtml(getProjectPagePath(item.slug))}">${escapeHtml(item.title)}</a></li>`)
     .join('\n');
   const externalLinks = [];
   if (project.links?.github) {
@@ -168,7 +164,7 @@ function injectJsonLd(html, data) {
 }
 
 function buildSitemap() {
-  const urls = [`${SITE_URL}/`, ...projects.map((project) => `${SITE_URL}/projects/${project.slug}/`)];
+  const urls = [`${SITE_URL}/`, ...projects.map((project) => `${SITE_URL}${getProjectPagePath(project.slug)}`)];
   const entries = urls
     .map((url) => `  <url>\n    <loc>${escapeHtml(url)}</loc>\n  </url>`)
     .join('\n');
@@ -177,7 +173,7 @@ function buildSitemap() {
 
 function buildNoscriptProjectList() {
   return projects
-    .map((project) => `          <li><a href="/projects/${escapeHtml(project.slug)}/">${escapeHtml(project.title)}</a></li>`)
+    .map((project) => `          <li><a href="${escapeHtml(getProjectPagePath(project.slug))}">${escapeHtml(project.title)}</a></li>`)
     .join('\n');
 }
 
@@ -202,7 +198,7 @@ function homeExtraJsonLd() {
         '@type': 'ListItem',
         position: index + 1,
         name: project.title,
-        url: `${SITE_URL}/projects/${project.slug}/`,
+        url: `${SITE_URL}${getProjectPagePath(project.slug)}`,
       })),
     },
   ];
@@ -245,9 +241,9 @@ function main() {
   fs.writeFileSync(distIndexPath, homeHtml);
 
   for (const project of projects) {
-    const pageUrl = `${SITE_URL}/projects/${project.slug}/`;
-    const description = truncateDescription(project.description);
-    const imageUrls = getProjectImages(project).map((src) => `${SITE_URL}${src}`);
+    const pageUrl = `${SITE_URL}${getProjectPagePath(project.slug)}`;
+    const description = getProjectMetaDescription(project);
+    const imageUrls = getProjectImageUrls(project, SITE_URL);
     const imageUrl = imageUrls[0] || `${SITE_URL}/images/avatar/avatar.webp`;
 
     let html = applyProjectMeta(baseHtml, project, pageUrl, description, imageUrl);

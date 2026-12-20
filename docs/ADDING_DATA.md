@@ -113,7 +113,7 @@ Steps:
 3. Add the generated preview and full-image paths to `certifications.js`.
 4. Run `npm test` and `npm run build`.
 
-The sync script generates 0.5x WebP previews and removes orphan previews according to `scripts/cert-preview-policy.js`.
+The sync script generates 0.5x WebP previews and removes orphan previews according to `scripts/certificates/cert-preview-policy.js`.
 
 ## Skills
 

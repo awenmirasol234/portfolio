@@ -10,20 +10,14 @@ import CertificationsSection from '@/components/sections/CertificationsSection';
 import EducationFaqSection from '@/components/sections/EducationFaqSection';
 import ProjectPage from '@/components/sections/ProjectPage';
 import { projects } from '@/data/projects';
-
-function getProjectSlugFromPath() {
-  if (typeof window === 'undefined') {
-    return null;
-  }
-  const match = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
-  if (match) {
-    return match[1];
-  }
-  return null;
-}
+import { getProjectSlugFromPath } from '@/lib/projectRoute';
 
 export default function App() {
-  const projectSlug = getProjectSlugFromPath();
+  let pathname = null;
+  if (typeof window !== 'undefined') {
+    pathname = window.location.pathname;
+  }
+  const projectSlug = getProjectSlugFromPath(pathname);
 
   if (projectSlug) {
     const project = projects.find((item) => item.slug === projectSlug);

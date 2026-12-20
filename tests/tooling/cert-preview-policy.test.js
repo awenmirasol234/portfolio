@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { previewFileName, needsPreview, removeOrphanPreviews } from './cert-preview-policy.js';
+import { previewFileName, needsPreview, removeOrphanPreviews } from '../../scripts/certificates/cert-preview-policy.js';
 
 test('preview keeps webp names and converts other extensions', () => {
   assert.equal(previewFileName('cert.webp'), 'cert.webp');

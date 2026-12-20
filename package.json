@@ -8,10 +8,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/generate-project-pages.js",
+    "build": "vite build && node scripts/build/generate-project-pages.js",
     "preview": "vite preview",
-    "certs:sync": "node scripts/sync-cert-previews.js",
-    "test": "node --test scripts/cert-preview-policy.test.js scripts/scroll-stack-math.test.js scripts/active-section-math.test.js scripts/profile-card-math.test.js scripts/card-swap-math.test.js scripts/border-glow-math.test.js scripts/cert-browser.test.js"
+    "certs:sync": "node scripts/certificates/sync-cert-previews.js",
+    "test": "node --test tests/frontend/active-section-math.test.js tests/frontend/project-route.test.js tests/frontend/project-page.test.js tests/frontend/scroll-stack-math.test.js tests/frontend/profile-card-math.test.js tests/frontend/card-swap-math.test.js tests/frontend/border-glow-math.test.js tests/tooling/cert-preview-policy.test.js tests/tooling/cert-browser.test.js"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",

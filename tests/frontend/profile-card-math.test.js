@@ -7,7 +7,7 @@ import {
   resolvePalette,
   stepAxis,
   isStillMoving,
-} from '../src/components/ui/ProfileCard/profile-card-math.js';
+} from '../../src/components/ui/ProfileCard/profile-card-math.js';
 
 test('clamp bounds values', () => {
   assert.equal(clamp(5, 0, 10), 5);

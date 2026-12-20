@@ -13,7 +13,7 @@ A static React 19 portfolio built with Vite and Tailwind CSS. Portfolio content 
 ```bash
 npm install
 npm run dev        # Vite development server at http://localhost:5173
-npm test           # Node tests for certificate previews and ScrollStack math
+npm test           # Node tests for frontend logic and build tooling
 npm run build      # Production build in dist/
 npm run preview    # Preview the production build at http://localhost:4173
 npm run certs:sync # Generate certificate preview images
@@ -62,10 +62,15 @@ portfolio/
 │       └── certificates/
 │           └── previews/      # Generated certificate thumbnails
 ├── scripts/
-│   ├── cert-preview-policy.js
-│   ├── cert-preview-policy.test.js
-│   ├── scroll-stack-math.test.js
-│   └── sync-cert-previews.js
+│   ├── build/
+│   │   └── generate-project-pages.js
+│   └── certificates/
+│       ├── cert-browser.js
+│       ├── cert-preview-policy.js
+│       └── sync-cert-previews.js
+├── tests/
+│   ├── frontend/
+│   └── tooling/
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx
