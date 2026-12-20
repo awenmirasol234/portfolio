@@ -58,7 +58,6 @@ npm run dev        # Vite server at http://localhost:5173
 npm run build      # Production build in dist/
 npm run preview    # Production preview at http://localhost:4173
 npm test           # Node tests
-npm run certs:sync # Generate certificate previews
 ```
 
 Run `npm test` for logic changes and `npm run build` for source, styling, asset, or configuration changes.
@@ -66,9 +65,6 @@ Run `npm test` for logic changes and `npm run build` for source, styling, asset,
 The test command runs:
 
 - `tests/frontend/*.test.js`
-- `tests/tooling/*.test.js`
-
-The certificate sync script uses an installed Chrome or Edge browser through CDP. It uses Node built-ins and local modules; do not add an image-processing dependency for it.
 
 ## 3. Architecture Boundaries
 
@@ -84,9 +80,7 @@ This is a static, single-page React 19 application built with Vite 6 and Tailwin
 - `src/components/sections/`: page-flow sections, including project and certificate dialogs.
 - `src/components/ui/`: reusable primitives and interactive widgets.
 - `src/styles/`: global Tailwind and CSS rules.
-- `scripts/build/`: static SEO page and sitemap generation.
-- `scripts/certificates/`: certificate preview tooling.
-- `tests/`: Node tests for frontend logic and build tooling.
+- `tests/`: Node tests for frontend logic.
 - `public/`: static files served from the site root.
 
 The page currently renders:
@@ -127,7 +121,7 @@ Use [`docs/ADDING_DATA.md`](docs/ADDING_DATA.md) for current data shapes.
 
 ```text
 /images/projects/example.webp
-/images/certificates/previews/example.webp
+/images/certificates/example.webp
 /icons/typescript.svg
 /logos/institution.svg
 /resume.pdf
@@ -193,10 +187,9 @@ For motion:
 
 ### Add a certificate
 
-1. Add the full image to `public/images/certificates/`.
-2. Run `npm run certs:sync`.
-3. Add the generated preview and full-image paths to `src/data/certifications.js`.
-4. Run `npm test` and `npm run build`.
+1. Add the image to `public/images/certificates/`.
+2. Add the entry with its `fullImage` path to `src/data/certifications.js`.
+3. Run `npm test` and `npm run build`.
 
 ### Add a skill
 

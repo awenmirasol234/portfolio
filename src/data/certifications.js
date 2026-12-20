@@ -4,7 +4,6 @@ export const certifications = [
     title: 'E.M.P.O.W.E.R. Android Application',
     issuer: 'DSWD Field Office 7',
     issuedYear: 2025,
-    thumbnail: '/images/certificates/previews/dswd-slp.webp',
     fullImage: '/images/certificates/dswd-slp.webp',
   },
   {
@@ -12,7 +11,6 @@ export const certifications = [
     title: 'Electronic Scoreboard System Citation',
     issuer: 'Cebu Technological University',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/previews/electronic-scoreboard-system.webp',
     fullImage: '/images/certificates/electronic-scoreboard-system.webp',
   },
   {
@@ -20,7 +18,6 @@ export const certifications = [
     title: 'Introduction to Penetration Testing',
     issuer: 'Security Blue Team',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/previews/introduction-to-penetration-testing-course.webp',
     fullImage: '/images/certificates/introduction-to-penetration-testing-course.webp',
   },
   {
@@ -28,7 +25,6 @@ export const certifications = [
     title: 'Introduction to Dark Web Operations',
     issuer: 'Security Blue Team',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/previews/introduction-to-dark-web-operations-course.webp',
     fullImage: '/images/certificates/introduction-to-dark-web-operations-course.webp',
   },
   {
@@ -36,7 +32,6 @@ export const certifications = [
     title: 'Introduction to Vulnerability Management',
     issuer: 'Security Blue Team',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/previews/introduction-to-vulnerability-management-course.webp',
     fullImage: '/images/certificates/introduction-to-vulnerability-management-course.webp',
   },
   {
@@ -44,7 +39,6 @@ export const certifications = [
     title: 'Introduction to Cybersecurity',
     issuer: 'Cisco Networking Academy',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/previews/introduction-to-cybersecurity-course.webp',
     fullImage: '/images/certificates/introduction-to-cybersecurity-course.webp',
   },
   {
@@ -52,7 +46,6 @@ export const certifications = [
     title: 'E.M.P.O.W.E.R. Certificate of Appreciation',
     issuer: 'DSWD Field Office 7',
     issuedYear: 2026,
-    thumbnail: '/images/certificates/previews/dswd-slp-08-07-26.webp',
     fullImage: '/images/certificates/dswd-slp-08-07-26.webp',
   },
 ];

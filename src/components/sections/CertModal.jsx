@@ -13,7 +13,7 @@ function CertModal({ cert, onClose }) {
     >
       <div className="w-full bg-neutral-950 flex items-center justify-center p-2 sm:p-4 min-h-[320px] max-h-[75vh] overflow-hidden">
         <img
-          src={cert.fullImage || cert.thumbnail}
+          src={cert.fullImage}
           alt={cert.title}
           className="w-full h-auto max-h-[70vh] object-contain rounded rounded-t-[calc(theme(borderRadius.2xl)-theme(spacing.2)-1px)] sm:rounded-t-none shadow-2xl"
           loading="eager"

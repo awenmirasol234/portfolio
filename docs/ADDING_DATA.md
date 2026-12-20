@@ -92,8 +92,7 @@ Keep entries in the existing chronological order. Set `endDate` and `current` co
 ## Certifications
 
 File: `src/data/certifications.js`
-Full images: `public/images/certificates/`
-Previews: `public/images/certificates/previews/`
+Images: `public/images/certificates/`
 
 ```javascript
 {
@@ -101,19 +100,15 @@ Previews: `public/images/certificates/previews/`
   title: 'Certificate Name',
   issuer: 'Issuing Organization',
   issuedYear: 2026,
-  thumbnail: '/images/certificates/previews/certificate-name.webp',
   fullImage: '/images/certificates/certificate-name.webp',
 }
 ```
 
 Steps:
 
-1. Add the full certificate image to `public/images/certificates/`.
-2. Run `npm run certs:sync`.
-3. Add the generated preview and full-image paths to `certifications.js`.
-4. Run `npm test` and `npm run build`.
-
-The sync script generates 0.5x WebP previews and removes orphan previews according to `scripts/certificates/cert-preview-policy.js`.
+1. Add the certificate image to `public/images/certificates/`.
+2. Add the entry with its `fullImage` path to `certifications.js`.
+3. Run `npm test` and `npm run build`.
 
 ## Skills
 

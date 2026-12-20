@@ -16,10 +16,7 @@ npm run dev        # Vite development server at http://localhost:5173
 npm test           # Node tests for frontend logic and build tooling
 npm run build      # Production build in dist/
 npm run preview    # Preview the production build at http://localhost:4173
-npm run certs:sync # Generate certificate preview images
 ```
-
-The certificate sync script uses an installed Chrome or Edge browser through the DevTools Protocol. It does not require an image-processing npm package.
 
 ## Stack
 
@@ -60,17 +57,8 @@ portfolio/
 │       ├── engagements/
 │       ├── projects/
 │       └── certificates/
-│           └── previews/      # Generated certificate thumbnails
-├── scripts/
-│   ├── build/
-│   │   └── generate-project-pages.js
-│   └── certificates/
-│       ├── cert-browser.js
-│       ├── cert-preview-policy.js
-│       └── sync-cert-previews.js
 ├── tests/
-│   ├── frontend/
-│   └── tooling/
+│   └── frontend/
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx
