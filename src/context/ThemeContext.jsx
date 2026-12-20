@@ -17,6 +17,14 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+      if (theme === 'dark') {
+        themeColor.setAttribute('content', '#0C0C0D');
+      } else {
+        themeColor.setAttribute('content', '#F8F8F7');
+      }
+    }
     try {
       localStorage.setItem('theme', theme);
     } catch {

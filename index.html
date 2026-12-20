@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-PH">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,7 +22,7 @@
   <meta property="og:image:width" content="720" />
   <meta property="og:image:height" content="669" />
   <meta property="og:image:alt" content="Al Duane Mirasol, Software Developer in Cebu, Philippines" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@AlDuane86906" />
   <meta name="twitter:title" content="Al Duane Mirasol | Software Developer in Cebu, Philippines" />
   <meta name="twitter:description" content="Al Duane Mirasol is a full stack software developer in Cebu, Philippines building web and mobile apps, business systems, Linux server setups, and database-backed tools." />
@@ -107,6 +107,14 @@
         document.documentElement.classList.remove('dark');
       } else {
         document.documentElement.classList.add('dark');
+      }
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) {
+        if (stored === 'light') {
+          themeColor.setAttribute('content', '#F8F8F7');
+        } else {
+          themeColor.setAttribute('content', '#0C0C0D');
+        }
       }
     })();
   </script>
