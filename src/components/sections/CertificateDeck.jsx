@@ -1,9 +1,8 @@
-import { memo, useState, useRef, useCallback, useMemo, useEffect, Suspense, lazy } from 'react';
+import { memo, useState, useRef, useCallback, useMemo, Suspense, lazy } from 'react';
 import CardSwap, { Card } from '@/components/ui/CardSwap/CardSwap';
 import { CertificateIcon, ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
 import { certifications } from '@/data/certifications';
 import { useTheme } from '@/context/ThemeContext';
-import { preloadImage } from '@/lib/imageCache';
 
 const CertModal = lazy(() => import('@/components/sections/CertModal'));
 const preloadCertModal = () => import('@/components/sections/CertModal');
@@ -13,12 +12,6 @@ function CertificateDeck() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedCert, setSelectedCert] = useState(null);
   const cardSwapRef = useRef(null);
-
-  useEffect(() => {
-    certifications.forEach((cert) => {
-      preloadImage(cert.thumbnail);
-    });
-  }, []);
 
   const certCards = useMemo(
     () =>
@@ -85,14 +78,9 @@ function CertificateDeck() {
     cardSwapRef.current?.next();
   }, []);
 
-  const activeCert = certifications[activeIndex] || certifications[0];
-
   const handlePreloadActiveCert = useCallback(() => {
     preloadCertModal();
-    if (activeCert?.fullImage) {
-      preloadImage(activeCert.fullImage);
-    }
-  }, [activeCert]);
+  }, []);
 
   let certModal = null;
   if (selectedCert) {

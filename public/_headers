@@ -1,8 +1,0 @@
-/images/*
-  Cache-Control: no-cache, must-revalidate
-/icons/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
-/logos/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
-/favicon.svg
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

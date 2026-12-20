@@ -1,17 +1,15 @@
 import { memo, useState, useCallback, Suspense, lazy } from 'react';
 import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack/ScrollStack';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { projects, defaultServiceHighlights, getProjectImages } from '@/data/projects';
+import { projects, defaultServiceHighlights } from '@/data/projects';
 import { SECTION_IDS } from '@/data/navigation';
 import { ServiceIcon } from '@/components/ui/Icons';
-import { preloadImage } from '@/lib/imageCache';
 
 const ProjectModal = lazy(() => import('@/components/sections/ProjectModal'));
 const preloadProjectModal = () => import('@/components/sections/ProjectModal');
 
-function handleWarmProject(project) {
+function handleWarmProject() {
   preloadProjectModal();
-  preloadImage(getProjectImages(project)[0]);
 }
 
 function ProjectStackCard({ project, index, onOpen, onWarm }) {

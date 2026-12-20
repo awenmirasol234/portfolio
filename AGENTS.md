@@ -74,7 +74,7 @@ The certificate sync script uses an installed Chrome or Edge browser through CDP
 
 This is a static, single-page React 19 application built with Vite 6 and Tailwind CSS.
 
-- `src/main.jsx`: React root, `StrictMode`, `ThemeProvider`, and production service-worker registration.
+- `src/main.jsx`: React root, `StrictMode`, and `ThemeProvider`.
 - `src/App.jsx`: page composition and section order.
 - `src/data/`: all portfolio content.
 - `src/context/`: shared React context.
@@ -143,10 +143,6 @@ Use:
 - `decoding="async"` on every new `<img>`.
 - Loading behavior appropriate to the image's role and surrounding component.
 
-Project images use `no-cache, must-revalidate` headers so updated portfolio assets are available without manual cache clearing. Icons and logos retain normal browser caching.
-
-For high-resolution modal images, reuse `preloadImage()` from `src/lib/imageCache.js` on the existing hover or focus path when useful.
-
 ## 6. UI and Motion Rules
 
 Reuse existing primitives before creating new ones:
@@ -157,7 +153,6 @@ Reuse existing primitives before creating new ones:
 - `Modal`
 - `SectionHeader`
 - `useScrollLock`
-- `preloadImage`
 
 Interactive widgets with their own styles live in these folders:
 
