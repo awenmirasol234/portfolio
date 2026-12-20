@@ -19,7 +19,7 @@ function HeroSection() {
           <span>{hero.eyebrow || bio.location}</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-[1.06] tracking-tight text-neutral-900 dark:text-neutral-50 break-words">
-          <span className="sr-only">Al Duane Mirasol — Software Developer in Cebu, Philippines. </span>
+          <span className="sr-only">{bio.name} — {bio.role} in {bio.location}. </span>
           {hero.headlinePrefix}
           <span className="italic font-light">{hero.headlineItalic}</span>
           {hero.headlineSuffix}

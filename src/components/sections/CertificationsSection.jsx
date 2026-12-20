@@ -7,7 +7,7 @@ const CertificateDeck = lazy(() => import('./CertificateDeck'));
 
 export default function CertificationsSection() {
   const [sectionRef, ready] = useNearViewport();
-  const placeholder = <div aria-hidden="true" className="h-[439px] sm:h-[538px] md:h-[648px]" />;
+  const placeholder = <div aria-hidden="true" className="h-[439px] sm:h-[538px] md:h-[668px]" />;
 
   let deckContent = placeholder;
   if (ready) {

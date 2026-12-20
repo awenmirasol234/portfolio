@@ -47,7 +47,6 @@ const EducationCard = memo(function EducationCard({ edu, isDark }) {
       glowRadius={32}
       glowIntensity={glowIntensity}
       coneSpread={28}
-      animated={false}
       colors={colors}
       className="w-full transition-colors"
     >

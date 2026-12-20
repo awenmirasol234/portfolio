@@ -55,6 +55,36 @@ function Navbar() {
   const navDockRef = useRef(null);
   const { activeSection, setProgrammaticTarget } = useActiveSection(sectionIds, 16);
 
+  const scrollToHref = useCallback(
+    (href) => {
+      if (!href || href === '#') {
+        setProgrammaticTarget('', 0);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return true;
+      }
+
+      const targetId = href.slice(1);
+      const target = document.getElementById(targetId);
+      if (!target) return false;
+
+      const navDock = navDockRef.current;
+      let headerOffset = 88;
+      if (navDock) {
+        headerOffset = navDock.getBoundingClientRect().bottom + 16;
+      }
+
+      const headingTop = getSectionHeadingTop(target);
+      const targetTop = headingTop + window.scrollY - headerOffset;
+      const maxScrollTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollTop = Math.round(Math.max(0, Math.min(targetTop, maxScrollTop)));
+
+      setProgrammaticTarget(targetId, scrollTop);
+      window.scrollTo({ top: scrollTop, behavior: 'smooth' });
+      return true;
+    },
+    [setProgrammaticTarget]
+  );
+
   const handleNavigation = useCallback(
     (event, href) => {
       event.preventDefault();
@@ -72,36 +102,30 @@ function Navbar() {
       if (!href || href === '#') {
         setProgrammaticTarget('', 0);
         window.history.pushState(null, '', window.location.pathname + window.location.search);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToHref('#');
         setMobileMenuOpen(false);
         return;
       }
 
-      const targetId = href.slice(1);
-      const target = document.getElementById(targetId);
-      if (!target) return;
-
-      const navDock = navDockRef.current;
-
-      let headerOffset = 88;
-      if (navDock) {
-        headerOffset = navDock.getBoundingClientRect().bottom + 16;
+      if (scrollToHref(href)) {
+        window.history.pushState(null, '', href);
+        setMobileMenuOpen(false);
       }
-
-      const headingTop = getSectionHeadingTop(target);
-      const targetTop = headingTop + window.scrollY - headerOffset;
-      const maxScrollTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const scrollTop = Math.round(Math.max(0, Math.min(targetTop, maxScrollTop)));
-
-      setProgrammaticTarget(targetId, scrollTop);
-      window.history.pushState(null, '', href);
-      window.scrollTo({ top: scrollTop, behavior: 'smooth' });
-      setMobileMenuOpen(false);
     },
-    [setProgrammaticTarget]
+    [scrollToHref, setProgrammaticTarget]
   );
 
   useScrollLock(mobileMenuOpen);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const handlePopState = () => {
+      if (window.location.pathname !== '/') return;
+      scrollToHref(window.location.hash);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [scrollToHref]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;

@@ -10,13 +10,6 @@
   overflow-anchor: none;
 }
 
-.scroll-stack--contained {
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 .scroll-stack__inner {
   position: relative;
   padding-inline: clamp(0.25rem, 1.5%, 1.5rem);

@@ -304,25 +304,6 @@
   text-overflow: ellipsis;
 }
 
-.profile-card__status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
-  line-height: 1.25;
-  color: var(--pc-muted);
-  white-space: nowrap;
-}
-
-.profile-card__status::before {
-  content: '';
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--pc-status);
-}
-
 .profile-card__contact {
   display: flex;
   align-items: center;

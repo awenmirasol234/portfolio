@@ -5,10 +5,7 @@ function ImageCarousel({
   images = [],
   title = '',
   aspectRatio = 'aspect-[16/9]',
-  className = '',
-  showScrim = false,
-  hideNavOnDesktopUnlessHover = false,
-  renderBottomBar = null,
+  showDots = true,
   renderBelow = null,
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -16,16 +13,10 @@ function ImageCarousel({
   const touchEndXRef = useRef(0);
 
   const slides = useMemo(() => {
-    return (images || []).map((item, idx) => {
-      if (typeof item === 'string') {
-        return { src: item, alt: `${title} - Slide ${idx + 1}` };
-      }
-      return {
-        src: item?.src || '',
-        alt: item?.alt || item?.caption || `${title} - Slide ${idx + 1}`,
-        caption: item?.caption || '',
-      };
-    });
+    return (images || []).map((src, idx) => ({
+      src,
+      alt: `${title} - Slide ${idx + 1}`,
+    }));
   }, [images, title]);
 
   const count = slides.length;
@@ -83,11 +74,6 @@ function ImageCarousel({
 
   const currentSlide = slides[safeIndex] || slides[0];
 
-  let navHoverClass = '';
-  if (hideNavOnDesktopUnlessHover) {
-    navHoverClass =
-      'sm:opacity-0 sm:group-hover:opacity-100 sm:transition-opacity duration-200';
-  }
   const renderContext = {
     currentItem: currentSlide,
     currentIndex: safeIndex,
@@ -113,13 +99,6 @@ function ImageCarousel({
     touchEndHandler = handleTouchEnd;
   }
 
-  let scrimContent = null;
-  if (showScrim) {
-    scrimContent = (
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
-    );
-  }
-
   let navButtons = null;
   if (hasMultiple) {
     navButtons = (
@@ -128,7 +107,7 @@ function ImageCarousel({
           type="button"
           onClick={handlePrev}
           aria-label="Previous image"
-          className={`absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 hover:bg-black/85 text-white backdrop-blur-md border border-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${navHoverClass}`}
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 hover:bg-black/85 text-white backdrop-blur-md border border-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <ChevronLeftIcon className="w-4 h-4" />
         </button>
@@ -137,7 +116,7 @@ function ImageCarousel({
           type="button"
           onClick={handleNext}
           aria-label="Next image"
-          className={`absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 hover:bg-black/85 text-white backdrop-blur-md border border-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${navHoverClass}`}
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/60 hover:bg-black/85 text-white backdrop-blur-md border border-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           <ChevronRightIcon className="w-4 h-4" />
         </button>
@@ -146,9 +125,7 @@ function ImageCarousel({
   }
 
   let bottomBarContent = null;
-  if (renderBottomBar) {
-    bottomBarContent = renderBottomBar(renderContext);
-  } else if (hasMultiple) {
+  if (showDots && hasMultiple) {
     bottomBarContent = (
       <>
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
@@ -187,7 +164,7 @@ function ImageCarousel({
         onTouchStart={touchStartHandler}
         onTouchMove={touchMoveHandler}
         onTouchEnd={touchEndHandler}
-        className={`relative w-full ${aspectRatio} overflow-hidden select-none group touch-pan-y ${className}`}
+        className={`relative w-full ${aspectRatio} overflow-hidden select-none group touch-pan-y`}
         aria-label={title || 'Image carousel'}
       >
         <div
@@ -204,7 +181,7 @@ function ImageCarousel({
               <div key={slide.src || idx} className="w-full h-full shrink-0 relative">
                 <img
                   src={slide.src}
-                  alt={slide.alt || `${title} - Image ${idx + 1}`}
+                  alt={slide.alt}
                   className="w-full h-full object-cover object-center pointer-events-none"
                   loading={slideLoading}
                   decoding="async"
@@ -215,7 +192,6 @@ function ImageCarousel({
           })}
         </div>
 
-        {scrimContent}
         {navButtons}
         {bottomBarContent}
       </div>

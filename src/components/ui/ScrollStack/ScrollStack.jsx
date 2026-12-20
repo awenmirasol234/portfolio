@@ -26,14 +26,8 @@ const ScrollStack = ({
   itemStackDistance = 24,
   stackPosition = '15%',
   itemScale = 0.03,
-  baseScale,
   dimAmount = 0.2,
-  blurAmount = 0,
-  tiltAmount = 0,
-  rotationAmount = 0,
   holdDistance = 200,
-  useWindowScroll = true,
-  onStackComplete
 }) => {
   const rootRef = useRef(null);
   const innerRef = useRef(null);
@@ -42,10 +36,7 @@ const ScrollStack = ({
   const scheduleRef = useRef(null);
   const items = Children.toArray(children);
 
-  let resolvedBaseScale = Math.max(0.5, 1 - (items.length - 1) * itemScale);
-  if (baseScale !== undefined) {
-    resolvedBaseScale = baseScale;
-  }
+  const baseScale = Math.max(0.5, 1 - (items.length - 1) * itemScale);
 
   useLayoutEffect(() => {
     settingsRef.current = {
@@ -53,13 +44,9 @@ const ScrollStack = ({
       itemStackDistance,
       stackPosition,
       itemScale,
-      baseScale: resolvedBaseScale,
+      baseScale,
       dimAmount,
-      blurAmount,
-      tiltAmount,
-      rotationAmount,
       holdDistance,
-      onStackComplete
     };
     scheduleRef.current?.();
   }, [
@@ -67,13 +54,9 @@ const ScrollStack = ({
     itemStackDistance,
     stackPosition,
     itemScale,
-    resolvedBaseScale,
+    baseScale,
     dimAmount,
-    blurAmount,
-    tiltAmount,
-    rotationAmount,
     holdDistance,
-    onStackComplete
   ]);
 
   useLayoutEffect(() => {
@@ -82,16 +65,9 @@ const ScrollStack = ({
     const end = endRef.current;
     if (!root || !inner || !end) return undefined;
 
-    const windowed = useWindowScroll;
-
-    let target = root;
-    if (windowed) {
-      target = window;
-    }
     const cache = new Map();
     let measureFrame = 0;
     let scrollFrame = 0;
-    let complete = false;
     let cachedPoints = [];
     let cachedHeights = [];
     let cachedCards = [];
@@ -108,12 +84,7 @@ const ScrollStack = ({
     const reduceMotion =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-    const readScroll = () => {
-      if (windowed) {
-        return window.scrollY;
-      }
-      return root.scrollTop;
-    };
+    const readScroll = () => window.scrollY;
 
     const write = (key, value, apply) => {
       if (cache.get(key) === value) return false;
@@ -133,56 +104,24 @@ const ScrollStack = ({
       lastAppliedScroll = currentScroll;
 
       const depths = calculateStackDepths(currentScroll, cachedPoints, cachedHeights, cachedOffset);
-      const lastCover = depths[count - 2] ?? 0;
       const dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
-      const hasTilt = !reduceMotion && (settings.tiltAmount !== 0 || settings.rotationAmount !== 0);
 
       for (let i = 0; i < count; i++) {
         const card = cachedCards[i];
         if (!card) continue;
         const depth = depths[i];
-        const lean = Math.min(depth, 1);
 
         let scale = Math.max(Math.min(settings.baseScale, 1), 1 - depth * settings.itemScale);
         if (reduceMotion) {
           scale = 1;
         }
 
-        const tilt = -lean * settings.tiltAmount;
-
-        let turnSign = 1;
-        if (i % 2) {
-          turnSign = -1;
-        }
-        const turn = lean * settings.rotationAmount * turnSign;
-
-        let blur = depth * settings.blurAmount;
-        if (reduceMotion) {
-          blur = 0;
-        }
-
         const dim = 1 - Math.pow(1 - dimStep, depth);
-        const transform = buildCardTransform({
-          depth,
-          scale,
-          tilt,
-          turn,
-          hasTilt,
-          reduceMotion,
-        });
+        const transform = buildCardTransform({ depth, scale, reduceMotion });
 
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
         });
-        if (settings.blurAmount > 0) {
-          let filterValue = '';
-          if (blur > 0.01) {
-            filterValue = `blur(${blur.toFixed(2)}px)`;
-          }
-          write(`filter${i}`, filterValue, value => {
-            card.style.filter = value;
-          });
-        }
         write(`dim${i}`, dim.toFixed(3), value => {
           const shade = cachedShades[i];
           if (shade) {
@@ -191,12 +130,6 @@ const ScrollStack = ({
             card.style.setProperty('--scroll-stack-dim', value);
           }
         });
-      }
-
-      const done = count > 1 && lastCover >= 0.999;
-      if (done !== complete) {
-        complete = done;
-        if (done) settings.onStackComplete?.();
       }
     };
 
@@ -207,27 +140,13 @@ const ScrollStack = ({
       if (!settings || !slots.length) return;
 
       // Batch all DOM geometry reads before style writes to avoid forced synchronous reflow
-      let viewHeight = root.clientHeight;
-      let viewTop = root.getBoundingClientRect().top + root.clientTop;
-      if (windowed) {
-        viewHeight = window.innerHeight;
-        viewTop = 0;
-      }
+      const viewHeight = window.innerHeight;
       const heights = slots.map(slot => slot.offsetHeight);
       const currentScroll = readScroll();
       const innerRect = inner.getBoundingClientRect();
 
       const stackTop = Math.round(resolveOffset(settings.stackPosition, viewHeight));
       const offset = settings.itemStackDistance;
-      const lastPin = stackTop + (slots.length - 1) * offset;
-
-      let padTop = stackTop;
-      let endExtra = Math.max(0, viewHeight - lastPin - heights[heights.length - 1]);
-      if (windowed) {
-        padTop = 0;
-        endExtra = 0;
-      }
-      const endHeight = settings.holdDistance + endExtra;
 
       // Update sticky slot top positions in exact integer pixels to prevent subpixel jitter
       slots.forEach((slot, index) => {
@@ -237,22 +156,14 @@ const ScrollStack = ({
         });
       });
 
-      write('padTop', padTop, value => {
-        inner.style.paddingTop = `${value}px`;
-      });
-      write('endHeight', endHeight, value => {
+      write('endHeight', settings.holdDistance, value => {
         end.style.height = `${value}px`;
       });
 
       cachedCards = slots.map(slot => slot.firstElementChild);
       cachedShades = cachedCards.map(card => card?.querySelector('.scroll-stack-card__shade') ?? null);
 
-      let innerDocTop = innerRect.top - viewTop + currentScroll + padTop;
-      if (windowed) {
-        innerDocTop = innerRect.top + currentScroll + padTop;
-      }
-
-      let flow = innerDocTop;
+      let flow = innerRect.top + currentScroll;
       cachedPoints = heights.map((height, i) => {
         const point = flow - stackTop - i * offset;
         flow += height + settings.itemDistance;
@@ -313,7 +224,7 @@ const ScrollStack = ({
       root.setAttribute('data-stack-active', '');
     }
 
-    target.addEventListener('scroll', scheduleScroll, { passive: true });
+    window.addEventListener('scroll', scheduleScroll, { passive: true });
     window.addEventListener('resize', scheduleMeasure);
     scheduleRef.current = scheduleMeasure;
     measureLayout();
@@ -323,21 +234,16 @@ const ScrollStack = ({
       cancelAnimationFrame(scrollFrame);
       observer.disconnect();
       intersectionObserver?.disconnect();
-      target.removeEventListener('scroll', scheduleScroll);
+      window.removeEventListener('scroll', scheduleScroll);
       window.removeEventListener('resize', scheduleMeasure);
       scheduleRef.current = null;
     };
-  }, [useWindowScroll, items.length]);
-
-  let modeClass = 'scroll-stack--contained';
-  if (useWindowScroll) {
-    modeClass = 'scroll-stack--window';
-  }
+  }, [items.length]);
 
   return (
     <div
       ref={rootRef}
-      className={`scroll-stack ${modeClass} ${className}`.trim()}
+      className={`scroll-stack scroll-stack--window ${className}`.trim()}
     >
       <div ref={innerRef} className="scroll-stack__inner">
         {items.map((child, index) => {

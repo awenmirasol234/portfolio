@@ -168,12 +168,18 @@ function injectJsonLd(html, data) {
   return replaceOnce(html, /<\/head>/, `${script}</head>`, 'closing </head>');
 }
 
-function buildSitemap(lastmod) {
+function buildSitemap() {
   const urls = [`${SITE_URL}/`, ...projects.map((project) => `${SITE_URL}/projects/${project.slug}/`)];
   const entries = urls
-    .map((url) => `  <url>\n    <loc>${escapeHtml(url)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+    .map((url) => `  <url>\n    <loc>${escapeHtml(url)}</loc>\n  </url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
+function buildNoscriptProjectList() {
+  return projects
+    .map((project) => `          <li><a href="/projects/${escapeHtml(project.slug)}/">${escapeHtml(project.title)}</a></li>`)
+    .join('\n');
 }
 
 function homeExtraJsonLd() {
@@ -226,7 +232,14 @@ function main() {
 
   assertProjectImagesExist();
 
-  let homeHtml = fs.readFileSync(distIndexPath, 'utf8');
+  const baseHtml = fs.readFileSync(distIndexPath, 'utf8');
+
+  let homeHtml = replaceOnce(
+    baseHtml,
+    /(<noscript>[\s\S]*?<h2>Projects<\/h2>\s*<ul>\n)[\s\S]*?(\n\s*<\/ul>)/,
+    `$1${buildNoscriptProjectList()}$2`,
+    'noscript project list',
+  );
   for (const data of homeExtraJsonLd()) {
     homeHtml = injectJsonLd(homeHtml, data);
   }
@@ -238,7 +251,7 @@ function main() {
     const imageUrls = getProjectImages(project).map((src) => `${SITE_URL}${src}`);
     const imageUrl = imageUrls[0] || `${SITE_URL}/images/avatar/avatar.webp`;
 
-    let html = applyProjectMeta(homeHtml, project, pageUrl, description, imageUrl);
+    let html = applyProjectMeta(baseHtml, project, pageUrl, description, imageUrl);
     html = injectJsonLd(html, projectJsonLd(project, pageUrl, description, imageUrls));
     html = replaceOnce(
       html,
@@ -252,12 +265,10 @@ function main() {
     fs.writeFileSync(path.join(projectDir, 'index.html'), html);
   }
 
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const sitemap = buildSitemap(lastmod);
+  const sitemap = buildSitemap();
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap);
-  fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemap);
 
-  console.log(`generate-project-pages: wrote ${projects.length} project pages and sitemap (lastmod ${lastmod})`);
+  console.log(`generate-project-pages: wrote ${projects.length} project pages and sitemap`);
 }
 
 main();

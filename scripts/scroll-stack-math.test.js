@@ -30,21 +30,17 @@ test('formats numeric lengths with px and passes strings through', () => {
   assert.equal(toLength('17%'), '17%');
 });
 
-test('builds card transforms for scale, tilt, and reduced motion', () => {
+test('builds card transforms for scale and reduced motion', () => {
   assert.equal(
-    buildCardTransform({ depth: 1, scale: 0.9, tilt: 0, turn: 0, hasTilt: false, reduceMotion: false }),
+    buildCardTransform({ depth: 1, scale: 0.9, reduceMotion: false }),
     'scale3d(0.9000, 0.9000, 1)'
   );
   assert.equal(
-    buildCardTransform({ depth: 1, scale: 0.9, tilt: -2, turn: 3, hasTilt: true, reduceMotion: false }),
-    'perspective(1200px) rotateX(-2.00deg) rotate(3.00deg) scale3d(0.9000, 0.9000, 1)'
-  );
-  assert.equal(
-    buildCardTransform({ depth: 0, scale: 0.9, tilt: 0, turn: 0, hasTilt: false, reduceMotion: false }),
+    buildCardTransform({ depth: 0, scale: 0.9, reduceMotion: false }),
     ''
   );
   assert.equal(
-    buildCardTransform({ depth: 1, scale: 0.9, tilt: 0, turn: 0, hasTilt: false, reduceMotion: true }),
+    buildCardTransform({ depth: 1, scale: 0.9, reduceMotion: true }),
     ''
   );
 });

@@ -64,13 +64,12 @@ const THEMES = {
 const TAU = Math.PI * 2;
 const AXES = ['x', 'y', 'z', 'r', 'p'];
 
-export const Card = forwardRef(({ customClass, className, children, ...rest }, ref) => (
-  <div ref={ref} {...rest} className={['card-swap-card', customClass, className].filter(Boolean).join(' ')}>
+export const Card = ({ className, children, ...rest }) => (
+  <div {...rest} className={['card-swap-card', className].filter(Boolean).join(' ')}>
     {children}
     <span className="card-swap-card-rim" aria-hidden="true" />
   </div>
-));
-Card.displayName = 'Card';
+);
 
 const CardSwap = forwardRef(
   (
@@ -81,7 +80,6 @@ const CardSwap = forwardRef(
       verticalDistance: propVerticalDistance,
       depth: propDepth,
       skewAmount: propSkewAmount,
-      skew: propSkew,
       visibleCards = 4,
       delay: propDelay,
       autoplay = true,
@@ -93,12 +91,10 @@ const CardSwap = forwardRef(
       hoverSpread: propHoverSpread,
       dim = 0.5,
       cardRadius = 18,
-      pad: propPad,
       intro = true,
       theme = 'dark',
       onSelectActiveCard,
       onChange,
-      className = '',
       children
     },
     ref
@@ -106,7 +102,7 @@ const CardSwap = forwardRef(
     const cardDistance = toNumeric(propCardDistance, 60);
     const verticalDistance = toNumeric(propVerticalDistance, 70);
     const depth = toNumeric(propDepth, 90);
-    const skewAmount = toNumeric(propSkewAmount ?? propSkew, 6);
+    const skewAmount = toNumeric(propSkewAmount, 6);
     const delay = toNumeric(propDelay, 4000);
     const speed = toNumeric(propSpeed, 1);
     const bounce = toNumeric(propBounce, 0.35);
@@ -139,10 +135,9 @@ const CardSwap = forwardRef(
           depth: Math.max(0, depth),
           skewAmount,
           visible,
-          hoverSpread,
-          pad: propPad
+          hoverSpread
         }),
-      [cardWidth, cardHeight, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread, propPad]
+      [cardWidth, cardHeight, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread]
     );
 
     settingsRef.current = {
@@ -904,11 +899,6 @@ const CardSwap = forwardRef(
       }
     };
 
-    let wrapperClass = 'card-swap';
-    if (className) {
-      wrapperClass += ` ${className}`;
-    }
-
     const rootStyle = {
       ...(THEMES[theme] ?? THEMES.dark),
       '--swap-w': `${cardWidth}px`,
@@ -924,7 +914,7 @@ const CardSwap = forwardRef(
     return (
       <div
         ref={rootRef}
-        className={wrapperClass}
+        className="card-swap"
         style={rootStyle}
         tabIndex={0}
         role="region"

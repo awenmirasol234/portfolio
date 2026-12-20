@@ -48,9 +48,6 @@ export function isLightColor(color) {
   return red * 0.2126 + green * 0.7152 + blue * 0.0722 > 180;
 }
 
-export function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
-export function easeInCubic(x) { return x * x * x; }
-
 export function getEdgeProximity(width, height, x, y) {
   const cx = width / 2;
   const cy = height / 2;

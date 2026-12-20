@@ -6,6 +6,7 @@
 
 import { spawn } from 'child_process';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { SUPPORTED_EXTS, previewFileName, needsPreview, removeOrphanPreviews } from './cert-preview-policy.js';
 import { findBrowser, mimeTypeFor } from './cert-browser.js';

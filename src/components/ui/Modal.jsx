@@ -14,11 +14,6 @@ function Modal({
   maxWidth = 'max-w-2xl',
   children,
   ariaLabel,
-  showCloseButton = true,
-  closeButtonClassName = 'absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-black/70 hover:bg-black/90 active:scale-95 text-white backdrop-blur-md border border-white/20 shadow-lg transition-[background-color,transform,border-color] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white',
-  containerClassName = '',
-  contentClassName = '',
-  scrollable = true,
 }) {
   useScrollLock(isOpen);
   const dialogRef = useRef(null);
@@ -81,27 +76,15 @@ function Modal({
   if (!isOpen) return null;
   if (typeof document === 'undefined') return null;
 
-  let closeButton = null;
-  if (showCloseButton) {
-    closeButton = (
-      <button
-        onClick={onClose}
-        className={closeButtonClassName}
-        aria-label="Close modal"
-      >
-        <CloseIcon className="w-5 h-5" />
-      </button>
-    );
-  }
-
-  let modalContent = children;
-  if (scrollable) {
-    modalContent = (
-      <div className={`overflow-y-auto flex-1 overscroll-contain ${contentClassName}`}>
-        {children}
-      </div>
-    );
-  }
+  const closeButton = (
+    <button
+      onClick={onClose}
+      className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-black/70 hover:bg-black/90 active:scale-95 text-white backdrop-blur-md border border-white/20 shadow-lg transition-[background-color,transform,border-color] duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      aria-label="Close modal"
+    >
+      <CloseIcon className="w-5 h-5" />
+    </button>
+  );
 
   return createPortal(
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={ariaLabel}>
@@ -119,11 +102,13 @@ function Modal({
         <div
           ref={dialogRef}
           tabIndex={-1}
-          className={`relative w-full ${maxWidth} max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] md:max-h-[calc(100dvh-4rem)] flex flex-col my-auto bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl modal-panel-enter ${containerClassName}`}
+          className={`relative w-full ${maxWidth} max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-3rem)] md:max-h-[calc(100dvh-4rem)] flex flex-col my-auto bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border rounded-2xl overflow-hidden shadow-2xl modal-panel-enter`}
           onClick={(e) => e.stopPropagation()}
         >
           {closeButton}
-          {modalContent}
+          <div className="overflow-y-auto flex-1 overscroll-contain">
+            {children}
+          </div>
         </div>
       </div>
     </div>,

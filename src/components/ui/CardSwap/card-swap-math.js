@@ -1,12 +1,12 @@
+import { clamp } from '../../../lib/clamp.js';
+
+export { clamp };
+
 const PERSPECTIVE = 900;
 const STEP = 1 / 240;
 const AXES = ['x', 'y', 'z', 'r', 'p'];
 
 export const DOWN = { x: 0, y: 1 };
-
-export function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
 
 export function toNumeric(value, fallback = 0) {
   if (typeof value === 'number') {

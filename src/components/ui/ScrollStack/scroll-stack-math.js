@@ -39,11 +39,8 @@ export function toLength(value) {
   return value;
 }
 
-export function buildCardTransform({ depth, scale, tilt, turn, hasTilt, reduceMotion }) {
+export function buildCardTransform({ depth, scale, reduceMotion }) {
   if (reduceMotion) return '';
   if (depth < 0.0005) return '';
-  if (hasTilt) {
-    return `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
-  }
   return `scale3d(${scale.toFixed(4)}, ${scale.toFixed(4)}, 1)`;
 }

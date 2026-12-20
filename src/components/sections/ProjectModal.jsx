@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import Modal from '@/components/ui/Modal';
 import ImageCarousel from '@/components/ui/ImageCarousel';
-import { ArrowUpRightIcon } from '@/components/ui/Icons';
+import { ProjectHighlights, ProjectLinks } from '@/components/sections/ProjectDetails';
 import { getProjectImages } from '@/data/projects';
 
 function ProjectModal({ project, onClose }) {
@@ -28,65 +28,16 @@ function ProjectModal({ project, onClose }) {
         <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
           Technical Highlights
         </h4>
-        <ul className="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-          {project.highlights.map((h, i) => (
-            <li key={i} className="flex items-start space-x-2">
-              <span className="text-neutral-400 select-none">•</span>
-              <span>{h}</span>
-            </li>
-          ))}
-        </ul>
+        <ProjectHighlights highlights={project.highlights} />
       </div>
     );
   }
 
-  let githubLink = null;
-  if (project.links?.github) {
-    githubLink = (
-      <a
-        href={project.links.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="px-4 py-2 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold inline-flex items-center"
-      >
-        <span>View Source</span>
-        <ArrowUpRightIcon />
-      </a>
-    );
-  }
-
-  let demoLink = null;
-  if (project.links?.demo) {
-    demoLink = (
-      <a
-        href={project.links.demo}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="px-4 py-2 rounded-md border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50 text-xs font-mono uppercase tracking-wider inline-flex items-center"
-      >
-        <span>Live Demo</span>
-        <ArrowUpRightIcon />
-      </a>
-    );
-  }
-
-  let linksSection;
-  if (project.links?.github || project.links?.demo) {
-    linksSection = (
-      <div className="flex items-center space-x-3 pt-6 border-t border-paper-border dark:border-carbon-border">
-        {githubLink}
-        {demoLink}
-      </div>
-    );
-  } else {
-    linksSection = (
-      <div className="pt-6 border-t border-paper-border dark:border-carbon-border">
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          Source code is not publicly available for this project.
-        </p>
-      </div>
-    );
-  }
+  const linksSection = (
+    <div className="pt-6 border-t border-paper-border dark:border-carbon-border">
+      <ProjectLinks project={project} />
+    </div>
+  );
 
   return (
     <Modal
@@ -100,7 +51,7 @@ function ProjectModal({ project, onClose }) {
         images={projectImages}
         title={project.title}
         aspectRatio="aspect-[16/9]"
-        renderBottomBar={() => null}
+        showDots={false}
         renderBelow={({ currentIndex, count, goTo, items }) => {
           if (count < 2) return null;
 

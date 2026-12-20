@@ -78,11 +78,6 @@ const SERVICE_ICONS = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
     </>
   ),
-  'bar-chart': (
-    <>
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-    </>
-  ),
   database: (
     <>
       <ellipse cx="12" cy="5" rx="9" ry="3" strokeWidth="1.8" />

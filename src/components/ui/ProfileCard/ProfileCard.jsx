@@ -9,9 +9,6 @@ import {
   getTiltAngle,
   getParallaxShift,
   resolvePalette,
-  resolveFoil,
-  buildBackdrop,
-  resolvePatternSource,
   stepAxis,
   isStillMoving,
 } from './profile-card-math';
@@ -81,28 +78,19 @@ const DEFAULT_ICON_PATTERN = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 const ProfileCard = ({
-  avatarUrl = '',
-  iconUrl,
-  iconPattern = false,
-  miniAvatarUrl,
-  name = 'Javi A. Torres',
-  title = 'Software Engineer',
-  handle = 'javicodes',
-  status = 'Online',
-  statusColor = '#22c55e',
-  contactText = 'Contact',
-  contactIcon: ContactIcon = DefaultContactIcon,
-  showUserInfo = true,
+  avatarUrl,
+  name,
+  title,
+  handle,
+  contactText,
   onContactClick,
   theme = 'dark',
-  backdropColor,
   radius = 16,
   holo = 0.8,
   glare = 0.5,
   enableTilt = true,
   tiltStrength = 12,
   parallax = 8,
-  intro = true,
   className = ''
 }) => {
   const rootRef = useRef(null);
@@ -115,7 +103,7 @@ const ProfileCard = ({
   const glareRef = useRef(null);
   const shadeRef = useRef(null);
   const engineRef = useRef(null);
-  const settings = { enableTilt, tiltStrength, parallax, intro, glare };
+  const settings = { enableTilt, tiltStrength, parallax, glare };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
@@ -132,7 +120,6 @@ const ProfileCard = ({
     let last = 0;
     let slowUntil = 0;
     let touchId = null;
-    let introDone = !settingsRef.current.intro || reduced;
 
     const write = () => {
       const { enableTilt: tiltOn, tiltStrength: strength, parallax: depth, glare: glareAmt } = settingsRef.current;
@@ -336,38 +323,9 @@ const ProfileCard = ({
     engineRef.current = write;
     write();
 
-    let intersectionObserver = null;
-    const startIntro = () => {
-      if (introDone) return;
-      introDone = true;
-      x.p = 0.62;
-      y.p = -0.55;
-      light.p = 1;
-      slowUntil = performance.now() + 1400;
-      write();
-      wake();
-    };
-
-    if (!introDone && typeof IntersectionObserver !== 'undefined') {
-      intersectionObserver = new IntersectionObserver(
-        entries => {
-          if (entries.some(entry => entry.isIntersecting)) {
-            startIntro();
-            intersectionObserver?.disconnect();
-            intersectionObserver = null;
-          }
-        },
-        { rootMargin: '0px' }
-      );
-      intersectionObserver.observe(root);
-    } else if (!introDone) {
-      startIntro();
-    }
-
     return () => {
       cancelAnimationFrame(raf);
       observer.disconnect();
-      intersectionObserver?.disconnect();
       root.removeEventListener('pointerenter', onEnter);
       root.removeEventListener('pointermove', onMove);
       root.removeEventListener('pointerleave', onLeave);
@@ -383,21 +341,10 @@ const ProfileCard = ({
   }, [enableTilt, tiltStrength, parallax, glare]);
 
   const palette = resolvePalette(theme);
-  const foil = resolveFoil(backdropColor, palette);
-  const backdrop = buildBackdrop(backdropColor);
-  const patternSource = resolvePatternSource(iconUrl, iconPattern, DEFAULT_ICON_PATTERN);
-
-  let patternValue = 'linear-gradient(#000, #000)';
-  let patternSize = '100% 100%';
-  let holoGain = 0.75;
+  const patternValue = `url("${DEFAULT_ICON_PATTERN}")`;
   let holoDetail = 0;
-  if (patternSource) {
-    patternValue = `url("${patternSource}")`;
-    patternSize = '180% auto';
-    holoGain = 1.25;
-    if (foil === 'dark') {
-      holoDetail = 1;
-    }
+  if (palette === 'dark') {
+    holoDetail = 1;
   }
 
   let photoContent = null;
@@ -430,58 +377,22 @@ const ProfileCard = ({
     );
   }
 
-  let footerContent = null;
-  if (showUserInfo) {
-    let miniAvatarContent = null;
-    if (miniAvatarUrl) {
-      miniAvatarContent = (
-        <span className="profile-card__avatar">
-          <img src={miniAvatarUrl} alt="" loading="eager" decoding="async" draggable={false} />
-        </span>
-      );
-    }
-
-    let handleContent = null;
-    if (handle) {
-      handleContent = <span className="profile-card__handle">@{handle}</span>;
-    }
-
-    let statusContent = null;
-    if (status) {
-      statusContent = <span className="profile-card__status">{status}</span>;
-    }
-
-    let contactContent = null;
-    if (contactText) {
-      let contactAriaLabel = contactText;
-      if (name) {
-        contactAriaLabel = `${contactText} ${name}`;
-      }
-
-      contactContent = (
-        <button
-          type="button"
-          className="profile-card__contact"
-          onClick={onContactClick}
-          aria-label={contactAriaLabel}
-        >
-          <ContactIcon className="w-4 h-4" />
-          {contactText}
-        </button>
-      );
-    }
-
-    footerContent = (
-      <div className="profile-card__footer">
-        {miniAvatarContent}
-        <div className="profile-card__meta">
-          {handleContent}
-          {statusContent}
-        </div>
-        {contactContent}
+  let footerContent = (
+    <div className="profile-card__footer">
+      <div className="profile-card__meta">
+        <span className="profile-card__handle">@{handle}</span>
       </div>
-    );
-  }
+      <button
+        type="button"
+        className="profile-card__contact"
+        onClick={onContactClick}
+        aria-label={`${contactText} ${name}`}
+      >
+        <DefaultContactIcon className="w-4 h-4" />
+        {contactText}
+      </button>
+    </div>
+  );
 
   return (
     <div
@@ -489,17 +400,16 @@ const ProfileCard = ({
       className={`profile-card ${className}`.trim()}
       style={{
         ...THEMES[palette],
-        ...FOILS[foil],
+        ...FOILS[palette],
         '--pc-radius': `${Math.max(0, radius)}px`,
-        '--pc-backdrop': backdrop,
+        '--pc-backdrop': 'var(--pc-tile)',
         '--pc-holo': clamp(holo, 0, 1),
         '--pc-glare': clamp(glare, 0, 1),
         '--pc-parallax': `${Math.max(0, parallax)}px`,
-        '--pc-status': statusColor,
         '--pc-grain': GRAIN,
         '--pc-pattern': patternValue,
-        '--pc-pattern-size': patternSize,
-        '--pc-holo-gain': holoGain,
+        '--pc-pattern-size': '180% auto',
+        '--pc-holo-gain': 1.25,
         '--pc-holo-detail': holoDetail
       }}
     >

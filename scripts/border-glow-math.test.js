@@ -7,8 +7,6 @@ import {
   isLightColor,
   getEdgeProximity,
   getCursorAngle,
-  easeOutCubic,
-  easeInCubic,
 } from '../src/components/ui/BorderGlow/border-glow-math.js';
 
 test('parses HSL strings and falls back for invalid input', () => {
@@ -48,12 +46,4 @@ test('cursor angle points up at top, right at right, and 0 at center', () => {
   assert.equal(getCursorAngle(100, 100, 50, 0), 0);
   assert.equal(getCursorAngle(100, 100, 100, 50), 90);
   assert.equal(getCursorAngle(100, 100, 50, 100), 180);
-});
-
-test('easing curves hit their endpoints', () => {
-  assert.equal(easeOutCubic(0), 0);
-  assert.equal(easeOutCubic(1), 1);
-  assert.equal(easeInCubic(0), 0);
-  assert.equal(easeInCubic(1), 1);
-  assert.equal(easeInCubic(0.5), 0.125);
 });

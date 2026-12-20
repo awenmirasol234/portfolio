@@ -7,47 +7,23 @@ if (typeof window !== 'undefined') {
 
 const AnimatedContent = ({
   children,
-  container,
   distance = 100,
-  direction = 'vertical',
-  reverse = false,
   duration = 0.8,
-  initialOpacity = 0,
-  animateOpacity = true,
-  scale = 1,
   threshold = 0,
   delay = 0,
   stagger = 0,
-  staggerFrom = 'start',
-  trigger = 'scroll',
-  active = true,
-  onStart,
-  onComplete,
   className = '',
-  style,
-  ...props
 }) => {
   const ref = useRef(null);
-  const callbacksRef = useRef({ onStart, onComplete });
-  callbacksRef.current = { onStart, onComplete };
 
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
 
-    let scroller = container || null;
-    if (typeof scroller === 'string') scroller = document.querySelector(scroller);
-
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     let targets = [el];
     if (stagger > 0 && el.children.length) {
       targets = Array.from(el.children);
-    }
-    const horizontal = direction === 'horizontal';
-
-    let sign = 1;
-    if (reverse) {
-      sign = -1;
     }
 
     if (reduce) {
@@ -56,58 +32,32 @@ const AnimatedContent = ({
         node.style.transform = '';
         node.style.willChange = '';
       });
-      if (active) callbacksRef.current.onComplete?.();
       return undefined;
     }
 
-    const offset = distance * sign;
-    let fromTransform = `translate3d(0, ${offset}px, 0) scale(${scale})`;
-    if (horizontal) {
-      fromTransform = `translate3d(${offset}px, 0, 0) scale(${scale})`;
-    }
-
-    let fromOpacity = 1;
-    if (animateOpacity) {
-      fromOpacity = initialOpacity;
-    }
-
-    if (!active) {
-      targets.forEach((node) => {
-        node.style.opacity = String(fromOpacity);
-        node.style.transform = fromTransform;
-      });
-      return undefined;
-    }
+    const fromTransform = `translate3d(0, ${distance}px, 0)`;
 
     let cancelled = false;
     let observer = null;
     let animations = [];
 
     const runAnimations = () => {
-      callbacksRef.current.onStart?.();
       const baseDelayMs = Math.max(0, delay) * 1000;
       const durationMs = Math.max(1, duration * 1000);
       const staggerMs = Math.max(0, stagger) * 1000;
-      const count = targets.length;
 
       animations = targets.map((node, index) => {
-        let orderIndex = index;
-        if (staggerFrom === 'end') {
-          orderIndex = count - 1 - index;
-        } else if (staggerFrom === 'center') {
-          orderIndex = Math.abs(index - (count - 1) / 2);
-        }
         node.style.willChange = 'transform, opacity';
         node.style.opacity = '';
         node.style.transform = '';
         return node.animate(
           [
-            { transform: fromTransform, opacity: fromOpacity },
-            { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+            { transform: fromTransform, opacity: 0 },
+            { transform: 'translate3d(0, 0, 0)', opacity: 1 }
           ],
           {
             duration: durationMs,
-            delay: baseDelayMs + orderIndex * staggerMs,
+            delay: baseDelayMs + index * staggerMs,
             easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
             fill: 'both'
           }
@@ -120,22 +70,16 @@ const AnimatedContent = ({
           node.style.willChange = '';
         });
         animations.forEach((anim) => anim.cancel());
-        callbacksRef.current.onComplete?.();
       });
     };
 
-    if (trigger === 'mount' || typeof IntersectionObserver === 'undefined') {
+    if (typeof IntersectionObserver === 'undefined') {
       runAnimations();
     } else {
       targets.forEach((node) => {
-        node.style.opacity = String(fromOpacity);
+        node.style.opacity = '0';
         node.style.transform = fromTransform;
       });
-
-      let observerRoot = null;
-      if (scroller instanceof HTMLElement) {
-        observerRoot = scroller;
-      }
 
       observer = new IntersectionObserver(
         (entries) => {
@@ -147,7 +91,6 @@ const AnimatedContent = ({
           }
         },
         {
-          root: observerRoot,
           threshold: Math.max(0, Math.min(1, threshold)),
           rootMargin: '0px'
         }
@@ -163,25 +106,10 @@ const AnimatedContent = ({
         node.style.willChange = '';
       });
     };
-  }, [
-    container,
-    distance,
-    direction,
-    reverse,
-    duration,
-    initialOpacity,
-    animateOpacity,
-    scale,
-    threshold,
-    delay,
-    stagger,
-    staggerFrom,
-    trigger,
-    active
-  ]);
+  }, [distance, duration, threshold, delay, stagger]);
 
   return (
-    <div ref={ref} className={className} style={style} {...props}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );
