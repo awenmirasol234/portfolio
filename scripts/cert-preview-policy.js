@@ -12,10 +12,6 @@ export function needsPreview(sourceMtimeMs, previewMtimeMs) {
   return previewMtimeMs < sourceMtimeMs;
 }
 
-/**
- * Deletes previews whose source certificate no longer exists.
- * Without this, renamed or removed certificates keep shipping stale thumbnails.
- */
 export function removeOrphanPreviews(previewsDir, certFileNames) {
   const removed = [];
   if (!fs.existsSync(previewsDir)) return removed;

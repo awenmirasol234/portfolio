@@ -9,7 +9,6 @@ import ProfileCard from '@/components/ui/ProfileCard/ProfileCard';
 
 const AUTO_ADVANCE_DELAY_MS = 4500;
 
-// Stable contact handler to avoid ProfileCard re-renders
 const handleContactClick = () => {
   window.location.href = `mailto:${bio.email}`;
 };
@@ -97,7 +96,6 @@ function CollaborationAccordion({
           >
             {photoContent}
 
-            {/* Scrim overlay: stronger on collapsed panels for clean typography contrast */}
             <div
               aria-hidden="true"
               className={`absolute inset-0 transition-opacity duration-300 pointer-events-none ${scrimClass}`}

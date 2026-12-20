@@ -1,20 +1,10 @@
 import { useState, useEffect, useCallback, useRef, startTransition } from 'react';
 import { calculateReadingOffset, pickActiveSection } from './active-section-math';
 
-// Stable empty array reference for default parameter
 const DEFAULT_SECTION_IDS = [];
 
 const paddingTopCache = new WeakMap();
 
-/**
- * Returns the viewport Y coordinate of a section's visible heading content,
- * accounting for any top padding (such as top border spacing on #education and #contact).
- * Uses a WeakMap cache to eliminate repetitive window.getComputedStyle calls during scroll.
- *
- * @param {HTMLElement} el
- * @param {boolean} [forceRefresh=false]
- * @returns {number}
- */
 export function getSectionHeadingTop(el, forceRefresh = false) {
   const rect = el.getBoundingClientRect();
 
@@ -112,11 +102,9 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         if (lock.inFlight) {
           return;
         }
-        // User scrolled away from the programmatic landing position
         lockRef.current = null;
       }
 
-      // Activate trailing section (e.g. Contact / Footer) when scrolled to bottom of page
       if (cachedMaxScroll > 0 && scrollY >= cachedMaxScroll - 24 && lastSectionId) {
         updateActiveSection(lastSectionId);
         return;
@@ -142,7 +130,6 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
     const handleResize = () => {
       const curWidth = window.innerWidth;
       const curScrollHeight = document.documentElement.scrollHeight;
-      // Guard against minor layout shifts during scroll (e.g. mobile address bar)
       if (curWidth === lastWindowWidth && Math.abs(curScrollHeight - lastScrollHeight) < 60) {
         return;
       }

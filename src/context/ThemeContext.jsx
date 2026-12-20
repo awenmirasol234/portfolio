@@ -11,7 +11,6 @@ export function ThemeProvider({ children }) {
       }
       return 'dark';
     } catch {
-      // Fallback to dark mode if localStorage is unavailable (e.g. private mode)
       return 'dark';
     }
   });
@@ -21,7 +20,6 @@ export function ThemeProvider({ children }) {
     try {
       localStorage.setItem('theme', theme);
     } catch {
-      // Ignore quota exceeded or security restriction errors
     }
   }, [theme]);
 

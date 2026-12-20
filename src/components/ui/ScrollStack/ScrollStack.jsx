@@ -1,7 +1,3 @@
-/**
- * Sticky stacked card scroller with perspective scaling, progressive shade dimming,
- * and defensive mobile Safari address bar collapse filtering.
- */
 
 import { Children, Fragment, isValidElement, useLayoutEffect, useRef, memo } from 'react';
 import {
@@ -139,7 +135,6 @@ const ScrollStack = ({
       const slots = Array.from(inner.children).filter(child => child.hasAttribute('data-stack-slot'));
       if (!settings || !slots.length) return;
 
-      // Batch all DOM geometry reads before style writes to avoid forced synchronous reflow
       const viewHeight = window.innerHeight;
       const heights = slots.map(slot => slot.offsetHeight);
       const currentScroll = readScroll();
@@ -148,7 +143,6 @@ const ScrollStack = ({
       const stackTop = Math.round(resolveOffset(settings.stackPosition, viewHeight));
       const offset = settings.itemStackDistance;
 
-      // Update sticky slot top positions in exact integer pixels to prevent subpixel jitter
       slots.forEach((slot, index) => {
         const topPx = `${Math.round(stackTop + index * offset)}px`;
         write(`slotTop${index}`, topPx, value => {
@@ -179,8 +173,6 @@ const ScrollStack = ({
     const scheduleMeasure = () => {
       const currentWidth = window.innerWidth;
       const currentHeight = window.innerHeight;
-      // On mobile Safari, address bar collapse triggers vertical-only resize during scroll.
-      // Ignore minor vertical-only resizes (< 120px) while the page is scrolled to prevent trigger jump.
       if (
         currentWidth === lastWidth &&
         Math.abs(currentHeight - lastMeasuredHeight) < 120 &&

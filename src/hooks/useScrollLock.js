@@ -1,9 +1,5 @@
 import { useEffect } from 'react';
 
-/**
- * Global reference counter for body scroll locks.
- * Prevents race conditions when multiple overlays, modals, or curtains mount/unmount concurrently.
- */
 let lockCount = 0;
 let originalOverflow = '';
 

@@ -30,9 +30,6 @@ export function buildGradientVars(colors) {
   return vars;
 }
 
-/**
- * Calculates perceived relative luminance to adapt contrast on light surfaces.
- */
 export function isLightColor(color) {
   const value = color.trim().replace('#', '');
   if (!/^[\da-f]{3}([\da-f]{3})?$/i.test(value)) return false;

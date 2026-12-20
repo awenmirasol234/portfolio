@@ -1,8 +1,3 @@
-/**
- * Physics-based 3D card swapping deck with spring-mass-damping Euler integration,
- * perspective projection, gesture dragging, and autoplay rotation.
- * Exposes imperative next() and prev() methods via forwarded ref.
- */
 
 import {
   Children,

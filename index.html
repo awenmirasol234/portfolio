@@ -95,7 +95,6 @@
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/favicon-192.png" />
 
-  <!-- Theme check script to prevent FOUC (Default: Dark Mode) -->
   <script>
     (function() {
       var stored = null;
@@ -112,7 +111,6 @@
     })();
   </script>
 
-  <!-- BEGIN PLERDY CODE (Deferred until browser idle to eliminate main-thread contention) -->
   <script data-plerdy_code='1'>
   window.addEventListener('load', function() {
     if (window.location.hostname !== 'alduanemirasol.vercel.app') return;
@@ -133,11 +131,9 @@
     });
   });
   </script>
-  <!-- END PLERDY CODE -->
 </head>
 <body class="min-h-screen">
   <div id="app">
-    <!-- Static fallback for crawlers and no-JS visitors. React replaces this on mount. -->
     <noscript>
       <main>
         <h1>Al Duane Mirasol — Software Developer in Cebu, Philippines</h1>

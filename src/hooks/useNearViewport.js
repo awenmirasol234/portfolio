@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Start loading shortly before the widget enters view and keep it mounted on return visits.
 export function useNearViewport(rootMargin = '300px 0px') {
   const ref = useRef(null);
   const [ready, setReady] = useState(() => typeof IntersectionObserver === 'undefined');

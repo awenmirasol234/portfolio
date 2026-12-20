@@ -69,7 +69,6 @@ function applyProjectMeta(html, project, pageUrl, description, imageUrl) {
   result = setMeta(result, 'name="twitter:description"', description, 'twitter:description');
   result = setMeta(result, 'name="twitter:image"', imageUrl, 'twitter:image');
   result = setMeta(result, 'name="twitter:image:alt"', `${project.title} by Al Duane Mirasol`, 'twitter:image:alt');
-  // Homepage OG dimensions describe the avatar only; project thumbnails differ.
   result = result.replace(/<meta property="og:image:(?:width|height)"[^>]*>\n/g, '');
   return result;
 }

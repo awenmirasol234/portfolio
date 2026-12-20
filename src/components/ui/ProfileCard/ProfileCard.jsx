@@ -1,7 +1,3 @@
-/**
- * Holographic 3D profile portrait card with pointer-reactive tilt physics,
- * ambient glare reflection, and noise grain shader overlays.
- */
 
 import { memo, useEffect, useRef } from 'react';
 import {
@@ -72,7 +68,6 @@ const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>"
 )}")`;
 
-// Tileable developer icon pattern SVG for holographic backdrop
 const DEFAULT_ICON_PATTERN = `data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none'><g stroke='#ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 20l-5 5 5 5M22 20l5 5-5 5M20 17l-4 16'/><path d='M52 14v14M45 21h14M47 16l10 10M57 16l-10 10'/><path d='M10 52l5 5-5 5M19 62h7'/><path d='M52 48l8 10-8 10-8-10z'/></g></svg>"
 )}`;

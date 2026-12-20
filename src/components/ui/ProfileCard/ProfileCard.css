@@ -1,4 +1,3 @@
-/* Non-inheriting custom properties to eliminate style recalculation cascade */
 @property --pc-pointer-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
 @property --pc-pointer-y { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
 @property --pc-band-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }

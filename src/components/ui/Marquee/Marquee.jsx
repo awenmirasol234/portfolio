@@ -46,7 +46,6 @@ function Marquee({
           {children}
         </div>
 
-        {/* Single Duplicate Set for seamless 50% translation loop */}
         {ready && <div className={`flex items-center shrink-0 ${gap} pr-3 sm:pr-4`} aria-hidden="true">
           {children}
         </div>}

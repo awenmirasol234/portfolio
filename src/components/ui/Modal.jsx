@@ -3,11 +3,6 @@ import { createPortal } from 'react-dom';
 import { CloseIcon } from '@/components/ui/Icons';
 import { useScrollLock } from '@/hooks/useScrollLock';
 
-/**
- * Reusable accessible modal dialog shell with backdrop, keyboard dismiss,
- * and body scroll locking. Mounts through a portal to document.body to ensure
- * clean stacking context isolation from parent transforms.
- */
 function Modal({
   isOpen,
   onClose,
@@ -88,13 +83,11 @@ function Modal({
 
   return createPortal(
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={ariaLabel}>
-      {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 modal-backdrop-enter"
         aria-hidden="true"
       />
 
-      {/* Center Container with scroll for larger dialogs */}
       <div
         className="fixed inset-0 z-10 overflow-y-auto flex items-center justify-center p-4 sm:p-6 md:p-10"
         onClick={onClose}

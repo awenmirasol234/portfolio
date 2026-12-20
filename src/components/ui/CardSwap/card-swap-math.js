@@ -25,10 +25,6 @@ export function toNumeric(value, fallback = 0) {
   return fallback;
 }
 
-/**
- * Calculates 3D bounding box accounting for perspective projection,
- * card elevation offsets, skew angle, and hover spread padding.
- */
 export function stackBounds({ width, height, cardDistance, verticalDistance, depth, skewAmount, visible, hoverSpread, pad }) {
   const slope = Math.tan((skewAmount * Math.PI) / 180);
   const spread = 1 + Math.max(0, hoverSpread);
