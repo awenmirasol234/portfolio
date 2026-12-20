@@ -6,8 +6,6 @@ export const education = [
     field: 'Information Technology',
     major: 'Major in Programming',
     status: 'ongoing',
-    startYear: 2022,
-    endYear: null,
     location: 'Ginatilan, Cebu, Philippines',
     logo: '/logos/ctu-logo.svg',
     description: 'Focus on practical software development, database design, and reliable system architecture.',

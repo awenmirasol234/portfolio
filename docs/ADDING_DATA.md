@@ -146,8 +146,6 @@ Logo directory: `public/logos/`
   field: 'Information Technology',
   major: 'Major in Programming',
   status: 'ongoing',          // completed | ongoing
-  startYear: 2022,
-  endYear: null,
   location: 'City, Country',
   logo: '/logos/institution-logo.svg',
   description: 'Short description of the program.',
