@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { clamp } from '../../src/lib/clamp.js';
 import {
-  clamp,
   getTiltAngle,
   getParallaxShift,
   resolvePalette,
@@ -34,7 +34,7 @@ test('palette resolution falls back to dark', () => {
 
 test('stepAxis moves position toward target', () => {
   const axis = { p: 0, v: 0, target: 1 };
-  stepAxis(axis, 1 / 60, false);
+  stepAxis(axis, 1 / 60);
   assert.ok(axis.p > 0);
   assert.ok(axis.p < 1);
 });

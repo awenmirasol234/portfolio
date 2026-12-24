@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  clamp,
   toNumeric,
   stackBounds,
   slotOf,
@@ -16,8 +15,7 @@ import {
   calculateDragVelocity,
 } from '../../src/components/ui/CardSwap/card-swap-math.js';
 
-test('clamp and toNumeric normalize inputs', () => {
-  assert.equal(clamp(15, 0, 10), 10);
+test('toNumeric normalizes inputs', () => {
   assert.equal(toNumeric('42', 1), 42);
   assert.equal(toNumeric('nope', 7), 7);
   assert.equal(toNumeric(Number.NaN, 3), 3);

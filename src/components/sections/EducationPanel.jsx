@@ -86,7 +86,6 @@ function EducationPanel() {
 
   return (
     <AnimatedContent
-      trigger="scroll"
       distance={16}
       duration={0.35}
       threshold={0}

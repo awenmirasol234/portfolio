@@ -92,8 +92,14 @@ const BorderGlow = ({
     });
     observer.observe(card);
 
+    const handleScroll = () => {
+      rectRef.current = null;
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
     return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
       if (rafIdRef.current) {
         cancelAnimationFrame(rafIdRef.current);
       }
@@ -115,7 +121,7 @@ const BorderGlow = ({
         '--card-bg': backgroundColor,
         '--edge-sensitivity': edgeSensitivity,
         '--border-radius': `${borderRadius}px`,
-        '--glow-padding': `${glowRadius}px`,
+        '--glow-radius': `${glowRadius}px`,
         '--cone-spread': coneSpread,
         '--fill-opacity': fillOpacity,
         ...glowVars,

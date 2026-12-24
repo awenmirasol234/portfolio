@@ -1,8 +1,6 @@
 import { useState, useEffect, useCallback, useRef, startTransition } from 'react';
 import { calculateReadingOffset, pickActiveSection } from './active-section-math';
 
-const DEFAULT_SECTION_IDS = [];
-
 const paddingTopCache = new WeakMap();
 
 export function getSectionHeadingTop(el, forceRefresh = false) {
@@ -20,7 +18,7 @@ export function getSectionHeadingTop(el, forceRefresh = false) {
   return rect.top + paddingTop;
 }
 
-export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 16) {
+export function useActiveSection(sectionIds, topOffset) {
   const [activeSection, setActiveSection] = useState('');
   const activeSectionRef = useRef('');
   const lockRef = useRef(null);
@@ -44,6 +42,7 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
 
     if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
     lockTimerRef.current = setTimeout(() => {
+      lockTimerRef.current = null;
       if (lockRef.current) {
         lockRef.current.inFlight = false;
       }
@@ -105,7 +104,13 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
         lockRef.current = null;
       }
 
-      if (cachedMaxScroll > 0 && scrollY >= cachedMaxScroll - 24 && lastSectionId) {
+      const lastHeadingTop = cachedHeadingDocTops[cachedHeadingDocTops.length - 1];
+      if (
+        cachedMaxScroll > 0 &&
+        Number.isFinite(lastHeadingTop) &&
+        scrollY >= cachedMaxScroll - 24 &&
+        lastSectionId
+      ) {
         updateActiveSection(lastSectionId);
         return;
       }
@@ -166,6 +171,8 @@ export function useActiveSection(sectionIds = DEFAULT_SECTION_IDS, topOffset = 1
       if (rafId !== null) cancelAnimationFrame(rafId);
       if (resizeRafId !== null) cancelAnimationFrame(resizeRafId);
       if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+      lockTimerRef.current = null;
+      lockRef.current = null;
       window.removeEventListener('scroll', scheduleEvaluate);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('wheel', clearLockOnManualInput);

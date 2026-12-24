@@ -1,11 +1,12 @@
 import { useState, useCallback, useRef, useMemo, memo } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/Icons';
 
+const SWIPE_THRESHOLD = 40;
+
 function ImageCarousel({
   images = [],
   title = '',
   aspectRatio = 'aspect-[16/9]',
-  showDots = true,
   renderBelow = null,
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -29,13 +30,15 @@ function ImageCarousel({
 
   const handlePrev = useCallback((e) => {
     e?.stopPropagation?.();
-    setCurrentIndex((prev) => (prev - 1 + count) % count);
-  }, [count]);
+    const next = (safeIndex - 1 + count) % count;
+    setCurrentIndex(next);
+  }, [count, safeIndex]);
 
   const handleNext = useCallback((e) => {
     e?.stopPropagation?.();
-    setCurrentIndex((prev) => (prev + 1) % count);
-  }, [count]);
+    const next = (safeIndex + 1) % count;
+    setCurrentIndex(next);
+  }, [count, safeIndex]);
 
   const goTo = useCallback((idx, e) => {
     e?.stopPropagation?.();
@@ -64,7 +67,7 @@ function ImageCarousel({
 
   const handleTouchEnd = () => {
     const diff = touchStartXRef.current - touchEndXRef.current;
-    if (Math.abs(diff) > 40) {
+    if (Math.abs(diff) > SWIPE_THRESHOLD) {
       if (diff > 0) handleNext();
       else handlePrev();
     }
@@ -72,10 +75,7 @@ function ImageCarousel({
 
   if (!slides.length) return null;
 
-  const currentSlide = slides[safeIndex] || slides[0];
-
   const renderContext = {
-    currentItem: currentSlide,
     currentIndex: safeIndex,
     count,
     goTo,
@@ -124,36 +124,6 @@ function ImageCarousel({
     );
   }
 
-  let bottomBarContent = null;
-  if (showDots && hasMultiple) {
-    bottomBarContent = (
-      <>
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
-          {slides.map((_, i) => {
-            let dotClass = 'w-1.5 bg-white/40 hover:bg-white/70';
-            if (i === safeIndex) {
-              dotClass = 'w-5 bg-white';
-            }
-
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={(e) => goTo(i, e)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`h-1.5 rounded-full transition-[background-color,width] duration-200 motion-reduce:transition-none ${dotClass}`}
-              />
-            );
-          })}
-        </div>
-
-        <div className="absolute bottom-3 right-3 z-20 px-2 py-0.5 rounded text-[11px] font-mono text-white/90 bg-black/60 backdrop-blur-md border border-white/10">
-          {safeIndex + 1} / {count}
-        </div>
-      </>
-    );
-  }
-
   return (
     <div className="w-full">
       <div
@@ -193,7 +163,6 @@ function ImageCarousel({
         </div>
 
         {navButtons}
-        {bottomBarContent}
       </div>
 
       {belowContent}

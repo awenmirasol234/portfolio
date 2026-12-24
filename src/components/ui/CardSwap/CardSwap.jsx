@@ -3,16 +3,15 @@ import {
   Children,
   forwardRef,
   isValidElement,
-  useEffect,
   useImperativeHandle,
   useLayoutEffect,
   useMemo,
   useRef,
   memo
 } from 'react';
+import { clamp } from '@/lib/clamp';
 import {
   DOWN,
-  clamp,
   toNumeric,
   stackBounds,
   slotOf,
@@ -27,11 +26,6 @@ import {
   calculateDragVelocity,
 } from './card-swap-math';
 import './CardSwap.css';
-
-let useIsomorphicLayoutEffect = useEffect;
-if (typeof window !== 'undefined') {
-  useIsomorphicLayoutEffect = useLayoutEffect;
-}
 
 const THEMES = {
   dark: {
@@ -86,7 +80,6 @@ const CardSwap = forwardRef(
       hoverSpread: propHoverSpread,
       dim = 0.5,
       cardRadius = 18,
-      intro = true,
       theme = 'dark',
       onSelectActiveCard,
       onChange,
@@ -166,7 +159,7 @@ const CardSwap = forwardRef(
       []
     );
 
-    useIsomorphicLayoutEffect(() => {
+    useLayoutEffect(() => {
       const root = rootRef.current;
       const stage = stageRef.current;
       if (!root || !stage || !count) return undefined;
@@ -209,7 +202,6 @@ const CardSwap = forwardRef(
         hovered: false,
         overCard: false,
         inView: false,
-        introPending: Boolean(intro && !reduce),
         lastPerspectiveOrigin: '',
         drag: null,
         spread: 0,
@@ -221,8 +213,6 @@ const CardSwap = forwardRef(
         tx: 0,
         ty: 0,
         dragged: false,
-        autoplay: s0.autoplay,
-        delay: s0.delay
       };
 
       const slot = (position, s) => slotOf(position, s, 1 + state.spread);
@@ -487,7 +477,6 @@ const CardSwap = forwardRef(
         stage.removeAttribute('data-animating');
         state.queue.forEach(clearTimeout);
         state.queue = [];
-        if (state.introPending) return;
         const s = settingsRef.current;
         state.spread = 0;
         state.spreadV = 0;
@@ -767,23 +756,6 @@ const CardSwap = forwardRef(
         schedule();
       };
 
-      const startIntro = () => {
-        if (!state.introPending) return;
-        state.introPending = false;
-        const s = settingsRef.current;
-        const t = performance.now();
-        deck.forEach(card => {
-          card.from = 0;
-          card.hold = t + (card.pos * 70) / s.speed;
-          Object.assign(card, slot(0, s));
-          card.settled = false;
-          write(card, s);
-        });
-        stage.style.opacity = '';
-        stage.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
-        wake();
-      };
-
       apiRef.current = {
         next: () => shift(1),
         prev: () => shift(-1),
@@ -801,12 +773,18 @@ const CardSwap = forwardRef(
             write(card, s);
             changed = true;
           });
-          if (s.autoplay !== state.autoplay || s.delay !== state.delay) {
-            state.autoplay = s.autoplay;
-            state.delay = s.delay;
-            schedule();
-          }
           if (changed) wake();
+        },
+        sync: () => {
+          const s = settingsRef.current;
+          fit();
+          writeStage(s);
+          for (const card of deck) {
+            card.settled = false;
+            card.hold = 0;
+          }
+          wake();
+          schedule();
         }
       };
 
@@ -817,9 +795,6 @@ const CardSwap = forwardRef(
       fit();
       writeStage(s0);
       deck.forEach(card => write(card, s0));
-      if (state.introPending) {
-        stage.style.opacity = '0';
-      }
 
       const resizeObserver = new ResizeObserver(fit);
       resizeObserver.observe(root);
@@ -830,7 +805,6 @@ const CardSwap = forwardRef(
             const inView = entries[entries.length - 1]?.isIntersecting ?? true;
             state.inView = inView;
             if (inView) {
-              if (state.introPending) startIntro();
               schedule();
             } else {
               pauseMotion();
@@ -842,7 +816,6 @@ const CardSwap = forwardRef(
         intersectionObserver.observe(root);
       } else {
         state.inView = true;
-        if (state.introPending) startIntro();
       }
       root.addEventListener('pointerenter', invalidateBox, { passive: true });
       root.addEventListener('pointermove', onMove, { passive: true });
@@ -874,9 +847,26 @@ const CardSwap = forwardRef(
       };
     }, [count]);
 
-    useIsomorphicLayoutEffect(() => {
+    useLayoutEffect(() => {
       apiRef.current?.refresh();
-    }, [cards]);
+      apiRef.current?.sync();
+    }, [
+      cards,
+      cardWidth,
+      cardHeight,
+      cardDistance,
+      verticalDistance,
+      depth,
+      skewAmount,
+      visible,
+      hoverSpread,
+      autoplay,
+      delay,
+      speed,
+      bounce,
+      draggable,
+      pauseOnHover,
+    ]);
 
     const onKeyDown = event => {
       if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {

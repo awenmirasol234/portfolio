@@ -1,7 +1,3 @@
-import { clamp } from '../../../lib/clamp.js';
-
-export { clamp };
-
 export function getTiltAngle(enableTilt, reduced, strength) {
   if (enableTilt && !reduced) {
     return strength;
@@ -23,14 +19,9 @@ export function resolvePalette(theme) {
   return 'dark';
 }
 
-export function stepAxis(axis, dt, slow) {
-  let stiffness = 120;
-  let damping = 16;
-  if (slow) {
-    stiffness = 24;
-    damping = 9;
-  }
-
+export function stepAxis(axis, dt) {
+  const stiffness = 120;
+  const damping = 16;
   const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
   const h = dt / steps;
   for (let i = 0; i < steps; i++) {

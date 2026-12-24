@@ -1,9 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, memo } from 'react';
-
-let useIsomorphicLayoutEffect = useEffect;
-if (typeof window !== 'undefined') {
-  useIsomorphicLayoutEffect = useLayoutEffect;
-}
+import { useLayoutEffect, useRef, memo } from 'react';
 
 const AnimatedContent = ({
   children,
@@ -16,7 +11,7 @@ const AnimatedContent = ({
 }) => {
   const ref = useRef(null);
 
-  useIsomorphicLayoutEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
 

@@ -19,18 +19,24 @@ export default function App() {
   }
   const projectSlug = getProjectSlugFromPath(pathname);
 
+  let mainClassName = 'max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-36';
+  let mainContent;
+
   if (projectSlug) {
     const project = projects.find((item) => item.slug === projectSlug);
-    return (
+    mainContent = <ProjectPage project={project} />;
+  } else {
+    mainClassName += ' space-y-36 md:space-y-48 lg:space-y-56';
+    mainContent = (
       <>
-        <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 bg-editorial-grid" />
-        <Navbar />
-        <div className="relative z-10 w-full min-h-screen">
-          <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-36">
-            <ProjectPage project={project} />
-          </main>
-          <Footer />
-        </div>
+        <HeroSection />
+        <ProjectsSection />
+        <AboutSection />
+        <ExperienceSection />
+        <SkillsSection />
+        <BusinessBenefitsSection />
+        <CertificationsSection />
+        <EducationFaqSection />
       </>
     );
   }
@@ -38,20 +44,9 @@ export default function App() {
   return (
     <>
       <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 bg-editorial-grid" />
-
       <Navbar />
-
       <div className="relative z-10 w-full min-h-screen">
-        <main className="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-24 md:pb-36 space-y-36 md:space-y-48 lg:space-y-56">
-          <HeroSection />
-          <ProjectsSection />
-          <AboutSection />
-          <ExperienceSection />
-          <SkillsSection />
-          <BusinessBenefitsSection />
-          <CertificationsSection />
-          <EducationFaqSection />
-        </main>
+        <main className={mainClassName}>{mainContent}</main>
         <Footer />
       </div>
     </>

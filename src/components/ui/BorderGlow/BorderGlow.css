@@ -17,7 +17,7 @@
   --color-sensitivity: calc(var(--edge-sensitivity) + 20);
   --border-radius: 28px;
   --inner-radius: max(0px, calc(var(--border-radius) - 1px));
-  --glow-padding: 40px;
+  --glow-padding: var(--glow-radius, 40px);
   --cone-spread: 25;
 
   position: relative;

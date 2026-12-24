@@ -44,7 +44,7 @@ const ScrollStack = ({
       dimAmount,
       holdDistance,
     };
-    scheduleRef.current?.();
+    scheduleRef.current?.(true);
   }, [
     itemDistance,
     itemStackDistance,
@@ -170,10 +170,11 @@ const ScrollStack = ({
       applyScroll();
     };
 
-    const scheduleMeasure = () => {
+    const scheduleMeasure = (force = false) => {
       const currentWidth = window.innerWidth;
       const currentHeight = window.innerHeight;
       if (
+        !force &&
         currentWidth === lastWidth &&
         Math.abs(currentHeight - lastMeasuredHeight) < 120 &&
         readScroll() > 0
@@ -190,7 +191,7 @@ const ScrollStack = ({
       if (!scrollFrame) scrollFrame = requestAnimationFrame(applyScroll);
     };
 
-    const observer = new ResizeObserver(scheduleMeasure);
+    const observer = new ResizeObserver(() => scheduleMeasure(true));
     observer.observe(root);
     observer.observe(inner);
 
@@ -217,7 +218,8 @@ const ScrollStack = ({
     }
 
     window.addEventListener('scroll', scheduleScroll, { passive: true });
-    window.addEventListener('resize', scheduleMeasure);
+    const onResize = () => scheduleMeasure();
+    window.addEventListener('resize', onResize);
     scheduleRef.current = scheduleMeasure;
     measureLayout();
 
@@ -227,7 +229,7 @@ const ScrollStack = ({
       observer.disconnect();
       intersectionObserver?.disconnect();
       window.removeEventListener('scroll', scheduleScroll);
-      window.removeEventListener('resize', scheduleMeasure);
+      window.removeEventListener('resize', onResize);
       scheduleRef.current = null;
     };
   }, [items.length]);

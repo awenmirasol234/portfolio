@@ -5,6 +5,8 @@ import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, XIcon } from '@/components/
 
 const CURRENT_YEAR = new Date().getFullYear();
 const FORM_ENDPOINT = 'https://formspree.io/f/mvzbpqkk';
+const FIELD_CLASS =
+  'w-full rounded-md border border-paper-border dark:border-carbon-border bg-transparent px-3.5 py-3 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 dark:focus:ring-neutral-100/10';
 
 function Footer() {
   const bookingUrl = bio.cta.bookingUrl?.trim();
@@ -87,7 +89,7 @@ function Footer() {
                     type="text"
                     autoComplete="name"
                     required
-                    className="w-full rounded-md border border-paper-border dark:border-carbon-border bg-transparent px-3.5 py-3 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 dark:focus:ring-neutral-100/10"
+                    className={FIELD_CLASS}
                   />
                 </div>
 
@@ -104,7 +106,7 @@ function Footer() {
                     type="email"
                     autoComplete="email"
                     required
-                    className="w-full rounded-md border border-paper-border dark:border-carbon-border bg-transparent px-3.5 py-3 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 dark:focus:ring-neutral-100/10"
+                    className={FIELD_CLASS}
                   />
                 </div>
 
@@ -120,7 +122,7 @@ function Footer() {
                     name="message"
                     rows="5"
                     required
-                    className="w-full resize-y rounded-md border border-paper-border dark:border-carbon-border bg-transparent px-3.5 py-3 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 dark:focus:ring-neutral-100/10"
+                    className={`${FIELD_CLASS} resize-y`}
                   />
                 </div>
 

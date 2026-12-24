@@ -10,7 +10,6 @@ function BusinessBenefitsSection() {
       <SectionHeader eyebrow="Business Value" title="The Standard Behind My Work" />
 
       <AnimatedContent
-        trigger="scroll"
         distance={16}
         duration={0.35}
         stagger={0.06}

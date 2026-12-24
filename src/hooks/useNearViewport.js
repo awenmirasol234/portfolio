@@ -1,17 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function useNearViewport(rootMargin = '300px 0px') {
-  const ref = useRef(null);
+  const [node, setNode] = useState(null);
   const [ready, setReady] = useState(() => typeof IntersectionObserver === 'undefined');
 
   useEffect(() => {
-    if (ready || !ref.current) return;
+    if (ready || !node) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setReady(true);
     }, { rootMargin });
-    observer.observe(ref.current);
+    observer.observe(node);
     return () => observer.disconnect();
-  }, [ready, rootMargin]);
+  }, [ready, rootMargin, node]);
 
-  return [ref, ready];
+  return [setNode, ready];
 }

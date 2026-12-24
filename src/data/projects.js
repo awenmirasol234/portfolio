@@ -1,26 +1,3 @@
-export const defaultServiceHighlights = [
-  {
-    icon: 'layers',
-    title: 'Custom Build',
-    description: 'Clean & reliable',
-  },
-  {
-    icon: 'database',
-    title: 'Offline-First',
-    description: 'Runs without internet',
-  },
-  {
-    icon: 'cloud',
-    title: 'Cloud Sync',
-    description: 'Real-time backup',
-  },
-  {
-    icon: 'shield',
-    title: 'Reliability',
-    description: 'Tested & production-ready',
-  },
-];
-
 export const projects = [
   {
     id: 1,

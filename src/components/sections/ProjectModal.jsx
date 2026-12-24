@@ -51,7 +51,6 @@ function ProjectModal({ project, onClose }) {
         images={projectImages}
         title={project.title}
         aspectRatio="aspect-[16/9]"
-        showDots={false}
         renderBelow={({ currentIndex, count, goTo, items }) => {
           if (count < 2) return null;
 

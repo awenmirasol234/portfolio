@@ -1,7 +1,7 @@
 
 import { memo, useEffect, useRef } from 'react';
+import { clamp } from '@/lib/clamp';
 import {
-  clamp,
   getTiltAngle,
   getParallaxShift,
   resolvePalette,
@@ -113,7 +113,6 @@ const ProfileCard = ({
     const light = { p: 0, target: 0 };
     let raf = 0;
     let last = 0;
-    let slowUntil = 0;
     let touchId = null;
 
     const write = () => {
@@ -216,15 +215,12 @@ const ProfileCard = ({
     const frame = now => {
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
-      const slow = now < slowUntil;
-      stepAxis(x, dt, slow);
-      stepAxis(y, dt, slow);
+      stepAxis(x, dt);
+      stepAxis(y, dt);
 
       let tau = 0.45;
       if (light.target > light.p) {
         tau = 0.18;
-      } else if (slow) {
-        tau = 0.9;
       }
       light.p += (light.target - light.p) * (1 - Math.exp(-dt / tau));
       write();
@@ -249,6 +245,7 @@ const ProfileCard = ({
     };
 
     const aim = (nx, ny, on = true) => {
+      if (reduced) return;
       x.target = clamp(nx, -1, 1);
       y.target = clamp(ny, -1, 1);
       if (on) {
@@ -256,7 +253,6 @@ const ProfileCard = ({
       } else {
         light.target = 0;
       }
-      slowUntil = 0;
       wake();
     };
 
@@ -264,6 +260,10 @@ const ProfileCard = ({
 
     const measureRect = () => {
       cachedRect = root.getBoundingClientRect();
+    };
+
+    const onScroll = () => {
+      cachedRect = null;
     };
 
     const aimAt = event => {
@@ -306,6 +306,7 @@ const ProfileCard = ({
     root.addEventListener('pointerdown', onDown, { passive: true });
     root.addEventListener('pointerup', onUp, { passive: true });
     root.addEventListener('pointercancel', onUp, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     const observer = new ResizeObserver(() => {
       size.width = root.offsetWidth;
@@ -327,6 +328,7 @@ const ProfileCard = ({
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('pointerup', onUp);
       root.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('scroll', onScroll);
       engineRef.current = null;
     };
   }, []);

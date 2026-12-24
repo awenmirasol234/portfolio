@@ -31,7 +31,6 @@ function ExperienceSection() {
       <SectionHeader eyebrow="Background" title="Experience" />
 
       <AnimatedContent
-        trigger="scroll"
         distance={16}
         duration={0.35}
         threshold={0}

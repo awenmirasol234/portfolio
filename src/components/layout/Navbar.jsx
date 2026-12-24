@@ -6,19 +6,32 @@ import { useScrollLock } from '@/hooks/useScrollLock';
 import { useTheme } from '@/context/ThemeContext';
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon, ArrowUpRightIcon } from '@/components/ui/Icons';
 
-const DesktopNavItem = memo(function DesktopNavItem({ item, isActive, onNavigate }) {
-  let ariaCurrent;
-  let stateClass =
-    'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50';
+const ACTIVE_NAV_CLASS =
+  'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm';
+
+function getNavItemState(isActive, inactiveClass) {
   if (isActive) {
-    ariaCurrent = 'page';
-    stateClass =
-      'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm';
+    return { ariaCurrent: 'page', stateClass: ACTIVE_NAV_CLASS };
   }
+  return { ariaCurrent: undefined, stateClass: inactiveClass };
+}
+
+function getRootHref(href) {
+  if (!href || href === '#') {
+    return '/';
+  }
+  return `/${href}`;
+}
+
+const DesktopNavItem = memo(function DesktopNavItem({ item, isActive, onNavigate }) {
+  const { ariaCurrent, stateClass } = getNavItemState(
+    isActive,
+    'text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
+  );
 
   return (
     <a
-      href={item.href}
+      href={getRootHref(item.href)}
       onClick={(event) => onNavigate(event, item.href)}
       aria-current={ariaCurrent}
       className={`px-2.5 lg:px-3 py-1.5 rounded-full transition-colors duration-150 inline-flex items-center justify-center whitespace-nowrap ${stateClass}`}
@@ -29,17 +42,14 @@ const DesktopNavItem = memo(function DesktopNavItem({ item, isActive, onNavigate
 });
 
 const MobileNavItem = memo(function MobileNavItem({ item, isActive, onNavigate }) {
-  let ariaCurrent;
-  let stateClass = 'hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50';
-  if (isActive) {
-    ariaCurrent = 'page';
-    stateClass =
-      'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 font-semibold shadow-sm';
-  }
+  const { ariaCurrent, stateClass } = getNavItemState(
+    isActive,
+    'hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50'
+  );
 
   return (
     <a
-      href={item.href}
+      href={getRootHref(item.href)}
       onClick={(event) => onNavigate(event, item.href)}
       aria-current={ariaCurrent}
       className={`px-3.5 py-2.5 rounded-[calc(theme(borderRadius.3xl)-theme(spacing.4)-1px)] flex items-center transition-colors ${stateClass}`}
@@ -87,6 +97,9 @@ function Navbar() {
 
   const handleNavigation = useCallback(
     (event, href) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
       event.preventDefault();
 
       if (window.location.pathname !== '/') {
@@ -178,7 +191,7 @@ function Navbar() {
           className="pointer-events-auto max-w-5xl w-full md:w-auto flex items-center justify-between gap-1 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-paper-border/80 dark:border-carbon-border/80 bg-paper-light/95 dark:bg-carbon-dark/95 shadow-lg shadow-neutral-900/5 dark:shadow-black/30 ring-1 ring-black/[0.04] dark:ring-white/[0.04] transition-[background-color,border-color] duration-200 transform-gpu"
         >
           <a
-            href="#"
+            href="/"
             onClick={(event) => handleNavigation(event, '#')}
             className="flex items-center gap-2 pl-2 sm:pl-3 pr-2 py-1 rounded-full hover:bg-neutral-200/40 dark:hover:bg-neutral-800/40 transition-colors group"
           >
@@ -232,9 +245,9 @@ function Navbar() {
         </div>
 
         <div
-          inert={!mobileMenuOpen || undefined}
+          inert={!mobileMenuOpen}
           aria-hidden={!mobileMenuOpen}
-          className={`pointer-events-auto w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 shadow-2xl p-4 md:hidden transition-[opacity,transform] duration-200 ease-out origin-top transform-gpu ${mobilePanelStateClass}`}
+          className={`w-full max-w-sm sm:max-w-md mt-2 rounded-3xl border border-paper-border dark:border-carbon-border bg-paper-light/95 dark:bg-carbon-dark/95 shadow-2xl p-4 md:hidden transition-[opacity,transform] duration-200 ease-out origin-top transform-gpu ${mobilePanelStateClass}`}
         >
           <nav
             aria-label="Mobile Navigation"

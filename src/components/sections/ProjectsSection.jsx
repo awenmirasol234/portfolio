@@ -1,7 +1,8 @@
 import { memo, useState, useCallback, Suspense, lazy } from 'react';
 import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack/ScrollStack';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { projects, defaultServiceHighlights } from '@/data/projects';
+import { projects } from '@/data/projects';
+import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
 import { ServiceIcon } from '@/components/ui/Icons';
 
@@ -13,7 +14,7 @@ function handleWarmProject() {
 }
 
 function ProjectStackCard({ project, index, onOpen, onWarm }) {
-  const highlights = project.serviceHighlights || defaultServiceHighlights;
+  const highlights = project.serviceHighlights;
 
   let imagePriority = 'low';
   let imageLoading = 'lazy';
@@ -82,7 +83,7 @@ function ProjectStackCard({ project, index, onOpen, onWarm }) {
           <div className="w-full md:w-5/12 h-36 sm:h-44 md:h-full rounded-xl md:rounded-tr-none overflow-hidden border border-paper-border dark:border-carbon-border bg-neutral-100 dark:bg-neutral-950 relative flex-shrink-0">
             <img
               src={project.thumbnail}
-              alt={`${project.title} — ${project.type} project by Al Duane Mirasol`}
+              alt={`${project.title} — ${project.type} project by ${bio.name}`}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu"
               loading={imageLoading}
               fetchPriority={imagePriority}
