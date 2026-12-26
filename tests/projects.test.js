@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { projects } from '../src/data/projects.js';
 import {
   findProjectBySlug,
   getProjectPagePath,
@@ -33,4 +34,15 @@ test('finds a project by slug or returns null', () => {
   assert.deepEqual(findProjectBySlug(list, 'beta'), { slug: 'beta' });
   assert.equal(findProjectBySlug(list, 'missing'), null);
   assert.equal(findProjectBySlug(list, null), null);
+});
+
+test('all portfolio projects have unique non-empty slugs', () => {
+  const seen = new Set();
+  for (let i = 0; i < projects.length; i += 1) {
+    const slug = projects[i].slug;
+    assert.equal(typeof slug, 'string');
+    assert.ok(slug.length > 0);
+    assert.equal(seen.has(slug), false);
+    seen.add(slug);
+  }
 });
