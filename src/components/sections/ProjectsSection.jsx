@@ -122,13 +122,6 @@ function ProjectStackCard({ project, index, onOpen, onWarm }) {
           })}
         </div>
       </button>
-      <a
-        href={`/projects/${project.slug}/`}
-        aria-label={`${project.title} project details`}
-        className="absolute right-4 top-4 z-10 rounded-full border border-paper-border bg-paper-card/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-neutral-700 backdrop-blur-sm transition-colors hover:bg-paper-card hover:text-neutral-950 dark:border-carbon-border dark:bg-carbon-card/90 dark:text-neutral-300 dark:hover:text-white"
-      >
-        Details ↗
-      </a>
     </ScrollStackItem>
   );
 }
