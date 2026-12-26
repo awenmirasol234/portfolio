@@ -1,24 +1,15 @@
 import { memo } from 'react';
 import { bio } from '@/data/bio';
 import { SECTION_IDS } from '@/data/navigation';
+import { resolveCtaLink } from '@/lib/contact';
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, XIcon } from '@/components/ui/Icons';
 
 const CURRENT_YEAR = new Date().getFullYear();
-const FORM_ENDPOINT = 'https://formspree.io/f/mvzbpqkk';
 const FIELD_CLASS =
   'w-full rounded-md border border-paper-border dark:border-carbon-border bg-transparent px-3.5 py-3 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900/10 dark:focus:ring-neutral-100/10';
 
 function Footer() {
-  const bookingUrl = bio.cta.bookingUrl?.trim();
-
-  let ctaHref = `mailto:${bio.email}?subject=${encodeURIComponent(bio.cta.emailSubject)}`;
-  let ctaTarget;
-  let ctaRel;
-  if (bookingUrl) {
-    ctaHref = bookingUrl;
-    ctaTarget = '_blank';
-    ctaRel = 'noopener noreferrer';
-  }
+  const ctaLink = resolveCtaLink(bio);
 
   let ctaDescription = null;
   if (bio.cta.description) {
@@ -49,9 +40,9 @@ function Footer() {
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <a
-                  href={ctaHref}
-                  target={ctaTarget}
-                  rel={ctaRel}
+                  href={ctaLink.href}
+                  target={ctaLink.target}
+                  rel={ctaLink.rel}
                   className="px-6 py-3 rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-mono uppercase tracking-wider font-semibold hover:opacity-90 transition-opacity inline-flex items-center space-x-2 shadow-sm"
                 >
                   <span>{bio.cta.buttonLabel}</span>
@@ -70,7 +61,7 @@ function Footer() {
               </div>
 
               <form
-                action={FORM_ENDPOINT}
+                action={bio.cta.formEndpoint}
                 method="POST"
                 className="mt-8 space-y-5"
               >

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  findProjectBySlug,
   getProjectPagePath,
   getRelatedProjects,
   getProjectSlugFromPath,
@@ -25,4 +26,11 @@ test('returns null for non-project paths', () => {
   assert.equal(getProjectSlugFromPath('/projects/'), null);
   assert.equal(getProjectSlugFromPath('/projects/empower/extra'), null);
   assert.equal(getProjectSlugFromPath(undefined), null);
+});
+
+test('finds a project by slug or returns null', () => {
+  const list = [{ slug: 'alpha' }, { slug: 'beta' }];
+  assert.deepEqual(findProjectBySlug(list, 'beta'), { slug: 'beta' });
+  assert.equal(findProjectBySlug(list, 'missing'), null);
+  assert.equal(findProjectBySlug(list, null), null);
 });

@@ -20,3 +20,17 @@ export function getProjectSlugFromPath(pathname) {
 
   return match[1];
 }
+
+export function findProjectBySlug(projectList, slug) {
+  if (!slug || !Array.isArray(projectList)) {
+    return null;
+  }
+
+  for (let i = 0; i < projectList.length; i += 1) {
+    if (projectList[i].slug === slug) {
+      return projectList[i];
+    }
+  }
+
+  return null;
+}

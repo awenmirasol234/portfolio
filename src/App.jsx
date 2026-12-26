@@ -10,7 +10,7 @@ import CertificationsSection from '@/components/sections/CertificationsSection';
 import EducationFaqSection from '@/components/sections/EducationFaqSection';
 import ProjectPage from '@/components/sections/ProjectPage';
 import { projects } from '@/data/projects';
-import { getProjectSlugFromPath } from '@/lib/projects';
+import { findProjectBySlug, getProjectSlugFromPath } from '@/lib/projects';
 
 export default function App() {
   let pathname = null;
@@ -23,7 +23,7 @@ export default function App() {
   let mainContent;
 
   if (projectSlug) {
-    const project = projects.find((item) => item.slug === projectSlug);
+    const project = findProjectBySlug(projects, projectSlug);
     mainContent = <ProjectPage project={project} />;
   } else {
     mainClassName += ' space-y-36 md:space-y-48 lg:space-y-56';

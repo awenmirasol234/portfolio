@@ -1,25 +1,13 @@
 import { memo } from 'react';
 import { skills, skillsIntro } from '@/data/skills';
 import { SECTION_IDS } from '@/data/navigation';
+import { groupSkillsIntoRows } from '@/lib/skills';
 import AnimatedContent from '@/components/ui/AnimatedContent';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { useNearViewport } from '@/hooks/useNearViewport';
 import Marquee from '@/components/ui/Marquee/Marquee';
 
-const ALL_SKILLS = skills.flatMap((group) =>
-  (group.items || []).map((item) => ({
-    ...item,
-    category: group.category,
-  }))
-);
-
-const SKILL_ROWS = ALL_SKILLS.reduce(
-  (acc, item, index) => {
-    acc[index % 3].push(item);
-    return acc;
-  },
-  [[], [], []]
-);
+const SKILL_ROWS = groupSkillsIntoRows(skills, 3);
 
 function SkillsSection() {
   const [sectionRef, ready] = useNearViewport();

@@ -30,6 +30,7 @@ export const bio = {
     buttonLabel: 'Book a Free Session →',
     bookingUrl: '',
     emailSubject: 'Free Systems Session — Project Inquiry',
+    formEndpoint: 'https://formspree.io/f/mvzbpqkk',
   },
   collaboration: {
     eyebrow: 'Before We Build',
