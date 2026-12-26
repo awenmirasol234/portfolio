@@ -64,7 +64,7 @@ Run `npm test` for logic changes and `npm run build` for source, styling, asset,
 
 The test command runs:
 
-- `tests/frontend/*.test.js`
+- `tests/*.test.js`
 
 ## 3. Architecture Boundaries
 

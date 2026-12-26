@@ -47,9 +47,9 @@ There is no backend, API client, router, state-management library, UI/animation 
 ```text
 portfolio/
 ├── public/
-│   ├── _headers
 │   ├── favicon.svg
 │   ├── resume.pdf
+│   ├── fonts/                # Self-hosted WOFF2 fonts
 │   ├── icons/                # Technology SVG icons
 │   ├── logos/                # Institution and organization logos
 │   └── images/
@@ -58,7 +58,7 @@ portfolio/
 │       ├── projects/
 │       └── certificates/
 ├── tests/
-│   └── frontend/
+│   └── *.test.js
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx
@@ -100,7 +100,6 @@ Files in `public/` are served from the site root. Use paths such as `/images/pro
 - The design uses the Paper and Carbon monochromatic theme.
 - Dark mode is applied through the `dark` class on `<html>` and persisted in local storage.
 - Custom widgets use native observers, pointer events, `requestAnimationFrame`, CSS transitions, and the Web Animations API.
-- Project images use revalidation headers so updated portfolio assets are available without manual cache clearing.
 - `prefers-reduced-motion` is supported by the main animated components and global motion rules.
 
 ## License

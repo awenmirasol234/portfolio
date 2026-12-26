@@ -10,7 +10,7 @@ import CertificationsSection from '@/components/sections/CertificationsSection';
 import EducationFaqSection from '@/components/sections/EducationFaqSection';
 import ProjectPage from '@/components/sections/ProjectPage';
 import { projects } from '@/data/projects';
-import { getProjectSlugFromPath } from '@/lib/projectRoute';
+import { getProjectSlugFromPath } from '@/lib/projects';
 
 export default function App() {
   let pathname = null;

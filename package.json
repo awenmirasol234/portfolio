@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/frontend/"
+    "test": "node --test tests/"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",

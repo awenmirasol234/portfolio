@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { projects, getProjectImages } from '@/data/projects';
 import { ProjectHighlights, ProjectLinks } from '@/components/sections/ProjectDetails';
-import { getProjectPagePath, getRelatedProjects } from '@/lib/projectPage';
+import { getProjectPagePath, getRelatedProjects } from '@/lib/projects';
 
 function ProjectPage({ project }) {
   const otherProjects = getRelatedProjects(project, projects);

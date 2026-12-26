@@ -5,7 +5,7 @@ import {
   resolveOffset,
   toLength,
   buildCardTransform,
-} from '../../src/components/ui/ScrollStack/scroll-stack-math.js';
+} from '../src/components/ui/ScrollStack/scroll-stack-math.js';
 
 test('calculates cumulative card depth for a stack of ten items', () => {
   const points = Array.from({ length: 10 }, (_, index) => index * 100);

@@ -7,7 +7,7 @@ import {
   isLightColor,
   getEdgeProximity,
   getCursorAngle,
-} from '../../src/components/ui/BorderGlow/border-glow-math.js';
+} from '../src/components/ui/BorderGlow/border-glow-math.js';
 
 test('parses HSL strings and falls back for invalid input', () => {
   assert.deepEqual(parseHSL('240 5% 40%'), { h: 240, s: 5, l: 40 });

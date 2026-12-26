@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clamp } from '../../src/lib/clamp.js';
+import { clamp } from '../src/lib/clamp.js';
 import {
   getTiltAngle,
   getParallaxShift,
   resolvePalette,
   stepAxis,
   isStillMoving,
-} from '../../src/components/ui/ProfileCard/profile-card-math.js';
+} from '../src/components/ui/ProfileCard/profile-card-math.js';
 
 test('clamp bounds values', () => {
   assert.equal(clamp(5, 0, 10), 5);
