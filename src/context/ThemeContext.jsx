@@ -32,7 +32,7 @@ export function ThemeProvider({ children }) {
     }
   }, [theme]);
 
-  const toggleTheme = useCallback(() => {
+  const toggleTheme = useCallback((event) => {
     let nextTheme = 'dark';
     if (theme === 'dark') {
       nextTheme = 'light';
@@ -47,6 +47,19 @@ export function ThemeProvider({ children }) {
       return;
     }
 
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    if (event && event.currentTarget && typeof event.currentTarget.getBoundingClientRect === 'function') {
+      const rect = event.currentTarget.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
     const root = document.documentElement;
     root.classList.add('theme-switching');
 
@@ -60,10 +73,13 @@ export function ThemeProvider({ children }) {
     transition.ready.then(() => {
       root.animate(
         {
-          opacity: [0, 1],
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${maxRadius}px at ${x}px ${y}px)`,
+          ],
         },
         {
-          duration: 220,
+          duration: 360,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           pseudoElement: '::view-transition-new(root)',
         }
