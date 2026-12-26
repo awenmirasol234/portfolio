@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { flushSync } from 'react-dom';
 
 const ThemeContext = createContext(null);
 
@@ -32,13 +33,47 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      if (prev === 'dark') {
-        return 'light';
-      }
-      return 'dark';
+    let nextTheme = 'dark';
+    if (theme === 'dark') {
+      nextTheme = 'light';
+    }
+
+    const canAnimate = typeof document !== 'undefined'
+      && typeof document.startViewTransition === 'function'
+      && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    if (!canAnimate) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+
+    const transition = document.startViewTransition(() => {
+      root.classList.toggle('dark', nextTheme === 'dark');
+      flushSync(() => {
+        setTheme(nextTheme);
+      });
     });
-  }, []);
+
+    transition.ready.then(() => {
+      root.animate(
+        {
+          opacity: [0, 1],
+        },
+        {
+          duration: 220,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    }).catch(() => {});
+
+    transition.finished.finally(() => {
+      root.classList.remove('theme-switching');
+    });
+  }, [theme]);
 
   const value = useMemo(() => ({
     theme,
