@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/projects/:path*",
+      "source": "/projects/(.*)",
       "destination": "/index.html"
     }
   ]
