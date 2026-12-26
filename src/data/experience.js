@@ -41,7 +41,7 @@ export const experience = [
     location: 'Ginatilan, Cebu, Philippines',
     locationType: 'onsite',
     startDate: '2025-01',
-    endDate: '2025-12',
+    endDate: '2026-12',
     current: false,
     responsibilities: [
       'Set up automated server deployments and scheduled backups to ensure continuous system reliability.',
